@@ -1,0 +1,113 @@
+/* Page Décisions : une ligne par décision type. */
+
+.decisions {
+	border-collapse: separate;
+	border-spacing: 0;
+	overflow: visible;
+}
+.decisions th,
+.decisions td {
+	padding: 8px;
+}
+@media (max-width: 760px) {
+	.decisions th,
+	.decisions td {
+		padding: 8px 10px;
+	}
+}
+.decisions tr > :first-child {
+	padding-left: 14px;
+}
+.decisions .agit {
+	width: 1%;
+}
+.decisions tr:not(.groupe) > th:first-child {
+	position: sticky;
+	left: 0;
+	z-index: 1;
+	background: var(--card);
+}
+.decisions tbody th:first-child {
+	min-width: 190px;
+}
+.decisions tbody tr:not(.groupe) > * {
+	vertical-align: middle;
+}
+.decisions thead th {
+	text-wrap: balance;
+}
+.decisions thead th {
+	position: sticky;
+	top: 0;
+	background: var(--card);
+}
+.jauge {
+	min-width: 76px;
+}
+.piste {
+	position: relative;
+	height: 8px;
+	border-radius: 4px;
+	background: var(--paper);
+	margin-bottom: 4px;
+}
+.piste::after {
+	content: "";
+	position: absolute;
+	left: 50%;
+	top: -2px;
+	bottom: -2px;
+	border-left: 1px solid var(--ink);
+	opacity: 0.35;
+}
+.piste i {
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	background: var(--ink);
+}
+.piste i.hausse {
+	left: 50%;
+	border-radius: 0 4px 4px 0;
+}
+.piste i.baisse {
+	right: 50%;
+	border-radius: 4px 0 0 4px;
+}
+.jauge span {
+	font-size: 13px;
+	font-weight: 600;
+	white-space: nowrap;
+}
+.legende-termes {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px 10px;
+	margin: 20px 0 0;
+	font-size: 14px;
+	color: var(--muted);
+}
+.legende-termes .termes {
+	margin: 0;
+}
+.legende-termes + .defile {
+	margin-top: 12px;
+}
+@media (max-width: 760px) {
+	.decisions tbody th:first-child {
+		min-width: 130px;
+		max-width: 150px;
+		font-size: 14px;
+	}
+}
+
+/* Décisions : une ligne pas encore calculée garde sa place. */
+.decisions .en-attente .attente {
+	display: block;
+	height: 10px;
+	border-radius: 999px;
+	background: linear-gradient(90deg, var(--paper), #e9e3d8, var(--paper));
+	background-size: 200% 100%;
+	animation: attente 1.2s linear infinite;
+}

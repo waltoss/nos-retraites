@@ -1,0 +1,149 @@
+/* L'en-tête, la navigation et le pied de page (routes/__root.tsx). */
+
+.top {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 8px 16px;
+	flex-wrap: wrap;
+}
+.mark {
+	font-family: var(--display);
+	font-weight: 650;
+	font-size: 24px;
+	letter-spacing: -0.02em;
+}
+.mark span {
+	color: var(--muted);
+	font-weight: 500;
+}
+.indep {
+	font-size: 14px;
+	color: var(--muted);
+}
+
+.top {
+	max-width: 1440px;
+	margin: 0 auto;
+	padding: 14px 20px;
+}
+.mark {
+	text-decoration: none;
+}
+.top nav {
+	display: flex;
+	gap: 4px;
+	flex-wrap: wrap;
+}
+.top nav a {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 8px 14px;
+	border-radius: 999px;
+	text-decoration: none;
+	font-weight: 500;
+	color: var(--muted);
+}
+.top nav a:hover {
+	color: var(--ink);
+	background: color-mix(in srgb, var(--ink) 6%, transparent);
+}
+.top nav a.actif {
+	color: var(--paper);
+	background: var(--ink);
+}
+.etat-scenario {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	height: 36px;
+	padding: 0 14px;
+	border-radius: 999px;
+	border: 1px solid color-mix(in srgb, var(--besoin) 35%, transparent);
+	background: color-mix(in srgb, var(--besoin) 8%, var(--paper));
+	color: var(--besoin);
+	font: 600 14px var(--text);
+	cursor: pointer;
+}
+.pied {
+	max-width: 1440px;
+	margin: 56px auto 0;
+	padding: 20px 20px 48px;
+	border-top: 1px solid var(--line);
+	font-size: 14px;
+	color: var(--muted);
+}
+.pied p {
+	margin: 0;
+}
+@media (max-width: 760px) {
+	.top {
+		padding: 12px 14px;
+	}
+	.top nav {
+		order: 3;
+		width: auto;
+		flex: 1 0 100%;
+		min-width: 0;
+		margin: 0 -14px;
+		padding: 0 14px;
+		scroll-padding: 0 14px;
+		overflow-x: auto;
+		flex-wrap: nowrap;
+		scrollbar-width: none;
+		-webkit-mask-image: linear-gradient(
+			90deg,
+			transparent 0,
+			#000 14px,
+			#000 calc(100% - 32px),
+			transparent 100%
+		);
+		mask-image: linear-gradient(
+			90deg,
+			transparent 0,
+			#000 14px,
+			#000 calc(100% - 32px),
+			transparent 100%
+		);
+	}
+	.top nav::-webkit-scrollbar {
+		display: none;
+	}
+	.top nav::after {
+		content: "";
+		flex: none;
+		width: 18px;
+	}
+	.top nav a {
+		padding: 8px 12px;
+		white-space: nowrap;
+		min-height: 40px;
+	}
+}
+.indep {
+	min-height: 36px;
+	display: inline-flex;
+	align-items: center;
+}
+.mark {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+}
+.mark b {
+	font-weight: inherit;
+}
+
+/* En-tête étroit : rien ne passe à la ligne à côté du nom du site. */
+@media (max-width: 420px) {
+	.indep {
+		display: none;
+	}
+	.etat-scenario .mots {
+		display: none;
+	}
+	.etat-scenario {
+		padding: 0 10px;
+	}
+}

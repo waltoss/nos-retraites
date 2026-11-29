@@ -1,0 +1,137 @@
+/* Histogrammes des cotisations et des pensions, gagnants et perdants. */
+
+.grid {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 20px;
+}
+.effectif {
+	white-space: nowrap;
+}
+.bars {
+	height: 190px;
+	display: flex;
+	align-items: flex-end;
+	gap: 2px;
+	border-bottom: 1px solid var(--line);
+}
+.col {
+	position: relative;
+	flex: 1;
+	height: 100%;
+	display: flex;
+	align-items: flex-end;
+}
+.col i {
+	display: block;
+	width: 100%;
+	border-radius: 3px 3px 0 0;
+	transition: height 0.25s ease;
+}
+.col b {
+	position: absolute;
+	left: -1px;
+	right: -1px;
+	height: 2px;
+	background: var(--ink);
+	opacity: 0.55;
+	transition: bottom 0.25s ease;
+}
+.sans-reference .col b {
+	display: none;
+}
+.median {
+	position: absolute;
+	top: -18px;
+	height: 208px;
+	border-left: 1.5px dashed var(--ink);
+	transition: left 0.25s ease;
+	pointer-events: none;
+}
+.median span {
+	position: absolute;
+	top: -4px;
+	left: 6px;
+	font-size: 13px;
+	font-weight: 600;
+	white-space: nowrap;
+}
+.median span.gauche {
+	left: auto;
+	right: 6px;
+}
+.axis {
+	display: flex;
+	justify-content: space-between;
+	font-size: 13px;
+	color: var(--muted);
+	margin-top: 6px;
+}
+@media (max-width: 760px) {
+	.grid {
+		grid-template-columns: 1fr;
+	}
+}
+.gains {
+	margin: 0;
+}
+.gains-barres {
+	height: 200px;
+	display: flex;
+	gap: 6px;
+	position: relative;
+}
+.gains-barres::after {
+	content: "";
+	position: absolute;
+	left: 0;
+	right: 0;
+	top: 50%;
+	border-top: 1px solid var(--ink);
+	opacity: 0.4;
+}
+.gain {
+	position: relative;
+	flex: 1;
+}
+.gain i {
+	position: absolute;
+	left: 0;
+	right: 0;
+	background: var(--retraites);
+	transition: height 0.25s ease;
+}
+.gain i.haut {
+	bottom: 50%;
+	border-radius: 4px 4px 0 0;
+}
+.gain i.bas {
+	top: 50%;
+	border-radius: 0 0 4px 4px;
+}
+.gain span {
+	position: absolute;
+	left: 0;
+	right: 0;
+	text-align: center;
+	font-size: 12px;
+	font-weight: 600;
+	padding: 2px 0;
+	transition:
+		top 0.25s ease,
+		bottom 0.25s ease;
+}
+.gains-note {
+	font-size: 14px;
+	color: var(--muted);
+	margin: 12px 0 0;
+}
+.bars,
+.gains-barres {
+	position: relative;
+	touch-action: pan-y;
+}
+.col.vise i,
+.gain.vise i {
+	filter: brightness(0.82);
+}

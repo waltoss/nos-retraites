@@ -1,0 +1,198 @@
+/* Page Simuler : panneau à gauche, résultats à droite ; sur téléphone, un bandeau de résultat fixe. */
+
+.atelier {
+	max-width: 1440px;
+	margin: 0 auto;
+	padding: 0 20px 40px;
+	display: grid;
+	grid-template-columns: 400px minmax(0, 1fr);
+	gap: 32px;
+	align-items: start;
+}
+.duo {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 20px;
+	margin-top: 40px;
+}
+.duo .bloc {
+	margin-top: 0;
+}
+.etabli .bloc > h3 {
+	margin-top: 28px;
+}
+.faits {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: 16px;
+}
+.fait {
+	background: var(--card);
+	border: 1px solid var(--line);
+	border-radius: 14px;
+	padding: 16px;
+	display: grid;
+	gap: 6px;
+	align-content: start;
+}
+.fait strong {
+	font-family: var(--display);
+	font-weight: 650;
+	font-size: 28px;
+	line-height: 1;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+}
+.fait strong em {
+	font-family: var(--text);
+	font-style: normal;
+	font-size: 13px;
+	font-weight: 600;
+	padding: 2px 8px;
+	border-radius: 999px;
+	background: color-mix(in srgb, var(--besoin) 12%, transparent);
+	color: var(--besoin);
+}
+.fait span {
+	font-size: 14px;
+	color: var(--muted);
+}
+@media (max-width: 1100px) {
+	.atelier {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.faits {
+		grid-template-columns: repeat(2, 1fr);
+	}
+}
+@media (max-width: 760px) {
+	.atelier {
+		padding: 0 14px 40px;
+	}
+	.duo {
+		grid-template-columns: 1fr;
+	}
+	.faits {
+		grid-template-columns: 1fr;
+	}
+}
+.detail-annee {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 4px 24px;
+	margin-top: 48px;
+}
+.detail-annee h2 {
+	margin: 0;
+}
+.detail-annee .choix-annee {
+	margin: 0;
+}
+
+/* Simuler : le calcul se voit, et sur téléphone le résultat suit les curseurs. */
+.tourne {
+	flex: none;
+	width: 16px;
+	height: 16px;
+	border-radius: 50%;
+	border: 2px solid color-mix(in srgb, currentColor 25%, transparent);
+	border-top-color: currentColor;
+	animation: tourne 0.8s linear infinite;
+}
+.etabli {
+	scroll-margin-top: 12px;
+}
+.etabli.calcul > :not(.en-calcul):not(.titre-page) {
+	opacity: 0.45;
+	transition: opacity 0.2s ease 0.15s;
+}
+.en-calcul {
+	position: sticky;
+	top: 12px;
+	z-index: 6;
+	width: fit-content;
+	margin: 0 0 -36px auto;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	height: 36px;
+	padding: 0 14px;
+	border-radius: 999px;
+	background: var(--ink);
+	color: var(--paper);
+	font-size: 14px;
+	font-weight: 600;
+}
+.bilan {
+	display: none;
+}
+@media (max-width: 1100px) {
+	.atelier {
+		padding-bottom: 96px;
+	}
+	.en-calcul {
+		display: none;
+	}
+	.bilan {
+		position: fixed;
+		left: 10px;
+		right: 10px;
+		bottom: calc(10px + env(safe-area-inset-bottom));
+		z-index: 20;
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		min-height: 60px;
+		padding: 8px 14px 8px 16px;
+		border-radius: 18px;
+		background: var(--ink);
+		color: var(--paper);
+		text-decoration: none;
+		box-shadow: 0 10px 30px -10px rgba(29, 27, 24, 0.5);
+	}
+	.bilan > .num {
+		flex: 1;
+		min-width: 0;
+		display: grid;
+		line-height: 1.25;
+	}
+	.bilan small {
+		font-size: 12px;
+		opacity: 0.75;
+	}
+	.bilan strong {
+		font-family: var(--display);
+		font-weight: 650;
+		font-size: 20px;
+	}
+	.bilan em {
+		font-style: normal;
+		font-size: 12px;
+		opacity: 0.9;
+	}
+	.bilan em.mieux {
+		color: #8fd6c4;
+		opacity: 1;
+	}
+	.bilan em.pire {
+		color: #f0a8c0;
+		opacity: 1;
+	}
+	.bilan .voir {
+		display: inline-flex;
+		align-items: center;
+		gap: 4px;
+		font-size: 14px;
+		font-weight: 600;
+		white-space: nowrap;
+	}
+}
+.etabli .titre-info h3 {
+	margin: 0;
+}
+.etabli .titre-info:has(h3) {
+	margin-top: 28px;
+}

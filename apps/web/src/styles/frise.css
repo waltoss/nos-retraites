@@ -1,0 +1,125 @@
+/* La frise d'une carrière, année par année (components/Frise.tsx). */
+
+.frise {
+	margin: 0 0 20px;
+}
+.frise-zone {
+	position: relative;
+	height: 130px;
+	margin-top: 28px;
+	border-bottom: 1px solid var(--line);
+}
+.frise-plafond {
+	position: absolute;
+	left: 0;
+	right: 0;
+	border-top: 1px dashed var(--line);
+}
+.frise-plafond span {
+	position: absolute;
+	left: 0;
+	bottom: 2px;
+	font-size: 11px;
+	color: var(--muted);
+}
+.frise-barres {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	align-items: flex-end;
+	gap: 2px;
+}
+.frise-col {
+	position: relative;
+	flex: 1;
+	height: 100%;
+	display: flex;
+	align-items: flex-end;
+}
+.frise-pile {
+	width: 100%;
+	height: 100%;
+	display: flex;
+	flex-direction: column-reverse;
+	gap: 1px;
+}
+.frise-pile i {
+	display: block;
+	width: 100%;
+	border-radius: 2px;
+	flex: none;
+}
+.frise-col.vise i {
+	filter: brightness(0.8);
+}
+.frise-barres {
+	touch-action: pan-y;
+	cursor: crosshair;
+}
+.frise-col b,
+.legende b {
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: var(--ink);
+}
+.frise-pile b {
+	flex: none;
+	align-self: center;
+	margin-bottom: 3px;
+}
+.frise-depart {
+	position: absolute;
+	top: -6px;
+	bottom: 0;
+	border-left: 2px solid var(--ink);
+}
+.frise-depart.autre {
+	border-left-style: dashed;
+	opacity: 0.5;
+}
+.frise-axe {
+	position: relative;
+	height: 20px;
+	font-size: 12px;
+	color: var(--muted);
+}
+.frise-axe span {
+	position: absolute;
+	top: 4px;
+	transform: translateX(-50%);
+}
+.legende {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px 16px;
+	font-size: 13px;
+	color: var(--muted);
+	margin-top: 8px;
+}
+.legende span {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+}
+.legende i {
+	width: 12px;
+	height: 12px;
+	border-radius: 3px;
+}
+.frise-affiliations {
+	display: flex;
+	gap: 2px;
+	height: 6px;
+	margin-top: 3px;
+}
+.frise-affiliations i {
+	flex: 1;
+	border-radius: 2px;
+}
+.legende.affiliations {
+	margin-top: 4px;
+}
+.legende.affiliations i {
+	height: 6px;
+}

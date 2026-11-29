@@ -14,7 +14,6 @@
 			"scripts/**",
 			"*.json",
 			"!**/routeTree.gen.ts",
-			"!**/styles.css",
 			"!**/*.data.json",
 			"!**/__snapshots__",
 			"!**/node_modules",
@@ -42,5 +41,17 @@
 		"formatter": {
 			"quoteStyle": "double"
 		}
-	}
+	},
+	"overrides": [
+		{
+			"includes": ["**/*.css"],
+			"linter": {
+				"rules": {
+					"style": {
+						"noDescendingSpecificity": "off"
+					}
+				}
+			}
+		}
+	]
 }

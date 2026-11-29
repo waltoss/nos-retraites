@@ -1,0 +1,183 @@
+/* Durées de retraite par niveau de pension : une ligne par niveau, loi actuelle et scénario l'une sous l'autre. */
+
+.durees {
+	background: var(--card);
+	border: 1px solid var(--line);
+	border-radius: 14px;
+	padding: 16px;
+	display: grid;
+	gap: 14px;
+}
+.durees-choix {
+	position: relative;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 20px;
+}
+.durees-choix .choix-annee {
+	margin: 0;
+}
+.durees-lignes {
+	display: grid;
+	gap: 14px;
+}
+.duree-tete {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 2px 10px;
+}
+.duree-tete strong {
+	font-size: 15px;
+}
+.duree-tete small {
+	color: var(--muted);
+	font-size: 13px;
+}
+.duree-barre {
+	display: grid;
+	grid-template-columns: 96px minmax(0, 1fr);
+	align-items: center;
+	gap: 8px;
+}
+.duree-barre > small {
+	color: var(--muted);
+	font-size: 12px;
+}
+.duree-barre .duree-piste {
+	display: flex;
+	align-items: center;
+	height: 22px;
+}
+.duree-barre .duree-piste .dependant {
+	border-radius: 0 5px 5px 0;
+}
+.durees .autonome {
+	background: var(--retraites);
+}
+.durees .dependant {
+	background: color-mix(in srgb, var(--retraites) 35%, var(--card));
+}
+.duree-barre.loi:not(.seule) .autonome {
+	background: var(--muted);
+}
+.duree-barre.loi:not(.seule) .dependant {
+	background: color-mix(in srgb, var(--muted) 35%, var(--card));
+}
+.duree-barre.loi:not(.seule) .duree-piste {
+	height: 14px;
+}
+.durees .legende-courbe i {
+	display: block;
+}
+@media (max-width: 640px) {
+	.durees {
+		padding: 12px 14px;
+	}
+	.duree-barre {
+		grid-template-columns: 78px minmax(0, 1fr);
+	}
+	.durees-choix .choix-annee legend {
+		float: none;
+		margin: 0 0 4px;
+	}
+	.durees-choix .puce {
+		height: 32px;
+		padding: 0 11px;
+		font-size: 13px;
+	}
+}
+
+/* Durées de retraite : chaque morceau de barre est un bouton, sa bulle tient en une ligne. */
+.duree-barre .duree-piste button {
+	position: relative;
+	flex: none;
+	height: 100%;
+	padding: 0;
+	border: 0;
+	color: inherit;
+	font: inherit;
+	cursor: pointer;
+	transition: width 0.25s ease;
+}
+.duree-barre .duree-piste button:focus-visible {
+	outline: 2px solid var(--cotisants);
+	outline-offset: 2px;
+	z-index: 1;
+}
+.duree-barre .duree-piste .autonome {
+	border-radius: 5px 0 0 5px;
+}
+.duree-barre .duree-piste .dependant {
+	border-radius: 0 5px 5px 0;
+}
+.duree-barre .duree-piste .total {
+	background: none;
+	margin-left: 8px;
+	font-size: 14px;
+	font-weight: 700;
+	white-space: nowrap;
+}
+.duree-barre.loi:not(.seule) .duree-piste .total {
+	font-weight: 500;
+	color: var(--muted);
+	font-size: 13px;
+}
+.duree-bulle {
+	left: 50%;
+	bottom: calc(100% + 6px);
+	display: block;
+	white-space: nowrap;
+	max-width: none;
+	font-weight: 500;
+}
+.duree-barre .total .duree-bulle {
+	left: auto;
+	right: 0;
+	transform: none;
+}
+
+/* Cent carrés pour cent personnes : celles qui meurent avant leur départ. */
+.cent {
+	display: grid;
+	gap: 3px;
+	margin: 2px 0 4px;
+}
+.cent-carres {
+	display: grid;
+	grid-template-columns: repeat(100, minmax(0, 1fr));
+	gap: 1.5px;
+	max-width: 760px;
+}
+.cent-carres i {
+	display: block;
+	aspect-ratio: 1;
+	border-radius: 1.5px;
+	background: color-mix(in srgb, var(--ink) 9%, var(--card));
+}
+.cent small {
+	color: var(--muted);
+	font-size: 13px;
+}
+.cent small strong {
+	color: var(--besoin);
+}
+.durees .avant {
+	background: var(--besoin);
+}
+.durees .plus {
+	background: color-mix(in srgb, var(--besoin) 45%, var(--card));
+}
+.durees .moins {
+	background: var(--card);
+	box-shadow: inset 0 0 0 1.5px var(--cotisants);
+}
+.durees .legende-courbe span {
+	flex-wrap: wrap;
+}
+@media (max-width: 640px) {
+	.cent-carres {
+		grid-template-columns: repeat(50, minmax(0, 1fr));
+	}
+}

@@ -44,6 +44,7 @@ Simulateur citoyen, indépendant et open source (AGPL-3.0) du système de retrai
 - Peu de texte : une phrase, le reste dans une bulle (`components/Info.tsx`). Montrer en graphique plutôt qu'en phrase.
 - Rien ne bouge quand une valeur change : réserver la place des nombres et des lignes en attente.
 - Pas de bibliothèque de graphiques : SVG et CSS.
+- CSS dans `apps/web/src/styles/`, un fichier par composant ou par page ; ce qui sert à plusieurs va dans `commun.css`. Un composant supprimé emporte ses règles.
 
 ## Commandes
 

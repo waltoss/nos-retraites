@@ -28,6 +28,7 @@ Le scénario vit dans l'adresse de la page : la partager, c'est partager le rég
 |---|---|
 | `src/routes` | Une page par fichier : Accueil, Programmes, Simuler, Et moi, Décisions, Carrières, Modèle, Ressources. |
 | `src/components` | Les graphiques et les blocs partagés. Pas de bibliothèque de graphiques : du SVG et du CSS. |
+| `src/styles` | Le CSS, un fichier par composant ou par page, importés dans l'ordre par `src/styles.css`. |
 | `src/leviers.ts` | Tous les leviers, définis une seule fois. |
 | `src/scenarios.ts` | Les programmes de 2027 et les autres pistes du débat, comme des réglages. |
 | `src/modele`, `src/carrieres` | Ce que les pages Modèle et Carrières lisent dans les données du moteur. |

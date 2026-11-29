@@ -152,7 +152,6 @@ function Simuler() {
 								reference={reference}
 								courant={courant}
 								compare={modifies > 0}
-								photos={false}
 							/>
 						</section>
 

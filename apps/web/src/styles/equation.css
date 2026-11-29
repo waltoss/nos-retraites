@@ -1,0 +1,204 @@
+/* L'équation des retraites et le financement du système (components/Equation.tsx). */
+
+.equation {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 20px;
+}
+.cote {
+	background: var(--card);
+	border: 1px solid var(--line);
+	border-radius: 16px;
+	padding: 16px;
+}
+.produit {
+	display: grid;
+	grid-template-columns: 1fr auto 1fr;
+	align-items: stretch;
+	gap: 10px;
+}
+.op {
+	align-self: center;
+	font-family: var(--display);
+	font-size: 24px;
+	color: var(--muted);
+}
+.case {
+	display: grid;
+	gap: 2px;
+	padding: 12px 14px;
+	border-radius: 12px;
+	border: 1.5px solid transparent;
+	background: var(--paper);
+}
+.case.touche.ressources {
+	border-color: var(--cotisants);
+}
+.case.touche.depenses {
+	border-color: var(--retraites);
+}
+.case-nom {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	font-size: 13px;
+	color: var(--muted);
+}
+.case.ressources .case-nom {
+	color: var(--cotisants);
+}
+.case.depenses .case-nom {
+	color: var(--retraites-text);
+}
+.case strong {
+	font-family: var(--display);
+	font-weight: 650;
+	font-size: 22px;
+	line-height: 1.15;
+}
+.case em {
+	font-style: normal;
+	font-size: 14px;
+	font-weight: 600;
+	color: var(--muted);
+}
+.masse {
+	margin: 12px 2px 0;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 2px 10px;
+	align-items: baseline;
+	font-size: 15px;
+}
+.masse em {
+	white-space: nowrap;
+	margin-left: auto;
+}
+.masse strong {
+	font-family: var(--display);
+	font-weight: 650;
+	font-size: 22px;
+	white-space: nowrap;
+}
+.masse.ressources strong {
+	color: var(--cotisants);
+}
+.masse.depenses strong {
+	color: var(--retraites-text);
+}
+@media (max-width: 760px) {
+	.equation {
+		grid-template-columns: 1fr;
+	}
+	.produit {
+		grid-template-columns: 1fr;
+	}
+	.op {
+		justify-self: center;
+	}
+}
+.equilibre {
+	grid-column: 1 / -1;
+	margin: 0;
+	padding: 14px 18px;
+	border-radius: 14px;
+	background: var(--card);
+	border: 1px solid var(--line);
+	font-size: 17px;
+}
+.equilibre strong {
+	font-family: var(--display);
+	font-weight: 650;
+	font-size: 20px;
+	white-space: nowrap;
+}
+.equilibre.mieux strong {
+	color: var(--cotisants);
+}
+.equilibre.pire strong {
+	color: var(--besoin);
+}
+.systeme {
+	grid-column: 1 / -1;
+	background: var(--card);
+	border: 1px solid var(--line);
+	border-radius: 16px;
+	padding: 20px;
+	display: grid;
+	gap: 10px;
+}
+.systeme h3 {
+	margin: 0;
+	font-family: var(--display);
+	font-size: 22px;
+}
+.systeme .unit {
+	margin: 0;
+}
+.systeme-barre {
+	display: flex;
+	height: 28px;
+	border-radius: 8px;
+	overflow: hidden;
+	gap: 2px;
+}
+.systeme-barre i {
+	display: block;
+	height: 100%;
+	min-width: 3px;
+	transition: width 0.25s ease;
+	background: var(--c);
+}
+.systeme .cot {
+	--c: var(--cotisants);
+}
+.systeme .autres {
+	--c: #7f9c9b;
+}
+.systeme .besoin {
+	--c: var(--besoin);
+}
+.systeme-legende {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 12px 20px;
+	font-size: 14px;
+	color: var(--muted);
+}
+.systeme-legende li {
+	border-left: 4px solid var(--c);
+	padding-left: 10px;
+}
+.systeme-legende strong {
+	display: block;
+	font-family: var(--display);
+	font-weight: 650;
+	font-size: 20px;
+	color: var(--ink);
+}
+.systeme .equilibre {
+	border: 0;
+	padding: 0;
+	background: none;
+	font-size: 16px;
+}
+@media (max-width: 640px) {
+	.systeme-legende {
+		grid-template-columns: 1fr;
+	}
+}
+.systeme .interets {
+	--c: #a9bb8f;
+}
+.systeme-piste {
+	position: relative;
+}
+.systeme-barre {
+	touch-action: pan-y;
+}
+.systeme-barre i.vise {
+	filter: brightness(0.85);
+}

@@ -1,0 +1,222 @@
+/* Page Programmes : cartes de scénario, attribution d'un programme. */
+
+.scenarios-types {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 16px;
+	margin-top: 28px;
+}
+.scenario-type {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+	padding: 20px;
+	border-radius: 16px;
+	background: var(--card);
+	border: 1px solid var(--line);
+}
+.scenario-type header {
+	min-height: 0;
+}
+.scenario-type h3 {
+	font-family: var(--display);
+	font-weight: 650;
+	font-size: 24px;
+	letter-spacing: -0.02em;
+	line-height: 1.1;
+	margin: 0 0 6px;
+	text-wrap: balance;
+}
+.scenario-type header p {
+	margin: 0;
+	color: var(--muted);
+	font-size: 15px;
+}
+.scenario-type {
+	scroll-margin-top: 16px;
+}
+.rubrique {
+	margin-top: 40px;
+}
+.sans-scenario {
+	margin-top: 16px;
+	max-width: 90ch;
+	font-size: 15px;
+}
+.sans-scenario summary {
+	cursor: pointer;
+	font-weight: 600;
+	color: var(--cotisants);
+}
+.sans-scenario ul {
+	margin: 8px 0 0;
+	padding-left: 18px;
+	display: grid;
+	gap: 6px;
+	color: var(--muted);
+}
+.sans-scenario strong {
+	color: var(--ink);
+}
+.rubrique h2 {
+	margin: 0 0 6px;
+}
+.rubrique .sub {
+	max-width: 90ch;
+}
+.rubrique .scenarios-types {
+	margin-top: 16px;
+}
+.attribution {
+	margin: 10px 0 0;
+	font-size: 14px;
+	color: var(--muted);
+}
+.attribution strong {
+	color: var(--ink);
+}
+.attribution a {
+	display: inline-flex;
+	align-items: center;
+	gap: 2px;
+	font-weight: 600;
+	white-space: nowrap;
+}
+.scenario-type figure {
+	margin: 0;
+}
+.scenario-type figure svg {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+.scenario-type path {
+	fill: none;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+.scenario-type .scenario {
+	stroke: var(--besoin);
+	stroke-width: 2.5;
+}
+.scenario-type .reference {
+	stroke: var(--muted);
+	stroke-width: 1.5;
+	stroke-dasharray: 4 4;
+}
+.scenario-type .zero {
+	stroke: var(--line);
+	stroke-width: 1;
+}
+.scenario-type .axe {
+	font-size: 11px;
+	fill: var(--muted);
+	font-family: var(--text);
+}
+.scenario-type footer {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-top: auto;
+	padding-top: 4px;
+}
+@media (max-width: 1100px) {
+	.scenarios-types {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+@media (max-width: 700px) {
+	.scenarios-types {
+		grid-template-columns: 1fr;
+	}
+	.scenario-type header {
+		min-height: 0;
+	}
+}
+
+/* Cartes de scénario : qui, quoi, un chiffre, une courbe ; le reste se déplie. */
+.scenario-type {
+	gap: 10px;
+	padding: 18px;
+}
+.scenario-type .qui {
+	margin: 0 0 4px;
+	font-size: 15px;
+	color: var(--ink);
+}
+.scenario-type .qui strong {
+	font-weight: 650;
+}
+.scenario-type .qui small {
+	color: var(--muted);
+	font-size: 13px;
+}
+.scenario-type h3 {
+	font-size: 21px;
+	margin: 0;
+}
+.scenario-type .chiffre {
+	margin: 0;
+	display: grid;
+	gap: 2px;
+}
+.scenario-type .chiffre small {
+	font-size: 13px;
+	color: var(--muted);
+}
+.scenario-type .chiffre strong {
+	font-family: var(--display);
+	font-weight: 650;
+	font-size: 28px;
+	line-height: 1.1;
+}
+.scenario-type .chiffre em {
+	font-style: normal;
+	font-size: 14px;
+}
+.scenario-type .chiffre em.mieux {
+	color: var(--cotisants);
+}
+.scenario-type .chiffre em.pire {
+	color: var(--besoin);
+}
+.attribution p {
+	margin: 0;
+}
+.attribution summary {
+	cursor: pointer;
+	font-weight: 600;
+	color: var(--cotisants);
+	min-height: 32px;
+	display: flex;
+	align-items: center;
+}
+.attribution h4 {
+	margin: 10px 0 4px;
+	font: 600 12px var(--text);
+	color: var(--muted);
+}
+.attribution ul {
+	margin: 0;
+	padding-left: 16px;
+	display: grid;
+	gap: 4px;
+	color: var(--ink);
+}
+.attribution a {
+	display: inline;
+	white-space: normal;
+	overflow-wrap: anywhere;
+	font-weight: 500;
+}
+.attribution .nature {
+	display: inline-block;
+	margin-left: 6px;
+	padding: 0 7px;
+	border-radius: 999px;
+	font-style: normal;
+	font-size: 11px;
+	font-weight: 600;
+	background: color-mix(in srgb, var(--besoin) 12%, var(--paper));
+	color: var(--besoin);
+}
