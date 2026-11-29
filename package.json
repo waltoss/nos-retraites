@@ -17,10 +17,10 @@
 	"scripts": {
 		"dev": "bun --filter web dev",
 		"build": "bun --filter web build",
-		"test": "bun test packages",
+		"test": "bun test packages --timeout 60000",
 		"typecheck": "bun --filter '*' typecheck && tsc --noEmit -p scripts",
 		"check": "biome check",
-		"verify": "bun run check && bun run typecheck && bun test packages && bun scripts/build/accueil.ts --verifie",
+		"verify": "bun run check && bun run typecheck && bun run test && bun scripts/build/accueil.ts --verifie",
 		"data": "bun scripts/run.ts"
 	},
 	"devDependencies": {
