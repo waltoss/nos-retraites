@@ -1,5 +1,5 @@
 {
-	"note": "Qui passe une partie de sa vie active comme artisan ou commerçant, combien de temps et pour quel revenu. `part` et `dureeRelative` sont réglées à la main sur scripts/backtest-independants.ts ; le reste est écrit par scripts/build-independants.ts.",
+	"note": "Qui passe une partie de sa vie active comme artisan ou commerçant, combien de temps et pour quel revenu. `part` et `dureeRelative` sont réglées à la main sur scripts/validate/backtest-independants.ts ; le reste est écrit par scripts/build/independants.ts.",
 	"part": {
 		"F": 0.2,
 		"H": 0.2175

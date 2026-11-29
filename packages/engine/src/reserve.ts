@@ -1,3 +1,7 @@
+/**
+ * Réserves et intérêts : ce que deviennent les soldes une fois cumulés et placés, pour un régime à
+ * réserve (Agirc-Arrco) puis pour le système entier.
+ */
 import type { AnneeProjetee } from "./projection.ts";
 import data from "./reserve.data.json" with { type: "json" };
 import type { AnneeSysteme } from "./systeme.ts";
@@ -21,6 +25,7 @@ export type HypothesesReserve = {
 	charges: number;
 };
 
+/** Une année des comptes d'un régime à réserve. Montants en euros de l'année de référence. */
 export type AnneeReserve = {
 	annee: number;
 	ressources: number;
@@ -144,7 +149,7 @@ export const RESERVE_AGIRC_ARRCO: HypothesesReserve & {
 
 /**
  * Réserves et dette du système entier, et le taux réel qu'elles rapportent ou coûtent
- * (data/references/reserves.json, scripts/build-reserves.ts).
+ * (data/references/reserves.json, scripts/build/reserves.ts).
  */
 export const PATRIMOINE_SYSTEME: {
 	/** Année des stocks observés : la projection commence l'année suivante. */

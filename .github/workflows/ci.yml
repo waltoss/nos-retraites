@@ -3,14 +3,25 @@ on:
   push:
     branches: [main]
   pull_request:
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
 jobs:
-  check:
+  verify:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: oven-sh/setup-bun@v2
       - run: bun install --frozen-lockfile
-      - run: bun run check
-      - run: bun test packages
-      - run: bun run build
-      - run: bun run typecheck
+      - name: Format et lint
+        run: bun run check
+      - name: Types
+        run: bun run typecheck
+      - name: Tests du moteur
+        run: bun test packages
+      - name: Chiffres figés de l'accueil
+        run: bun scripts/build/accueil.ts --verifie
+      - name: Construction du site
+        run: bun run build

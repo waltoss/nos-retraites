@@ -5,7 +5,7 @@
  * Les bornes décrivent l'état actuel : les resserrer quand le modèle progresse.
  */
 import { describe, expect, test } from "bun:test";
-import { BACKTEST } from "../../../scripts/backtest.ts";
+import { BACKTEST } from "../../../scripts/validate/backtest.ts";
 
 const groupe = (debut: string) => {
 	const lignes = BACKTEST.filter((l) => l.groupe.startsWith(debut));
@@ -37,7 +37,9 @@ describe("backtest 2010-2024", () => {
 	// que l'évaluation trouve au chômage, ce qui pèse peu sur les comptes des retraites.
 	test("réforme de 2010 : part en emploi à moins de 5 points de l'évaluation", () => {
 		const emploi = groupe("Réforme de 2010").find((l) => l.nom === "en emploi");
-		expect(Math.abs((emploi?.modele ?? 0) - (emploi?.observe ?? 100))).toBeLessThan(5);
+		expect(
+			Math.abs((emploi?.modele ?? 0) - (emploi?.observe ?? 100)),
+		).toBeLessThan(5);
 	});
 
 	test("situation avant la retraite en 2023 à moins de 10 points de l'enquête Emploi", () => {
@@ -56,9 +58,13 @@ describe("backtest 2010-2024", () => {
 			...groupe("Pension moyenne des nouveaux"),
 		];
 		for (const l of pensions) expect(relatif(l)).toBeLessThan(0.22);
-		for (const l of pensions.filter((x) => x.nom.startsWith("hommes, régime général")))
+		for (const l of pensions.filter((x) =>
+			x.nom.startsWith("hommes, régime général"),
+		))
 			expect(relatif(l)).toBeLessThan(0.04);
-		for (const l of pensions.filter((x) => x.nom.startsWith("femmes, régime général")))
+		for (const l of pensions.filter((x) =>
+			x.nom.startsWith("femmes, régime général"),
+		))
 			expect(relatif(l)).toBeLessThan(0.12);
 	});
 

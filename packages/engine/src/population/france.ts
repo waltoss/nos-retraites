@@ -1,3 +1,8 @@
+/**
+ * Population de la France : pyramides observées et projetées de l'Insee, champ des salariés du
+ * privé, variantes de natalité et de migrations, survie relative selon la pension. Données
+ * générées par scripts/build/population.ts et scripts/build/mortalite.ts.
+ */
 import baremes from "../baremes/france.data.json" with { type: "json" };
 import type { Champ, Pyramide } from "../ponderation.ts";
 import {
@@ -11,7 +16,7 @@ import data from "./france.data.json" with { type: "json" };
 import mortalite from "./mortalite.data.json" with { type: "json" };
 import projection from "./projection.data.json" with { type: "json" };
 
-/** Généré par scripts/build-population.ts à partir de data/references/population.json. */
+/** Généré par scripts/build/population.ts à partir de data/references/population.json. */
 const decale = (v: number[]): number[] => [
 	...new Array<number>(data.ageMin).fill(0),
 	...v,
@@ -52,7 +57,7 @@ const DUREES = new WeakMap<Carriere, { annees: number; ailleurs: boolean }>();
  * de maladie d'une année de salarié, quatre pour une année d'AVPF, et les trimestres pour enfants
  * des mères, que le régime général n'accorde pas à qui touche une pension de fonctionnaire.
  */
-export function dureeAuRegimeGeneral(carriere: Carriere): {
+function dureeAuRegimeGeneral(carriere: Carriere): {
 	annees: number;
 	ailleurs: boolean;
 } {
@@ -268,7 +273,7 @@ export function pyramidesProjetees(
 /**
  * Chance d'être en vie à un âge donné, rapportée à celle de l'ensemble des personnes du même sexe,
  * selon le vingtième de pension (0 = les plus basses). Vaut 1 avant 60 ans.
- * D'après les tables de mortalité par niveau de vie de l'Insee, atténuées (scripts/build-mortalite.ts).
+ * D'après les tables de mortalité par niveau de vie de l'Insee, atténuées (scripts/build/mortalite.ts).
  */
 export type SurvieRelative = (
 	sexe: "F" | "H",
@@ -276,6 +281,7 @@ export type SurvieRelative = (
 	age: number,
 ) => number;
 
+/** Survie relative selon la pension en France, à partir de 60 ans (scripts/build/mortalite.ts). */
 export const SURVIE_SELON_PENSION: SurvieRelative = (sexe, vingtieme, age) => {
 	if (age < mortalite.ageMin) return 1;
 	const table = (sexe === "F" ? mortalite.femmes : mortalite.hommes)[

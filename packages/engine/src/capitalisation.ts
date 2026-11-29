@@ -1,3 +1,7 @@
+/**
+ * Étage par capitalisation d'un scénario. Hypothèse cachée ici : un rendement réel fixe, le même
+ * pour tous, et une rente viagère au tarif unique femmes-hommes ; ni frais, ni aléa de marché.
+ */
 import data from "./capitalisation.data.json" with { type: "json" };
 import { anneeDuChamp, type Pyramide, pensionDuChamp } from "./ponderation.ts";
 import {
@@ -31,11 +35,13 @@ export const RENDEMENTS_CAPITALISATION = data.rendementReel as Record<
 	"bas" | "central" | "haut",
 	{ valeur: number; source: string; base: string }
 >;
+/** Sources des hypothèses de rendement, par clé. */
 export const SOURCES_CAPITALISATION = data.sources as Record<
 	string,
 	{ titre: string; url: string; date: string }
 >;
 
+/** Une année de l'étage par capitalisation, tous individus du champ confondus. */
 export interface AnneeCapitalisation {
 	annee: number;
 	/** Sommes annuelles, en euros de l'année de référence. */
@@ -46,6 +52,7 @@ export interface AnneeCapitalisation {
 	rentiers: number;
 }
 
+/** Ce qu'une génération verse à l'étage par capitalisation et ce qu'elle en reçoit, en moyenne pondérée comme la projection. */
 export interface GenerationCapitalisation {
 	generation: number;
 	/** Rente mensuelle moyenne au départ, en euros de l'année de référence. */
@@ -61,6 +68,7 @@ export interface GenerationCapitalisation {
 	versementMoyen: number;
 }
 
+/** Trajectoire de l'étage par capitalisation, par année et par génération. */
 export interface ProjectionCapitalisation {
 	annees: AnneeCapitalisation[];
 	generations: GenerationCapitalisation[];

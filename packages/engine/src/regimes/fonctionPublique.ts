@@ -1,3 +1,7 @@
+/**
+ * Règles des pensions de fonctionnaire (SRE, CNRACL, militaires) : traitement des six derniers
+ * mois, durée de services et bonifications, décote et surcote, minimum garanti.
+ */
 import {
 	type BaremeFonctionPublique,
 	type BaremeGeneration,

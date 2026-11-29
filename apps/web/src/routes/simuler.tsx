@@ -9,10 +9,10 @@ import { Icon } from "../components/Icons";
 import { Info } from "../components/Info";
 import { PanneauLeviers } from "../components/PanneauLeviers";
 import { Trajectoires } from "../components/Trajectoires";
-import type { ResultatLeger } from "../engine.worker";
 import { decimal, ecart, entier, euros } from "../format";
 import { LECTURE_OFFICIELLE, type Lecture } from "../lecture";
 import { useScenario } from "../scenario";
+import type { ResultatLeger } from "../worker/protocole";
 
 export const Route = createFileRoute("/simuler")({ component: Simuler });
 

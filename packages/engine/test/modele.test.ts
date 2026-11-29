@@ -184,10 +184,7 @@ describe("régime ajouté sans toucher au moteur", () => {
 	});
 
 	test("la projection verse ses pensions et encaisse ses cotisations", () => {
-		const base = generatePopulation(
-			{ ...SCENARIO_REFERENCE, taille: 1500 },
-			B,
-		);
+		const base = generatePopulation({ ...SCENARIO_REFERENCE, taille: 1500 }, B);
 		// Un individu sur trois devient libéral à 45 ans.
 		const population = base.map((i) =>
 			i.id % 3 === 0
@@ -228,14 +225,19 @@ describe("régime ajouté sans toucher au moteur", () => {
 	test("un régime qui verse sans être déclaré est refusé", () => {
 		const oublie: Modele = { ...ETENDU, regimes: MODELE.regimes };
 		expect(() =>
-			prepareProjection([], B, {}, {
-				debut: 2026,
-				fin: 2030,
-				pyramides: PYRAMIDES_PROJETEES,
-				champ: CHAMP_PRIVE,
-				anneeEffet: 2028,
-				modele: oublie,
-			}),
+			prepareProjection(
+				[],
+				B,
+				{},
+				{
+					debut: 2026,
+					fin: 2030,
+					pyramides: PYRAMIDES_PROJETEES,
+					champ: CHAMP_PRIVE,
+					anneeEffet: 2028,
+					modele: oublie,
+				},
+			),
 		).toThrow("caisseLiberale");
 	});
 });
@@ -362,7 +364,10 @@ describe("écrêtement des pensions", () => {
 				ecreter(p.mensuelleBrute, ecretement),
 				6,
 			);
-			if (p.mensuelleBrute <= 1000) return expect(q).toEqual(p);
+			if (p.mensuelleBrute <= 1000) {
+				expect(q).toEqual(p);
+				return;
+			}
 			touches++;
 			const somme = Object.values(q.parRegime).reduce(
 				(t, d) => t + (d?.pensionAnnuelle ?? 0),
@@ -381,7 +386,9 @@ describe("écrêtement des pensions", () => {
 		);
 		const p = reference.pensions[k] as Pension;
 		expect(prep.pensions[k]).toEqual(p);
-		expect(pensionVersee(prep, k, 2027)).toBe(pensionVersee(reference, k, 2027));
+		expect(pensionVersee(prep, k, 2027)).toBe(
+			pensionVersee(reference, k, 2027),
+		);
 		const reste = ecreter(p.mensuelleBrute, ecretement) / p.mensuelleBrute;
 		expect(pensionVersee(prep, k, 2028)).toBeCloseTo(
 			(pensionVersee(reference, k, 2028) ?? 0) * reste,

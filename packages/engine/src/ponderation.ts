@@ -1,3 +1,8 @@
+/**
+ * Passage de la population simulée à la population réelle. Un champ dit quels régimes on regarde
+ * et quelle part d'une classe d'âge en relève ; le poids d'un individu est le nombre de personnes
+ * réelles de sa cellule, partagé entre les individus simulés de cette cellule.
+ */
 import type {
 	Carriere,
 	DetailCnav,

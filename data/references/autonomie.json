@@ -1,7 +1,7 @@
 {
   "meta": {
     "objet": "Perte d'autonomie des retraités, approchée par l'entrée dans l'allocation personnalisée d'autonomie (APA) : part des retraités qui la percevront, âge moyen d'entrée, durée de perception, durée de retraite avec et sans APA, par sexe et par niveau de pension (quintiles et déciles), à domicile ou en établissement, par niveau de dépendance (GIR 1 ou 2, GIR 3 ou 4).",
-    "methode": "Export CSV complet du jeu de données (2 205 lignes = 245 groupes [critère × catégorie × sexe] × 9 types d'APA, 12 colonnes), téléchargé par l'API explore v2.1 de data.drees dans data/raw/drees-apa/export.csv (non versionné), puis extrait par un script sans aucune saisie à la main. Valeurs recopiées telles quelles, à la précision du jeu (une décimale). Seules les clés marquées CALCULÉ dans `definitions` sont dérivées. L'encadré « Source et méthode » et le texte de l'Études et Résultats n° 1327 (PDF, 7 pages) ont été lus en entier pour `champ`, `limites`, `parAge` et `texteER1327`.",
+    "methode": "Export CSV complet du jeu de données (2 205 lignes = 245 groupes [critère × catégorie × sexe] × 9 types d'APA, 12 colonnes), téléchargé par l'API explore v2.1 de data.drees dans data/raw/drees-apa/export.csv (non versionné), puis extrait par scripts/sources/autonomie.ts, sans aucune saisie à la main. Valeurs recopiées telles quelles, à la précision du jeu (une décimale). Seules les clés marquées CALCULÉ dans `definitions` sont dérivées. L'encadré « Source et méthode » et le texte de l'Études et Résultats n° 1327 (PDF, 7 pages) ont été lus en entier pour `champ`, `limites`, `parAge` et `texteER1327`.",
     "dateConsultation": "2026-11-29",
     "variablesDuJeu": [
       "critere_de_ventilation",

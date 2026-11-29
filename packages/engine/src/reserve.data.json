@@ -1,6 +1,6 @@
 {
 	"date": "2026-11-22",
-	"note": "Dérivé de data/references/reserves.json par scripts/build-reserves.ts. Montants en euros.",
+	"note": "Dérivé de data/references/reserves.json par scripts/build/reserves.ts. Montants en euros.",
 	"agircArrco": {
 		"annee": 2025,
 		"initiale": 91200000000,

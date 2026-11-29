@@ -20,7 +20,7 @@ function graine(): number {
 }
 
 /** Mélange de Fisher-Yates sur un générateur à graine (mulberry32) : même graine, même ordre. */
-export function melanger<T>(liste: readonly T[], g: number): T[] {
+function melanger<T>(liste: readonly T[], g: number): T[] {
 	let etat = g >>> 0;
 	const alea = () => {
 		etat = (etat + 0x6d2b79f5) >>> 0;

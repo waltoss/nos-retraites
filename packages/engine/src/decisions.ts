@@ -1,3 +1,8 @@
+/**
+ * Ce qu'un individu décide quand il a le choix. Les penchants du profil sont fixes ; la décision
+ * dépend d'eux et des règles du moment, si bien qu'un scénario change les comportements sans
+ * retirer d'aléa.
+ */
 import type { BaremeGeneration, Baremes } from "./baremes/types.ts";
 import {
 	type CompteCarriere,
@@ -8,6 +13,7 @@ import type { ComportementDepart } from "./generateur/hypotheses.ts";
 import { trimestresManquants, trimestresMda } from "./regimes/cnav.ts";
 import type { AgeTrimestres, Carriere } from "./types.ts";
 
+/** Départ décidé : l'âge, en trimestres, et le motif quand ce n'est pas le cas général. */
 export type Depart = {
 	age: AgeTrimestres;
 	motif?: "carriereLongue" | "inaptitude";
@@ -22,7 +28,7 @@ const AGE_DEBUT_PRECOCE = 21;
  * profil, il peut aussi partir pour inaptitude, accepter une décote ou continuer de travailler
  * après le taux plein : chaque penchant du profil est comparé à un seuil du comportement.
  */
-export function decideLiquidation(
+function decideLiquidation(
 	carriere: Carriere,
 	compte: CompteCarriere,
 	g: BaremeGeneration,
@@ -134,4 +140,5 @@ export type Decisions = {
 	depart: typeof decideLiquidation;
 };
 
+/** Décisions par défaut du modèle de la France. */
 export const DECISIONS: Decisions = { depart: decideLiquidation };

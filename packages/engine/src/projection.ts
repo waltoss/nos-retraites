@@ -1,3 +1,16 @@
+/**
+ * Projection d'un scénario dans le temps.
+ *
+ * Ce module cache deux décisions. La première : la pension de chacun est calculée une seule fois
+ * (`prepareProjection`), puis rangée en colonnes par régime selon ce qu'elle devient après le
+ * départ ; lire une année n'est alors qu'une somme, ce qui tient le budget de performance. La
+ * seconde : un individu ne meurt pas, il pèse chaque année le nombre de personnes réelles de son
+ * âge, de son sexe et de son champ. Tout appelant passe par la préparation et ne connaît ni les
+ * colonnes ni le calcul des poids.
+ *
+ * Conventions : montants en euros de l'année de référence des barèmes ; âge = année − année de
+ * naissance (âge atteint dans l'année) ; âges de départ en trimestres.
+ */
 import type { Modele, Regime } from "./affiliation.ts";
 import type { Baremes } from "./baremes/types.ts";
 import type { CompteCarriere } from "./compte.ts";
@@ -35,6 +48,7 @@ import type { Individu, Pension } from "./types.ts";
 /** Population réelle projetée, année par année. Une année absente reprend la dernière connue. */
 export type PyramidesProjetees = Readonly<Record<number, Pyramide>>;
 
+/** Cadre d'une projection : années, population réelle, champ regardé et année d'effet du scénario. */
 export interface OptionsProjection {
 	debut: number;
 	fin: number;
@@ -60,6 +74,7 @@ export interface OptionsProjection {
 	modele?: Modele;
 }
 
+/** Agrégats du champ une année de la projection. Effectifs en personnes réelles. */
 export interface AnneeProjetee {
 	annee: number;
 	cotisants: number;
@@ -91,6 +106,7 @@ export interface AnneeProjetee {
 	};
 }
 
+/** Départ et première pension d'une génération dans le champ, chacun pesant ce que sa cellule pèse à 65 ans. */
 export interface GenerationProjetee {
 	generation: number;
 	ageMoyenDepart: number;
@@ -98,6 +114,7 @@ export interface GenerationProjetee {
 	pensionMoyenne: number;
 }
 
+/** Une ligne par année de `debut` à `fin`, une par génération simulée. */
 export interface Projection {
 	annees: AnneeProjetee[];
 	generations: GenerationProjetee[];
@@ -242,6 +259,7 @@ function rangerPensions(
 	return { ...tout, differes, depuis, debut, ageDebut };
 }
 
+/** Cellule de pondération d'un individu dans un champ : sexe, année de naissance et ce que le champ y ajoute. Clé de `Preparation.simules`. */
 export const cleDe = (champ: Champ) => (individu: Individu) =>
 	`${individu.carriere.sexe}${individu.carriere.anneeNaissance}${champ.cellule?.(individu.carriere) ?? ""}`;
 
@@ -505,7 +523,7 @@ export function pensionVersee(
 }
 
 /** La même chose pour les autres régimes simulés, hors du champ ; 0 avant le départ. */
-export function pensionVerseeHorsChamp(
+function pensionVerseeHorsChamp(
 	prep: Preparation,
 	k: number,
 	annee: number,

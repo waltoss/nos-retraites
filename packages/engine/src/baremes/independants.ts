@@ -1,3 +1,7 @@
+/**
+ * Barème des artisans et commerçants, lu dans `independants.data.json`
+ * (scripts/build/independants.ts).
+ */
 import data from "./independants.data.json" with { type: "json" };
 import {
 	type BaremeIndependants,
@@ -6,7 +10,7 @@ import {
 } from "./types.ts";
 
 /**
- * Barème des artisans et commerçants, généré par scripts/build-independants.ts à partir de
+ * Barème des artisans et commerçants, généré par scripts/build/independants.ts à partir de
  * data/baremes/independants.json.
  *
  * Simplifications du calcul des points de retraite complémentaire :
@@ -59,6 +63,7 @@ function pointsAnnee(
 				valeur(serie(commercants.achat), annee);
 }
 
+/** Barème de la retraite complémentaire des artisans et commerçants (RCI), généré par scripts/build/independants.ts. */
 export const BAREME_INDEPENDANTS: BaremeIndependants = {
 	pointsAnnee,
 	valeurDeServiceDuPoint: rci.valeurDeServiceDuPoint,

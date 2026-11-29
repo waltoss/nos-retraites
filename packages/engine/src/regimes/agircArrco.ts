@@ -1,7 +1,11 @@
+/**
+ * Calcul d'une pension Agirc-Arrco à partir de points déjà cumulés.
+ */
 import type { BaremeAgircArrco } from "../baremes/types.ts";
 import type { Cumul } from "../compte.ts";
 import type { Carriere, DetailAgircArrco } from "../types.ts";
 
+/** Pension Agirc-Arrco : points cumulés × valeur de service, minorée du coefficient d'anticipation selon les trimestres manquants au régime de base. */
 export function computeAgircArrco(
 	carriere: Carriere,
 	cumul: Cumul,

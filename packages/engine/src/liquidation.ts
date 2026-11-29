@@ -1,3 +1,8 @@
+/**
+ * Liquidation d'une carrière entière, tous régimes simulés. Ce module cache la coordination entre
+ * affiliations : laquelle est principale et décide du départ, dans quel ordre les autres liquident,
+ * ce que chacune sait de la pension des précédentes. Il ne connaît aucune règle de régime.
+ */
 import type { Affiliation, Modele } from "./affiliation.ts";
 import { detailCotisations } from "./affiliations/prive.ts";
 import type { Baremes } from "./baremes/types.ts";
@@ -53,18 +58,6 @@ function groupesDe(carriere: Carriere, modele: Modele): Groupe[] {
 	return groupes.sort((x, y) => total(y) - total(x));
 }
 
-/**
- * Affiliations simulées d'une carrière, la principale en tête : celle où l'individu a le plus
- * travaillé, qui décide de son départ. Une carrière qui n'en a aucune prend celle par défaut.
- */
-export function affiliationsDe(
-	carriere: Carriere,
-	modele: Modele = MODELE,
-): AffiliationId[] {
-	const ids = groupesDe(carriere, modele).flatMap((g) => g.ids);
-	return ids.length > 0 ? ids : [modele.parDefaut];
-}
-
 function affiliation(modele: Modele, id: AffiliationId) {
 	const a = modele.affiliations[id];
 	if (!a) throw new Error(`Affiliation inconnue du modèle : ${id}`);
@@ -107,6 +100,7 @@ export function buildCompte(
 	return principal;
 }
 
+/** Options de `computePension`. Sans âge imposé, c'est la décision de départ du modèle qui fixe la liquidation. */
 export type OptionsPension = {
 	regles?: ReglesScenario;
 	/** Âge de départ imposé ; sinon le comportement par défaut s'applique. */
@@ -178,7 +172,7 @@ export function computePension(
  * La même pension après l'écrêtement du scénario : il se juge sur le total, et chaque régime
  * en porte sa part. Sans écrêtement, ou quand il ne retire rien, la pension est rendue telle quelle.
  */
-export function ecreterPension(
+function ecreterPension(
 	pension: Pension,
 	regles: ReglesScenario | undefined,
 ): Pension {

@@ -174,7 +174,10 @@ describe("photographie du moteur", () => {
 				);
 			return empreinte(v);
 		};
-		expect({ prive: lire("prive"), publique: lire("publique") }).toMatchSnapshot();
+		expect({
+			prive: lire("prive"),
+			publique: lire("publique"),
+		}).toMatchSnapshot();
 	});
 
 	for (const [nom, regles] of Object.entries(SCENARIOS))

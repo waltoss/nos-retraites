@@ -1,3 +1,7 @@
+/**
+ * Hypothèses du générateur du privé, réglées par scripts/calibrate/calage.ts, et les facteurs par lesquels un
+ * scénario les déplace (chômage, emploi des seniors, écart de salaire).
+ */
 import donnees from "./hypotheses.data.json" with { type: "json" };
 import type { HypothesesIndependants } from "./hypothesesIndependants.ts";
 import type { HypothesesSalariesAgricoles } from "./hypothesesSalariesAgricoles.ts";
@@ -6,7 +10,7 @@ import type { HypothesesSalariesAgricoles } from "./hypothesesSalariesAgricoles.
  * Hypothèses du générateur de carrières.
  *
  * Ce ne sont PAS des paramètres légaux ni des statistiques publiées : ce sont les
- * paramètres libres du modèle. Une partie est ajustée par `scripts/calage.ts` sur les
+ * paramètres libres du modèle. Une partie est ajustée par `scripts/calibrate/calage.ts` sur les
  * durées de carrière et les pensions de la génération 1953 (Drees, EIR 2020) ; le reste
  * est posé à la main.
  */
@@ -163,7 +167,7 @@ export interface ComportementDepart {
 	trimestresSurcote: number;
 }
 
-/** Valeurs calées par `scripts/calage.ts`, qui réécrit `hypotheses.data.json`. */
+/** Valeurs calées par `scripts/calibrate/calage.ts`, qui réécrit `hypotheses.data.json`. */
 export const HYPOTHESES: Hypotheses = donnees as unknown as Hypotheses;
 
 /**
@@ -184,6 +188,7 @@ export interface Facteurs {
 	ecartSalaireFemmes?: number;
 }
 
+/** Hypothèses du générateur une fois les facteurs d'un scénario appliqués ; sans facteur, les mêmes hypothèses. */
 export function appliquerFacteurs(h: Hypotheses, f: Facteurs = {}): Hypotheses {
 	return {
 		...h,

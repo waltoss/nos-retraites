@@ -32,9 +32,15 @@ export function valeursAnnee(_c: Carriere, a: AnneeCarriere): number[] {
 		a.affiliation === "autre" && moisParEtat(a).emploi > 0 ? 1 : 0,
 		// Primes d'une année de fonctionnaire.
 		a.affiliation === "prive" || a.affiliation === "autre" ? -1 : ou(a.primes),
-		["prive", "autre", "sre", "cnracl", "militaire", "artisan", "commercant"].indexOf(
-			a.affiliation,
-		),
+		[
+			"prive",
+			"autre",
+			"sre",
+			"cnracl",
+			"militaire",
+			"artisan",
+			"commercant",
+		].indexOf(a.affiliation),
 		a.alternance ? 1 : 0,
 		a.avpf ? 1 : 0,
 	];

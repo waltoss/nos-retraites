@@ -7,15 +7,11 @@ import {
 	useLocation,
 } from "@tanstack/react-router";
 import { useEffect, useRef } from "react";
+import { ANNEE_DEFAUT, lireAnnee } from "../annee";
 import "@fontsource-variable/figtree";
 import "@fontsource-variable/fraunces";
 import { Icon, type IconName } from "../components/Icons";
-import {
-	ANNEE_DEFAUT,
-	lireAnnee,
-	lireReglages,
-	type Reglages,
-} from "../leviers";
+import { lireReglages, type Reglages } from "../leviers";
 import { ScenarioProvider, useScenario } from "../scenario";
 import appCss from "../styles.css?url";
 

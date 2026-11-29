@@ -6,6 +6,7 @@ export interface Rng {
 	normal(): number;
 }
 
+/** Générateur pseudo-aléatoire déterministe (mulberry32) : la même graine rend la même suite sur toutes les plateformes. */
 export function createRng(graine: number): Rng {
 	let a = graine >>> 0;
 	const next = () => {

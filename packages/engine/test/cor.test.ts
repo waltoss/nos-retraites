@@ -14,12 +14,12 @@ import validation from "../../../data/references/validation.json" with {
 import {
 	type AnneeCarriere,
 	BAREMES_FRANCE as B,
-	carriereType,
 	buildCompte,
 	type Carriere,
+	carriereType,
 	computePension,
-	valeur,
 	detail,
+	valeur,
 } from "../src/index.ts";
 
 const GENERATION = 1964;
@@ -96,7 +96,8 @@ function tauxRemplacementNet(cas: Cas) {
 		rmpt(anneeDepart) /
 		denominateur;
 	const complementaire =
-		(detail(pension, "agircArrco").pensionAnnuelle * (1 - cas.prelevements - maladie)) /
+		(detail(pension, "agircArrco").pensionAnnuelle *
+			(1 - cas.prelevements - maladie)) /
 		rmpt(anneeDepart) /
 		denominateur;
 	return { pension, cnav, complementaire, total: cnav + complementaire };

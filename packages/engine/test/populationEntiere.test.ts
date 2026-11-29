@@ -125,6 +125,7 @@ describe("fonctionnaire passé par le privé", () => {
 		expect(p.liquidation.age).toBe(46 * 4);
 		const cnav = detail(p, "cnav");
 		expect(cnav.liquidation?.age).toBeGreaterThanOrEqual(62 * 4);
+		if (!cnav.liquidation) throw new Error("le privé n'a pas liquidé");
 		expect(detail(p, "agircArrco").liquidation).toEqual(cnav.liquidation);
 		expect(departDuChamp(CHAMP_PRIVE, p)).toEqual(cnav.liquidation);
 		expect(departDuChamp(CHAMP_PUBLIC, p)).toEqual(p.liquidation);
@@ -203,7 +204,12 @@ describe("population entière", () => {
 			if (!a || !s || !f) throw new Error("année absente");
 			expect(f.cotisants).toBeGreaterThan(0);
 			expect(f.pensions).toBeGreaterThan(0);
-			for (const cle of ["cotisants", "cotisations", "retraites", "pensions"] as const)
+			for (const cle of [
+				"cotisants",
+				"cotisations",
+				"retraites",
+				"pensions",
+			] as const)
 				expect(a[cle] / (s[cle] + f[cle])).toBeCloseTo(1, 9);
 			// Les pensions et cotisations de fonctionnaire ont leur propre champ : elles ne sont pas ici.
 			expect(a.autres.pensions / s.autres.pensions).toBeCloseTo(1, 9);
@@ -213,15 +219,29 @@ describe("population entière", () => {
 	test("regardée dans le champ des fonctionnaires, elle donne leurs seules pensions de fonctionnaire", () => {
 		const vus = projeter(rechamper(tout, CHAMP_PUBLIC)).annees;
 		const seuls = projeter(
-			prepareProjection(entiere.slice(prive.length), B, {}, {
-				...options(entiere.slice(prive.length)),
-				champ: CHAMP_PUBLIC,
-			}),
+			prepareProjection(
+				entiere.slice(prive.length),
+				B,
+				{},
+				{
+					...options(entiere.slice(prive.length)),
+					champ: CHAMP_PUBLIC,
+				},
+			),
 		).annees;
 		for (const k of [0, 10, 34]) {
-			expect((vus[k]?.pensions ?? 0) / (seuls[k]?.pensions ?? 1)).toBeCloseTo(1, 9);
-			expect((vus[k]?.retraites ?? 0) / (seuls[k]?.retraites ?? 1)).toBeCloseTo(1, 9);
-			expect((vus[k]?.cotisants ?? 0) / (seuls[k]?.cotisants ?? 1)).toBeCloseTo(1, 9);
+			expect((vus[k]?.pensions ?? 0) / (seuls[k]?.pensions ?? 1)).toBeCloseTo(
+				1,
+				9,
+			);
+			expect((vus[k]?.retraites ?? 0) / (seuls[k]?.retraites ?? 1)).toBeCloseTo(
+				1,
+				9,
+			);
+			expect((vus[k]?.cotisants ?? 0) / (seuls[k]?.cotisants ?? 1)).toBeCloseTo(
+				1,
+				9,
+			);
 		}
 		// Un fonctionnaire jamais salarié n'est ni cotisant ni retraité du privé.
 		const pensions = computePensions(entiere, B, {}, tout.comptes);

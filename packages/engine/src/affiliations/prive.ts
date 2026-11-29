@@ -1,3 +1,8 @@
+/**
+ * Affiliation des salariés du privé, agriculture comprise : régime général et Agirc-Arrco. Elle
+ * cache l'ordre des opérations d'une liquidation (départ, taux, minimum contributif et son plafond
+ * tous régimes, complémentaire) et le détail des cotisations par tranche.
+ */
 import type {
 	Affiliation,
 	Liquide,

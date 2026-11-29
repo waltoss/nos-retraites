@@ -1,7 +1,9 @@
 /** Paramètres légaux normalisés, tels que le moteur les consomme. Les valeurs viennent de data/baremes. */
 
+/** Une valeur par année civile ; se lit avec `valeur`, qui prolonge la série hors de sa plage. */
 export type SerieAnnuelle = Readonly<Record<number, number>>;
 
+/** Paramètres du régime général qui dépendent de l'année de naissance. Âges et durées en trimestres. */
 export interface BaremeGeneration {
 	/** Âge légal d'ouverture des droits, en trimestres. */
 	ageLegal: number;
@@ -27,6 +29,7 @@ export interface BorneCarriereLongue {
 	dureeCotisee: number;
 }
 
+/** Barème du régime général (Cnav) : séries annuelles et paramètres par génération. */
 export interface BaremeCnav {
 	/** Plafond annuel de la Sécurité sociale, en euros. */
 	pass: SerieAnnuelle;
@@ -93,6 +96,7 @@ export interface BaremeCnav {
 	tauxCotisation: { plafonne: number; deplafonne: number };
 }
 
+/** Barème de la retraite complémentaire des salariés du privé (Agirc-Arrco). */
 export interface BaremeAgircArrco {
 	/**
 	 * Points acquis sur une année de salaire, exprimés en points Agirc-Arrco
@@ -226,6 +230,7 @@ export type BaremeIndependants = {
 	};
 };
 
+/** Tous les barèmes d'un calcul. Montants en euros de `anneeReference` ; fonction publique et indépendants sont facultatifs. */
 export interface Baremes {
 	anneeReference: number;
 	cnav: BaremeCnav;
@@ -259,6 +264,7 @@ export function valeur(serie: SerieAnnuelle, annee: number): number {
 
 const BORNES_GENERATIONS = new WeakMap<object, { min: number; max: number }>();
 
+/** Barème d'une génération ; hors du barème, celui de la génération connue la plus proche. */
 export function baremeGeneration(
 	b: BaremeCnav,
 	anneeNaissance: number,

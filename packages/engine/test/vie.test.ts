@@ -49,7 +49,10 @@ describe("vie", () => {
 		expect(quotient(LOIS, "H", 1990, 70)).toBe(q2025);
 		expect(quotient(LOIS, "H", 2200, 70)).toBe(q2075);
 		// Une seule table : la mortalité d'un moment, la même chaque année.
-		const moment = { ...LOIS, quotients: { femmes: [gompertz(1)], hommes: [gompertz(1)] } };
+		const moment = {
+			...LOIS,
+			quotients: { femmes: [gompertz(1)], hommes: [gompertz(1)] },
+		};
 		expect(quotient(moment, "H", 2090, 70)).toBe(q2025);
 	});
 
@@ -123,7 +126,12 @@ describe("vie", () => {
 		for (const annee of [2026, 2046, 2071])
 			for (const sexe of ["femmes", "hommes"] as const) {
 				const table = Array.from({ length: 111 }, (_, age) =>
-					quotient(LOIS_DE_MORTALITE, sexe === "femmes" ? "F" : "H", annee, age),
+					quotient(
+						LOIS_DE_MORTALITE,
+						sexe === "femmes" ? "F" : "H",
+						annee,
+						age,
+					),
 				);
 				const neutre = LOIS_DE_MORTALITE.relatif[sexe].map((l) =>
 					l.map(() => 1),
@@ -140,7 +148,10 @@ describe("vie", () => {
 					const insee = publiee[sexe].esperanceDeViePubliee[cle]?.[
 						annee - projetee.anneeDebut
 					] as number;
-					const e = anneesRestantes(loiDeSurvie(moment, "F", 1900, 0, age), age);
+					const e = anneesRestantes(
+						loiDeSurvie(moment, "F", 1900, 0, age),
+						age,
+					);
 					expect(Math.abs(e - insee)).toBeLessThan(0.05);
 				}
 			}

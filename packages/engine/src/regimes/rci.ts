@@ -1,3 +1,6 @@
+/**
+ * Calcul d'une pension complémentaire d'artisan ou de commerçant (RCI) à partir de ses points.
+ */
 import type { BaremeIndependants } from "../baremes/types.ts";
 import type { DetailRci } from "../types.ts";
 

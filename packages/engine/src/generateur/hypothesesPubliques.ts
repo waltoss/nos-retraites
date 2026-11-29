@@ -1,3 +1,6 @@
+/**
+ * Hypothèses des carrières de fonctionnaire, par régime (`hypothesesPubliques.data.json`).
+ */
 import type {
 	CategorieFonctionnaire,
 	RegimeFonctionPublique,
@@ -95,5 +98,6 @@ export interface HypothesesPubliques {
 	depart: ParRegime<ComportementDepart>;
 }
 
+/** Hypothèses des carrières de fonctionnaire, réglées à la main sur scripts/validate/backtest-public.ts. */
 export const HYPOTHESES_PUBLIQUES: HypothesesPubliques =
 	donnees as unknown as HypothesesPubliques;

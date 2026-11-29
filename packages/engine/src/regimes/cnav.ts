@@ -1,3 +1,7 @@
+/**
+ * Règles du régime général : trimestres pour enfants, trimestres manquants, salaire annuel moyen,
+ * taux, proratisation, minimum contributif. Âges et durées en trimestres.
+ */
 import type { BaremeCnav, BaremeGeneration } from "../baremes/types.ts";
 import type { CompteCarriere, Cumul } from "../compte.ts";
 import type { AgeTrimestres, Carriere, DetailCnav } from "../types.ts";
@@ -46,6 +50,7 @@ export function salaireAnnuelMoyen(
 	return retenus.reduce((t, s) => t + s, 0) / retenus.length;
 }
 
+/** Pension du régime général à un âge donné : salaire annuel moyen × taux × proratisation, portée au minimum contributif pour un départ au taux plein, puis surcote et majoration pour enfants. */
 export function computeCnav(
 	carriere: Carriere,
 	compte: CompteCarriere,

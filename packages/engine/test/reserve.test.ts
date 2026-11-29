@@ -71,7 +71,9 @@ describe("réserve d'un régime", () => {
 		expect(droit[0]?.pensions).toBeCloseTo(5, 12);
 		expect((droit[1]?.pensions ?? 0) / 12).toBeCloseTo(0.55, 12);
 		const scenario = cadrerFlux(reference, flux([10, 12], [5, 8.1]), cadre);
-		expect((scenario[1]?.pensions ?? 0) / (droit[1]?.pensions ?? 1)).toBeCloseTo(0.9, 12);
+		expect(
+			(scenario[1]?.pensions ?? 0) / (droit[1]?.pensions ?? 1),
+		).toBeCloseTo(0.9, 12);
 	});
 });
 
@@ -80,7 +82,12 @@ const annee = (a: number, solde: number, soldeHorsEtat = solde) =>
 	({ annee: a, solde, soldeHorsEtat }) as AnneeSysteme;
 
 describe("intérêts du système entier", () => {
-	const h = { annee: 2025, reserves: 120, dette: 20, taux: { 2026: 0.02, 2027: 0.01 } };
+	const h = {
+		annee: 2025,
+		reserves: 120,
+		dette: 20,
+		taux: { 2026: 0.02, 2027: 0.01 },
+	};
 
 	test("la situation nette rapporte, puis le solde s'y ajoute", () => {
 		const r = ajouterInterets([annee(2026, -10), annee(2027, -10)], h);
@@ -102,7 +109,10 @@ describe("intérêts du système entier", () => {
 	});
 
 	test("au-delà de la série, le dernier taux connu continue", () => {
-		const r = ajouterInterets([annee(2026, 0), annee(2027, 0), annee(2028, 0)], h);
+		const r = ajouterInterets(
+			[annee(2026, 0), annee(2027, 0), annee(2028, 0)],
+			h,
+		);
 		expect(r[2]?.interets?.officiel).toBeCloseTo(102 * 1.01 * 0.01, 12);
 	});
 
@@ -112,6 +122,7 @@ describe("intérêts du système entier", () => {
 		expect(PATRIMOINE_SYSTEME.reserves / 1e9).toBeLessThan(244.6 * 1.03);
 		expect(PATRIMOINE_SYSTEME.dette / 1e9).toBeGreaterThan(29.3);
 		expect(PATRIMOINE_SYSTEME.dette / 1e9).toBeLessThan(29.3 * 1.03);
-		for (let a = 2026; a <= 2070; a++) expect(PATRIMOINE_SYSTEME.taux[a]).toBeNumber();
+		for (let a = 2026; a <= 2070; a++)
+			expect(PATRIMOINE_SYSTEME.taux[a]).toBeNumber();
 	});
 });

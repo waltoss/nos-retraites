@@ -1,3 +1,7 @@
+/**
+ * Barèmes inventés, aux chiffres ronds, pour les tests qui vérifient un calcul à la main. Ne
+ * décrivent aucun droit réel.
+ */
 import type { Baremes } from "./types.ts";
 
 /** Barème fictif aux chiffres ronds, pour vérifier les formules à la main. */

@@ -1,3 +1,7 @@
+/**
+ * Barèmes du droit en vigueur. Ce module cache le format des données générées
+ * (`france.data.json`, scripts/build/baremes.ts) : le reste du moteur ne lit que `Baremes`.
+ */
 import fp from "./fonctionPublique.data.json" with { type: "json" };
 import data from "./france.data.json" with { type: "json" };
 import { BAREME_INDEPENDANTS } from "./independants.ts";
@@ -11,12 +15,12 @@ import {
 } from "./types.ts";
 
 /**
- * Barèmes français, générés par scripts/build-baremes.ts à partir de data/baremes.
+ * Barèmes français, générés par scripts/build/baremes.ts à partir de data/baremes.
  *
  * Simplifications du calcul des points de retraite complémentaire avant 2019 :
  * - avant 1999, la caisse Arrco est supposée être l'UNIRS, dont les points sont convertis en points Arrco ;
  * - de 1957 à 2018 les points sont attribués au taux moyen réellement pratiqué chaque année
- *   (Agirc-Arrco, scripts/build-historique.ts), et non au taux de chaque entreprise ;
+ *   (Agirc-Arrco, scripts/build/historique.ts), et non au taux de chaque entreprise ;
  * - la garantie minimale de points des cadres (1989 à 2018) vaut pour une année complète ;
  * - avant 1960, les points sont reconstitués au barème de 1960, à salaire égal en part du plafond.
  */
@@ -92,6 +96,7 @@ function pointsAnnee(
 	return cotisationsArrco / prixArrco + pointsAgirc;
 }
 
+/** Barèmes du droit en vigueur en France, générés depuis `data/baremes` (scripts/build/baremes.ts). Montants en euros de `anneeReference`. */
 export const BAREMES_FRANCE: Baremes = {
 	anneeReference: data.anneeReference,
 	independants: BAREME_INDEPENDANTS,
@@ -160,7 +165,7 @@ export const BAREMES_FRANCE: Baremes = {
 			] as number,
 		majorationTroisEnfants: a.majorationTroisEnfants,
 	},
-	// Généré par scripts/build-fonction-publique.ts.
+	// Généré par scripts/build/fonction-publique.ts.
 	fonctionPublique: {
 		tauxPlein: fp.tauxPlein,
 		tauxMaximalAvecBonifications: fp.tauxMaximalAvecBonifications,

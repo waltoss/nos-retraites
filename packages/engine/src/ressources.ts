@@ -1,3 +1,7 @@
+/**
+ * Ressources hors cotisations du système, par poste, chacun suivant son assiette, et ressources
+ * nouvelles d'un scénario.
+ */
 import data from "./systeme/ressources.data.json" with { type: "json" };
 import type { AnneeSysteme } from "./systeme.ts";
 
@@ -29,6 +33,7 @@ export const ASSIETTES: Record<
 	inchangee: { libelle: "rien : il ne bouge pas", rapport: () => 1 },
 };
 
+/** Postes de ressources hors cotisations, dans le découpage du COR. */
 export type PosteId =
 	| "contributionsEquilibre"
 	| "subventionsEquilibre"
@@ -75,7 +80,7 @@ const ASSIETTE_DES_POSTES: Partial<Record<PosteId, Assiette>> = {};
 
 const sommeDesParts = data.postes.reduce((t, p) => t + p.part, 0);
 
-/** Structure des ressources hors cotisations (COR, tableau 2.2 ; scripts/build-systeme.ts). */
+/** Structure des ressources hors cotisations (COR, tableau 2.2 ; scripts/build/systeme.ts). */
 export const POSTES_RESSOURCES: PosteRessources[] = data.postes.map((p) => ({
 	id: p.id as PosteId,
 	libelle: LIBELLES[p.id as PosteId],
@@ -84,6 +89,7 @@ export const POSTES_RESSOURCES: PosteRessources[] = data.postes.map((p) => ({
 	assiette: ASSIETTE_DES_POSTES[p.id as PosteId] ?? "masseSalariale",
 }));
 
+/** D'où vient la répartition des ressources par poste, et l'année qu'elle décrit. */
 export const SOURCE_RESSOURCES = {
 	source: data.source,
 	url: data.url,
@@ -124,6 +130,7 @@ type Calcul<T extends RessourceNouvelle["type"]> = (
 	depart: AnneeSysteme,
 ) => number;
 
+/** Façon de chiffrer une ressource nouvelle, par type : montant de l'année, en euros de l'année de référence. Un type nouveau s'ajoute ici. */
 export const CALCULS_RESSOURCES: {
 	[T in RessourceNouvelle["type"]]: Calcul<T>;
 } = {

@@ -11,7 +11,7 @@ import { euros } from "../format";
 import { AFFILIATIONS, affiliationDe, statutDe } from "../regimes";
 import { cadrer } from "./Histogram";
 
-export const ETATS: Record<Etat, { label: string; couleur: string }> = {
+const ETATS: Record<Etat, { label: string; couleur: string }> = {
 	emploi: { label: "En emploi", couleur: "var(--cotisants)" },
 	chomage: { label: "Au chômage", couleur: "var(--besoin)" },
 	maladieMaternite: { label: "Maladie ou maternité", couleur: "#c9a227" },

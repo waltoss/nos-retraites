@@ -6,8 +6,8 @@
 import { describe, expect, test } from "bun:test";
 import {
 	type AnneeCarriere,
-	BAREME_INDEPENDANTS,
 	BAREMES_FRANCE as B,
+	BAREME_INDEPENDANTS,
 	type Carriere,
 	computePension,
 	computePensions,
@@ -122,10 +122,19 @@ describe("pension d'un indépendant", () => {
 		for (const a of c.annees) {
 			const rang = a.annee - 1965;
 			const part =
-				rang < Math.floor(age / 4) ? 1 : rang === Math.floor(age / 4) ? (age % 4) / 4 : 0;
+				rang < Math.floor(age / 4)
+					? 1
+					: rang === Math.floor(age / 4)
+						? (age % 4) / 4
+						: 0;
 			attendus +=
 				part *
-				BAREME_INDEPENDANTS.pointsAnnee(a.annee, 25000, pass(a.annee), "commercant");
+				BAREME_INDEPENDANTS.pointsAnnee(
+					a.annee,
+					25000,
+					pass(a.annee),
+					"commercant",
+				);
 		}
 		const rci = detail(p, "rci");
 		expect(rci.points).toBeCloseTo(attendus, 6);
@@ -190,7 +199,9 @@ describe("population", () => {
 			expect(p?.parRegime.agircArrco).toEqual(q?.parRegime.agircArrco);
 			if (i.carriere.annees.some(estIndependant)) {
 				independants++;
-				expect(p?.mensuelleBrute).toBeGreaterThanOrEqual(q?.mensuelleBrute ?? 0);
+				expect(p?.mensuelleBrute).toBeGreaterThanOrEqual(
+					q?.mensuelleBrute ?? 0,
+				);
 			} else expect(p).toEqual(q);
 		});
 		// Entre 15 et 25 % des individus du privé ont une période d'indépendant.

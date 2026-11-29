@@ -1,3 +1,7 @@
+/**
+ * Inscription des affiliations et des régimes de la France. C'est le seul endroit qui les nomme
+ * tous.
+ */
 import type { Modele } from "./affiliation.ts";
 import { affiliationFonctionPublique } from "./affiliations/fonctionPublique.ts";
 import { INDEPENDANT } from "./affiliations/independant.ts";

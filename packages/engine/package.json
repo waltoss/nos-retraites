@@ -1,9 +1,21 @@
 {
-  "name": "@nos-retraites/engine",
-  "version": "0.0.0",
-  "private": true,
-  "type": "module",
-  "license": "AGPL-3.0-only",
-  "exports": { ".": "./src/index.ts" },
-  "scripts": { "typecheck": "tsc --noEmit -p ." }
+	"name": "@nos-retraites/engine",
+	"version": "0.0.0",
+	"description": "Moteur de microsimulation du système de retraite français : carrières, liquidation, projection",
+	"private": true,
+	"license": "AGPL-3.0-only",
+	"homepage": "https://nos-retraites.app/modele",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/waltoss/nos-retraites.git",
+		"directory": "packages/engine"
+	},
+	"type": "module",
+	"sideEffects": false,
+	"exports": {
+		".": "./src/index.ts"
+	},
+	"scripts": {
+		"typecheck": "tsc --noEmit -p ."
+	}
 }

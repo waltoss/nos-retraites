@@ -1,7 +1,7 @@
 import donnees from "./accueil.json";
 
 /**
- * Chiffres figés par `bun scripts/build-accueil.ts` : la loi actuelle et chaque scénario type,
+ * Chiffres figés par `bun scripts/build/accueil.ts` : la loi actuelle et chaque scénario type,
  * calculés par le moteur du site à la construction. L'accueil et la page Scénarios les affichent
  * tout de suite, sans faire tourner le moteur sur le téléphone.
  */

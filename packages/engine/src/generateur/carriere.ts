@@ -1,3 +1,8 @@
+/**
+ * Générateur de carrières des salariés du privé : une chaîne d'états annuels (emploi, chômage,
+ * maladie, inactivité) et des salaires, tirés d'une graine par individu. Tout l'aléa d'une carrière
+ * est ici ; les lois viennent de `hypotheses.ts`, calées sur les séries publiées.
+ */
 import { type Baremes, valeur } from "../baremes/types.ts";
 import { quantileNormal, type Rng } from "../rng.ts";
 import {

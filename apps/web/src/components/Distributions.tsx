@@ -1,5 +1,5 @@
-import type { ResultatLeger } from "../engine.worker";
 import { personnes } from "../format";
+import type { ResultatLeger } from "../worker/protocole";
 import { Histogram } from "./Histogram";
 import { Icon } from "./Icons";
 

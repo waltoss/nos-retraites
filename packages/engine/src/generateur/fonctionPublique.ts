@@ -1,3 +1,7 @@
+/**
+ * Générateur de carrières des fonctionnaires : entrée, traitement indiciaire, primes, départ
+ * éventuel pour invalidité ou radiation des militaires.
+ */
 import { type Baremes, valeur } from "../baremes/types.ts";
 import type { Rng } from "../rng.ts";
 import {
@@ -41,7 +45,7 @@ function interpole(
  * Ensuite, en euros constants : hypothèse que les traitements suivent les salaires du privé,
  * donc le plafond de la Sécurité sociale.
  */
-export function indiceTraitement(
+function indiceTraitement(
 	annee: number,
 	h: HypothesesPubliques,
 	b: Baremes,
@@ -63,7 +67,8 @@ export function indiceTraitement(
  * Génère la carrière d'un fonctionnaire : quelques années dans le privé ou ailleurs, puis un emploi
  * continu dans la fonction publique jusqu'au départ. Le traitement suit l'âge et un rang permanent ;
  * les primes sont une part du traitement propre à l'individu.
- * Simplifications : ni temps partiel, ni interruption, ni invalidité, ni sortie de la fonction publique.
+ * Simplifications : temps partiel et invalidité tirés simplement, ni interruption ni sortie de la
+ * fonction publique.
  */
 export function generateCarriereFonctionPublique(
 	anneeNaissance: number,

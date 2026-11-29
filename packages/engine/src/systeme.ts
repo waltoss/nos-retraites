@@ -1,3 +1,7 @@
+/**
+ * Du champ simulé au système entier. Les régimes non simulés forment un bloc résiduel calé sur le
+ * COR, qui ne suit dans un scénario que les règles communes à tous les régimes.
+ */
 import type { Projection } from "./projection.ts";
 import { type PosteId, repartirRessources } from "./ressources.ts";
 import data from "./systeme/cor.data.json" with { type: "json" };
@@ -16,13 +20,14 @@ export interface AnneeCadrage {
 	depensesAlignes?: number;
 }
 
+/** Trajectoire de référence du système entier, sur laquelle le bloc résiduel est calé. */
 export interface Cadrage {
 	/** Part des cotisations dans les ressources, supposée constante. */
 	partCotisations: number;
 	annees: Readonly<Record<number, AnneeCadrage>>;
 }
 
-/** Projections du COR de juin 2026, en euros de l'année de référence (scripts/build-systeme.ts). */
+/** Projections du COR de juin 2026, en euros de l'année de référence (scripts/build/systeme.ts). */
 export const CADRAGE_COR: Cadrage = {
 	partCotisations: data.partCotisations,
 	annees: data.annees as unknown as Record<number, AnneeCadrage>,

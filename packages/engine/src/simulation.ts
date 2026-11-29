@@ -1,3 +1,8 @@
+/**
+ * Population synthétique et photographie de l'année de référence. La population ne dépend que de
+ * la graine et des hypothèses, jamais des règles : deux scénarios comparent donc les mêmes
+ * individus.
+ */
 import type { Baremes } from "./baremes/types.ts";
 import type { CompteCarriere } from "./compte.ts";
 import { generateCarriere } from "./generateur/carriere.ts";
@@ -38,6 +43,7 @@ import { createRng, graineIndividu } from "./rng.ts";
 import { type Histogramme, histogramme, type Resume, resume } from "./stats.ts";
 import type { Individu, Liquidation, Pension } from "./types.ts";
 
+/** Ce qui définit une population simulée et sa photographie. */
 export interface Scenario {
 	/** Nombre d'individus simulés. */
 	taille: number;
@@ -56,8 +62,9 @@ export interface Scenario {
 /** Générations qui ont de 96 à 18 ans l'année de référence : celles que la pondération couvre. */
 export const GENERATIONS_PONDEREES = [1930, 2008] as const;
 /** S'y ajoutent les générations qui auront 18 ans d'ici la fin de la projection. */
-export const GENERATIONS_REFERENCE = [1930, 2052] as const;
+const GENERATIONS_REFERENCE = [1930, 2052] as const;
 
+/** Droit en vigueur, salariés du privé pondérés sur la population de la France. */
 export const SCENARIO_REFERENCE: Scenario = {
 	taille: 30000,
 	graine: 2025,
@@ -167,6 +174,7 @@ export function buildComptes(
 	return population.map((i) => buildCompte(i.carriere, b));
 }
 
+/** Retraités d'un sexe. Pensions mensuelles brutes, âge de départ en années. */
 export interface GroupeSexe {
 	effectif: number;
 	pensionMoyenne: number;
@@ -174,6 +182,7 @@ export interface GroupeSexe {
 	ageMoyenDepart: number;
 }
 
+/** Photographie d'une année : les deux distributions (cotisations, pensions) et leurs agrégats. */
 export interface Resultat {
 	/** Année photographiée. */
 	anneeReference: number;
@@ -209,8 +218,11 @@ export interface Resultat {
 	dureeMs: number;
 }
 
+/** Borne haute de l'histogramme des cotisations, en euros par an. */
 export const MAX_COTISATION = 30000;
+/** Borne haute de l'histogramme des pensions, en euros par mois. */
 export const MAX_PENSION = 5000;
+/** Nombre de classes des deux histogrammes. */
 export const NB_CLASSES = 40;
 
 /**
@@ -382,6 +394,7 @@ export interface EcartDecile {
 	partSortie: number;
 }
 
+/** Compare individu par individu les pensions de deux scénarios (`NaN` : pas à la retraite), par dixième de la pension de référence. */
 export function compareScenarios(
 	reference: Float64Array,
 	scenario: Float64Array,

@@ -1,3 +1,8 @@
+/**
+ * Compte de carrière : les droits acquis année par année, calculés une fois par carrière parce
+ * qu'ils ne dépendent pas des règles du scénario. Âges en années pour les tableaux, en trimestres
+ * pour les cumuls.
+ */
 import type { AffiliationId, AgeTrimestres, Carriere } from "./types.ts";
 
 /**
@@ -65,6 +70,7 @@ export function trimestresCotisesAvant(
 	return total;
 }
 
+/** Droits d'un compte cumulés jusqu'à un âge : trimestres par nature et points (voir `cumulJusqua`). */
 export type Cumul = {
 	trimestresAutresRegimes: number;
 	trimestresReputes: number;

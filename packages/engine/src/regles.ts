@@ -1,3 +1,8 @@
+/**
+ * Règles d'un scénario. Une politique est un objet de données (`ReglesScenario`) ; ce module cache
+ * comment elle devient des barèmes : montée en charge par génération depuis l'année d'effet,
+ * règles propres à une affiliation ou à des générations, écrêtement.
+ */
 import {
 	type BaremeGeneration,
 	type Baremes,
@@ -300,10 +305,7 @@ function avancer(
  * Première génération concernée par une réforme : celle qui atteint son âge légal
  * du droit en vigueur l'année d'effet ou après.
  */
-export function premiereGenerationConcernee(
-	b: Baremes,
-	anneeEffet: number,
-): number {
+function premiereGenerationConcernee(b: Baremes, anneeEffet: number): number {
 	let generation = anneeEffet - 70;
 	while (
 		generation + baremeGeneration(b.cnav, generation).ageLegal / 4 <
@@ -313,6 +315,7 @@ export function premiereGenerationConcernee(
 	return generation;
 }
 
+/** Âge légal, durée requise et âge du taux plein automatique visés pour une génération, en trimestres. */
 export type Vise = {
 	ageLegal: number;
 	dureeRequise: number;
@@ -393,6 +396,7 @@ export function viseGeneration(
 			};
 }
 
+/** Barème d'une génération une fois les règles du scénario appliquées, montée en charge comprise. Sans règle, celui du droit en vigueur. */
 export function reglesGeneration(
 	anneeNaissance: number,
 	b: Baremes,

@@ -1,19 +1,31 @@
 {
-  "name": "nos-retraites",
-  "private": true,
-  "type": "module",
-  "workspaces": ["packages/*", "apps/*"],
-  "scripts": {
-    "dev": "bun --filter web dev",
-    "build": "bun --filter web build",
-    "test": "bun test packages",
-    "typecheck": "bun --filter '*' typecheck",
-    "check": "biome check packages apps/web/src scripts",
-    "compare": "bun scripts/compare-drees.ts"
-  },
-  "devDependencies": {
-    "@biomejs/biome": "2.4.5",
-    "@types/bun": "latest",
-    "typescript": "^6.0.2"
-  }
+	"name": "nos-retraites",
+	"description": "Simulateur citoyen, indépendant et libre du système de retraite français",
+	"private": true,
+	"license": "AGPL-3.0-only",
+	"homepage": "https://nos-retraites.app",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/waltoss/nos-retraites.git"
+	},
+	"bugs": "https://github.com/waltoss/nos-retraites/issues",
+	"type": "module",
+	"workspaces": [
+		"packages/*",
+		"apps/*"
+	],
+	"scripts": {
+		"dev": "bun --filter web dev",
+		"build": "bun --filter web build",
+		"test": "bun test packages",
+		"typecheck": "bun --filter '*' typecheck && tsc --noEmit -p scripts",
+		"check": "biome check",
+		"verify": "bun run check && bun run typecheck && bun test packages && bun scripts/build/accueil.ts --verifie",
+		"data": "bun scripts/run.ts"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "2.4.5",
+		"@types/bun": "latest",
+		"typescript": "^6.0.2"
+	}
 }

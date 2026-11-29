@@ -19,7 +19,7 @@ const LOI = "loi";
 const PERSONNALISE = "personnalise";
 
 /** Le scénario type que les réglages en cours reproduisent exactement, s'il y en a un. */
-export function useScenarioType(): ScenarioType | undefined {
+function useScenarioType(): ScenarioType | undefined {
 	const { reglages, modifies } = useScenario();
 	return modifies === 0 ? undefined : scenarioDe(reglages);
 }

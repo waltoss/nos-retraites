@@ -1,4 +1,4 @@
-import { ANNEES } from "../leviers";
+import { ANNEES } from "../annee";
 import { useScenario } from "../scenario";
 
 /** Choix de l'année de la projection que montrent les chiffres et les distributions. */

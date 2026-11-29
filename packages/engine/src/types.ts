@@ -1,7 +1,9 @@
 /** Vocabulaire : voir CONTEXT.md à la racine. */
 
+/** Sexe à l'état civil. */
 export type Sexe = "F" | "H";
 
+/** Ce qu'un individu fait d'une année : l'état où il a passé le plus de mois. */
 export type Etat =
 	| "emploi"
 	| "chomage"
@@ -104,6 +106,7 @@ export function profilDepuis(u: number): Profil {
 	};
 }
 
+/** Carrière individuelle : l'unité de la simulation. */
 export type Carriere = {
 	anneeNaissance: number;
 	sexe: Sexe;
@@ -121,9 +124,12 @@ export type Carriere = {
 	fonctionPublique?: StatutFonctionnaire;
 };
 
+/** Les trois régimes de fonctionnaires simulés. */
 export type RegimeFonctionPublique = "sre" | "cnracl" | "militaire";
+/** Catégorie d'emploi d'un fonctionnaire, qui fixe son âge d'ouverture des droits. */
 export type CategorieFonctionnaire = "sedentaire" | "actif" | "superActif";
 
+/** Ce qui, chez un fonctionnaire, ne se lit pas dans ses années de carrière. */
 export type StatutFonctionnaire = {
 	/** SRE pour les civils de l'État, CNRACL pour les collectivités et les hôpitaux, militaire pour les armées et la gendarmerie. */
 	regime: RegimeFonctionPublique;
@@ -139,6 +145,7 @@ export type StatutFonctionnaire = {
 	bonifications?: number;
 };
 
+/** Un individu simulé. `poids` : le nombre de personnes réelles qu'il représente l'année de référence ; la projection recalcule ce poids chaque année. */
 export type Individu = {
 	id: number;
 	poids: number;
@@ -148,12 +155,14 @@ export type Individu = {
 /** Âge exprimé en trimestres entiers (4 × années + trimestres). */
 export type AgeTrimestres = number;
 
+/** Moment du départ à la retraite. */
 export type Liquidation = {
 	age: AgeTrimestres;
 	/** Année civile du départ. */
 	annee: number;
 };
 
+/** Détail d'une pension du régime général. Durées en trimestres. */
 export type DetailCnav = {
 	salaireAnnuelMoyen: number;
 	trimestresValides: number;
@@ -175,6 +184,7 @@ export type DetailCnav = {
 	liquidation?: Liquidation;
 };
 
+/** Détail d'une pension Agirc-Arrco. */
 export type DetailAgircArrco = {
 	points: number;
 	coefficientAnticipation: number;
@@ -184,6 +194,7 @@ export type DetailAgircArrco = {
 	liquidation?: Liquidation;
 };
 
+/** Détail d'une pension de fonctionnaire. */
 export type DetailFonctionPublique = {
 	/** Traitement annuel de référence, en euros de l'année de référence : celui des six derniers mois, ou la moyenne des meilleures années d'un scénario. */
 	traitementDeReference: number;
@@ -208,6 +219,7 @@ export type DetailFonctionPublique = {
 	liquidation?: Liquidation;
 };
 
+/** Détail d'une pension complémentaire d'indépendant (RCI). */
 export type DetailRci = {
 	points: number;
 	/** Part de la pension servie quand la retraite de base n'est pas au taux plein. */
@@ -242,6 +254,7 @@ export type DetailsConnus = {
 	rci: DetailRci;
 };
 
+/** Détail de la pension par régime : typé pour les régimes connus, générique pour ceux qu'un modèle ajoute. */
 export type DetailsParRegime = Partial<DetailsConnus> &
 	Record<string, DetailRegime | undefined>;
 
@@ -261,6 +274,7 @@ export type Duree = {
 	motif?: "carriereLongue" | "inaptitude" | "invalidite";
 };
 
+/** Pension d'un individu, tous régimes simulés. */
 export type Pension = {
 	liquidation: Liquidation;
 	/** Affiliation qui a décidé du départ : celle où l'individu a le plus travaillé. */

@@ -4,16 +4,10 @@
  * (backtest.test.ts), régime par régime.
  */
 import { describe, expect, test } from "bun:test";
-import { mesurer, mesurerSalaires } from "../../../scripts/calage.ts";
+import { mesurer, mesurerSalaires } from "../../../scripts/calibrate/calage.ts";
 import { HYPOTHESES } from "../src/index.ts";
 
 const mesures = mesurer(HYPOTHESES);
-const lit = (nom: string) => {
-	const m = mesures.find((x) => x.nom === nom);
-	if (!m) throw new Error(`mesure inconnue : ${nom}`);
-	return m;
-};
-const ecart = (nom: string) => lit(nom).modele / lit(nom).cible - 1;
 
 describe("calage sur la génération 1953", () => {
 	test("salaires de 2025 : chaque décile à moins de 6 % de l'Insee", () => {

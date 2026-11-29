@@ -8,7 +8,6 @@ import {
 	valeur,
 } from "@nos-retraites/engine";
 import { useEffect, useMemo, useState } from "react";
-import type { Exemple } from "../engine.worker";
 import { ageEnClair, decimal, entier, euros } from "../format";
 import { persona } from "../personas";
 import {
@@ -18,6 +17,7 @@ import {
 	statutDe,
 } from "../regimes";
 import { useScenario } from "../scenario";
+import type { Exemple } from "../worker/protocole";
 import { Avatar } from "./Avatar";
 import { Icon } from "./Icons";
 

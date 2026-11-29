@@ -1,3 +1,8 @@
+/**
+ * Vies tirées pour chaque individu simulé. Elles ne servent qu'aux indicateurs de durée de vie :
+ * les finances gardent les poids annuels, où personne ne meurt. Elles ne dépendent pas du
+ * scénario, seul l'âge de départ change.
+ */
 import { cleDe, type Preparation } from "./projection.ts";
 import type { Individu, Pension } from "./types.ts";
 import {
@@ -24,6 +29,7 @@ const AGE_ADULTE = 20;
 /** Une retraite plus courte que cela est comptée comme courte. */
 const RETRAITE_COURTE = 10;
 
+/** Vies tirées pour une population : `STRATES` vies par individu. */
 export interface Vies {
 	/** Âge exact au décès : `deces[k * STRATES + s]` pour l'individu k et la strate s. */
 	deces: Float32Array;
@@ -105,6 +111,7 @@ export interface DureeDeVie {
 	individus: number;
 }
 
+/** Durées de vie par cinquième de pension, pour tous puis par sexe. */
 export type DureesDeVie = Record<"tous" | "femmes" | "hommes", DureeDeVie[]>;
 
 /**

@@ -1,3 +1,8 @@
+/**
+ * Affiliations des fonctionnaires (SRE, CNRACL, militaires) : elles branchent les règles de
+ * `regimes/fonctionPublique.ts` sur le contrat `Affiliation`, et portent ce qu'un scénario change
+ * pour les seuls fonctionnaires.
+ */
 import type {
 	Affiliation,
 	Liquide,

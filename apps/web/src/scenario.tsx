@@ -10,18 +10,17 @@ import {
 	useRef,
 	useState,
 } from "react";
-import type { Reponse, Requete, ResultatLeger } from "./engine.worker";
+import { ANNEE_DEFAUT, lireAnnee } from "./annee";
 import {
-	ANNEE_DEFAUT,
 	LEVIER,
 	type LevierId,
-	lireAnnee,
 	lireReglages,
 	type Reglages,
 	type ScenarioMoteur,
 	versScenario,
 } from "./leviers";
 import { TAILLE } from "./taille";
+import type { Reponse, Requete, ResultatLeger } from "./worker/protocole";
 
 type SansId<T> = T extends { id: number } ? Omit<T, "id"> : never;
 type Demande = SansId<Exclude<Requete, { type: "init" } | { type: "run" }>>;

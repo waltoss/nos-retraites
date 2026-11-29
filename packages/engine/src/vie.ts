@@ -1,5 +1,3 @@
-import { createRng, graineIndividu } from "./rng.ts";
-
 /**
  * Vie d'un individu : l'âge de son décès et celui où il perd son autonomie, tirés une fois.
  *
@@ -13,6 +11,7 @@ import { createRng, graineIndividu } from "./rng.ts";
  * en vie au 1er janvier de l'année où elle atteint l'âge a meure dans cette année. Au 1er janvier
  * elle a en moyenne a − 0,5 an : c'est le décalage d'une demi-année de `survieA` et `ageAuSeuil`.
  */
+import { createRng, graineIndividu } from "./rng.ts";
 
 type Sexe = "F" | "H";
 

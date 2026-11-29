@@ -1,7 +1,7 @@
 {
   "meta": {
     "objet": "Tables de mortalité du moment 2020-2024 par sexe et vingtile de niveau de vie, à tous les âges publiés (0 à 104 ans) : survivants depuis la naissance et quotients de mortalité. Complète `mortalite.json` (`parNiveauDeVie`), qui ne garde que la survie à partir de 60 ans.",
-    "methode": "Valeurs lues dans le fichier Excel de l'Insee, feuilles « F - 2020_2024 » et « H - 2020_2024 », lignes d'âge 0 à 104, colonnes « Quotient de mortalité, pour 100 000 » et « Survie à l’âge x » de chacun des 21 groupes (« Ensemble », puis « 0-5% » à « 95-100% »). Les deux colonnes sont divisées par 100 000 et arrondies à 6 décimales ; aucun lissage, aucune extrapolation, aucune valeur ajoutée. Vérifié sur les valeurs non arrondies du fichier : l(0) = 100 000 partout et l(x+1) = l(x) × (1 − q(x)) à moins de 1e-6 près pour tous les groupes.",
+    "methode": "Valeurs lues par scripts/sources/mortalite-par-age.ts dans le fichier Excel de l'Insee (data/raw/insee-morta-niv/morta_niv.xlsx, non versionné), feuilles « F - 2020_2024 » et « H - 2020_2024 », lignes d'âge 0 à 104, colonnes « Quotient de mortalité, pour 100 000 » et « Survie à l’âge x » de chacun des 21 groupes (« Ensemble », puis « 0-5% » à « 95-100% »). Les deux colonnes sont divisées par 100 000 et arrondies à 6 décimales ; aucun lissage, aucune extrapolation, aucune valeur ajoutée. Vérifié sur les valeurs non arrondies du fichier : l(0) = 100 000 partout et l(x+1) = l(x) × (1 − q(x)) à moins de 1e-6 près pour tous les groupes.",
     "dateConsultation": "2026-11-29",
     "limites": [
       "Le fichier s'arrête à 104 ans : la table n'est pas fermée (il reste des survivants à 104 ans, jusqu'à 1,8 % des femmes du vingtile le plus aisé).",

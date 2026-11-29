@@ -1,3 +1,8 @@
+/**
+ * Affiliation des artisans et commerçants : retraite de base alignée sur le régime général (`ssi`)
+ * et complémentaire en points (`rci`). Simplification : une pension de base par régime, pas la
+ * liquidation unique de 2017.
+ */
 import type {
 	Affiliation,
 	Liquide,

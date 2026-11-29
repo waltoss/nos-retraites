@@ -1,7 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Icon } from "../components/Icons";
-import type { ProfilMoi, ResultatMoi } from "../engine.worker";
 import { ageEnClair, entier, euros } from "../format";
 import { versScenario } from "../leviers";
 import { useOrdreProgrammes } from "../ordre";
@@ -13,6 +12,7 @@ import {
 	programmeDe,
 	SCENARIOS,
 } from "../scenarios";
+import type { ProfilMoi, ResultatMoi } from "../worker/protocole";
 
 export const Route = createFileRoute("/moi")({ component: Moi });
 

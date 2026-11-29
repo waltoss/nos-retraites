@@ -1,3 +1,8 @@
+/**
+ * Le contrat entre le moteur et un régime. Une affiliation sait tenir un compte, liquider et faire
+ * cotiser ; le moteur (`liquidation.ts`, `projection.ts`) ne connaît que cette interface et ignore
+ * les règles de chaque caisse. Ajouter un régime, c'est écrire un module et l'inscrire dans un `Modele`.
+ */
 import type { Baremes } from "./baremes/types.ts";
 import type { CompteCarriere } from "./compte.ts";
 import type { Decisions } from "./decisions.ts";
@@ -13,6 +18,7 @@ import type {
 	RegimeId,
 } from "./types.ts";
 
+/** Ce que le moteur passe à une affiliation pour liquider : règles du scénario et contraintes venues des autres affiliations de la carrière. */
 export type OptionsLiquidation = {
 	regles?: ReglesScenario;
 	/** Âge de départ imposé ; sinon l'affiliation le décide. */

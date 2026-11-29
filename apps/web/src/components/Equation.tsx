@@ -1,5 +1,4 @@
 import { useState } from "react";
-import type { ResultatLeger } from "../engine.worker";
 import { euros, milliards, personnes } from "../format";
 import { interetsLus, type Lecture, soldeLu, versementsEtat } from "../lecture";
 import {
@@ -9,6 +8,7 @@ import {
 	TERMES,
 	type Terme,
 } from "../leviers";
+import type { ResultatLeger } from "../worker/protocole";
 import { cadrer } from "./Histogram";
 import { Icon } from "./Icons";
 

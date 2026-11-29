@@ -1,3 +1,8 @@
+/**
+ * Les leviers : tout ce que l'utilisateur peut régler, défini une seule fois. Ce module est l'étage
+ * « politique → facteur » : il traduit des réglages (un nombre par levier) en scénario pour le moteur,
+ * qui ne connaît ni les curseurs ni leurs libellés.
+ */
 import {
 	BAREMES_FRANCE,
 	baremeGeneration,
@@ -726,7 +731,7 @@ const effetFamille = (id: string, r: Reglages): number => {
  * Enfants par femme en plus attendus des politiques familiales réglées, selon l'hypothèse choisie.
  * Les fourchettes viennent de data/references/elasticites.json (lecture de la littérature, extrapolée à la France).
  */
-export function effetPolitiquesFamiliales(r: Reglages): number {
+function effetPolitiquesFamiliales(r: Reglages): number {
 	return (
 		// Fourchette donnée pour +10 places pour 100 enfants.
 		((r.creches ?? 0) / 10) * effetFamille("accueilJeunesEnfants", r) +
@@ -741,7 +746,7 @@ export function effetPolitiquesFamiliales(r: Reglages): number {
  * Places d'accueil au coût public moyen d'une place, congé parental au coût brut chiffré par
  * la Cour des comptes, aides en part de PIB. Ce coût est hors du système de retraite.
  */
-export function coutPolitiquesFamiliales(r: Reglages): number {
+function coutPolitiquesFamiliales(r: Reglages): number {
 	const c = politiques.couts;
 	return (
 		(((r.creches ?? 0) / 100) * c.enfantsDeMoinsDe3Ans * c.placeAccueilEUR) /
@@ -752,7 +757,7 @@ export function coutPolitiquesFamiliales(r: Reglages): number {
 }
 
 /** Natalité transmise au moteur : le réglage direct plus l'effet des politiques, dans les bornes de l'Insee. */
-export function feconditeRetenue(r: Reglages): number {
+function feconditeRetenue(r: Reglages): number {
 	const n = NIVEAUX_DEMOGRAPHIE.fecondite;
 	return Math.max(
 		n.bas,
@@ -871,136 +876,4 @@ export function lireReglages(search: Record<string, unknown>): Reglages {
 			r[l.id] = v;
 	}
 	return r;
-}
-
-/** Décisions types, appliquées une à une sur la page Décisions. */
-export interface Decision {
-	levier: LevierId;
-	valeur: number;
-	label: string;
-}
-
-export const DECISIONS: Decision[] = [
-	{ levier: "ageLegal", valeur: 248, label: "Âge légal ramené à 62 ans" },
-	{ levier: "ageLegal", valeur: 260, label: "Âge légal porté à 65 ans" },
-	{
-		levier: "dureeRequise",
-		valeur: 176,
-		label: "Durée requise portée à 44 ans",
-	},
-	{
-		levier: "meilleuresAnnees",
-		valeur: 42,
-		label: "Pension de base calculée sur 42 années",
-	},
-	{ levier: "tauxPlein", valeur: 48, label: "Taux plein ramené à 48 %" },
-	{
-		levier: "valeurPoint",
-		valeur: 95,
-		label: "Point complémentaire baissé de 5 %",
-	},
-	{
-		levier: "revalorisation",
-		valeur: -10,
-		label: "Pensions revalorisées un point sous les prix",
-	},
-	{
-		levier: "minimum",
-		valeur: 120,
-		label: "Minimum contributif relevé de 20 %",
-	},
-	{
-		levier: "trimestresEnfant",
-		valeur: 4,
-		label: "4 trimestres par enfant au lieu de 8",
-	},
-	{
-		levier: "majorationEnfants",
-		valeur: 0,
-		label: "Majoration pour trois enfants supprimée",
-	},
-	{
-		levier: "cotisationBase",
-		valeur: 1,
-		label: "Un point de cotisation de base en plus",
-	},
-	{
-		levier: "tauxAppel",
-		valeur: 135,
-		label: "Taux d'appel de la complémentaire à 135 %",
-	},
-	{
-		levier: "traitementFonctionnaires",
-		valeur: 25,
-		label: "Pension des fonctionnaires sur les 25 meilleures années",
-	},
-	{
-		levier: "primesFonctionnaires",
-		valeur: 1,
-		label: "Primes des fonctionnaires comptées dans la pension",
-	},
-	{
-		levier: "categoriesActives",
-		valeur: 0,
-		label: "Départ anticipé des catégories actives supprimé",
-	},
-	{ levier: "chomage", valeur: 80, label: "Risque de chômage réduit de 20 %" },
-	{
-		levier: "seniors",
-		valeur: 80,
-		label: "Sorties de l'emploi après 55 ans réduites de 20 %",
-	},
-	{
-		levier: "interruptions",
-		valeur: 50,
-		label: "Deux fois moins d'arrêts après une naissance",
-	},
-	{
-		levier: "tempsPartiel",
-		valeur: 50,
-		label: "Deux fois moins de temps partiel des mères",
-	},
-	{
-		levier: "salaireFemmes",
-		valeur: 100,
-		label: "Égalité de salaire entre femmes et hommes",
-	},
-	{
-		levier: "natalite",
-		valeur: 170,
-		label: "Natalité à 1,70 enfant par femme",
-	},
-	{
-		levier: "natalite",
-		valeur: 120,
-		label: "Natalité à 1,20 enfant par femme",
-	},
-	{
-		levier: "immigration",
-		valeur: 230,
-		label: "Solde migratoire à 230 000 par an",
-	},
-	{
-		levier: "immigration",
-		valeur: 70,
-		label: "Solde migratoire à 70 000 par an",
-	},
-	{
-		levier: "creches",
-		valeur: 20,
-		label: "20 places d'accueil de plus pour 100 jeunes enfants",
-	},
-	{
-		levier: "aidesFamilles",
-		valeur: 10,
-		label: "Un point de PIB d'aides aux familles en plus",
-	},
-];
-
-/** Années de la projection que l'on peut regarder. */
-export const ANNEES = [2030, 2040, 2050, 2070] as const;
-export const ANNEE_DEFAUT = 2040;
-export function lireAnnee(search: Record<string, unknown>): number {
-	const v = Number(search.annee);
-	return (ANNEES as readonly number[]).includes(v) ? v : ANNEE_DEFAUT;
 }

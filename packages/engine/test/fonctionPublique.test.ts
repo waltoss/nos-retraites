@@ -3,7 +3,7 @@
  * de l'État, puis les règles une par une, puis le backtest borné à son état actuel.
  */
 import { describe, expect, test } from "bun:test";
-import { BACKTEST_PUBLIC } from "../../../scripts/backtest-public.ts";
+import { BACKTEST_PUBLIC } from "../../../scripts/validate/backtest-public.ts";
 import {
 	type AnneeCarriere,
 	appliquerRegles,
@@ -15,10 +15,10 @@ import {
 	computeFonctionPublique,
 	computePension,
 	cumulJusqua,
-	type GenerationFonctionnaire,
-	reglesGenerationFonctionPublique,
 	detailFonctionPublique,
+	type GenerationFonctionnaire,
 	profilDepuis,
+	reglesGenerationFonctionPublique,
 } from "../src/index.ts";
 
 const fp = B.fonctionPublique as BaremeFonctionPublique;
@@ -40,7 +40,12 @@ function fonctionnaire(
 	for (let age = options.debut ?? ageEntree; age < 70; age++) {
 		const annee = anneeNaissance + age;
 		if (age < ageEntree) {
-			annees.push({ annee, affiliation: "autre", etat: "emploi", salaireBrut: 0 });
+			annees.push({
+				annee,
+				affiliation: "autre",
+				etat: "emploi",
+				salaireBrut: 0,
+			});
 			continue;
 		}
 		const primes = traitement(age) * (options.primes ?? 0);
@@ -100,7 +105,14 @@ describe("pension d'un fonctionnaire", () => {
 		const compte = buildCompte(c, B);
 		const g = generation({ ageLegal: 250, dureeRequise: 169 });
 		// À 63 ans : 156 trimestres, il en manque 13 pour la durée et 16 pour l'âge.
-		const d = computeFonctionPublique(c, compte, cumulJusqua(compte, 252), 252, g, fp);
+		const d = computeFonctionPublique(
+			c,
+			compte,
+			cumulJusqua(compte, 252),
+			252,
+			g,
+			fp,
+		);
 		expect(d.trimestresDecote).toBe(13);
 		expect(d.pensionAnnuelle / d.traitementDeReference).toBeCloseTo(
 			((0.75 * 156) / 169) * (1 - 0.0125 * 13),
@@ -159,7 +171,11 @@ describe("pension d'un fonctionnaire", () => {
 			categorie: "actif",
 			debut: 22,
 		});
-		const h = reglesGenerationFonctionPublique(tardif, buildCompte(tardif, B), B);
+		const h = reglesGenerationFonctionPublique(
+			tardif,
+			buildCompte(tardif, B),
+			B,
+		);
 		expect(h.ageLegal).toBe(64 * 4);
 	});
 });
@@ -228,18 +244,24 @@ describe("leviers propres à la fonction publique", () => {
 	test("primes comptées : la base de la pension monte de la part des primes", () => {
 		const d0 = detailFonctionPublique(pension());
 		const d1 = detailFonctionPublique(pension({ primesComptees: true }));
-		expect((d1?.traitementDeReference ?? 0) / (d0?.traitementDeReference ?? 1)).toBeCloseTo(1.3, 2);
+		expect(
+			(d1?.traitementDeReference ?? 0) / (d0?.traitementDeReference ?? 1),
+		).toBeCloseTo(1.3, 2);
 	});
 
 	test("avance des catégories actives supprimée : même âge que les sédentaires, un trimestre de plus par génération", () => {
 		const actif = fonctionnaire(1990, 22, () => 30000, { categorie: "actif" });
 		const compte = buildCompte(actif, B);
 		const regles = { avanceCategoriesActives: 0, anneeEffet: 2028 };
-		expect(reglesGenerationFonctionPublique(actif, compte, B, regles).ageLegal).toBe(
-			64 * 4,
-		);
+		expect(
+			reglesGenerationFonctionPublique(actif, compte, B, regles).ageLegal,
+		).toBe(64 * 4);
 		const ancien = fonctionnaire(1971, 22, () => 30000, { categorie: "actif" });
-		const g0 = reglesGenerationFonctionPublique(ancien, buildCompte(ancien, B), B);
+		const g0 = reglesGenerationFonctionPublique(
+			ancien,
+			buildCompte(ancien, B),
+			B,
+		);
 		const g1 = reglesGenerationFonctionPublique(
 			ancien,
 			buildCompte(ancien, B),
@@ -308,7 +330,8 @@ describe("backtest de la fonction publique", () => {
 	});
 
 	test("traitements et primes de 2024 à moins de 5 %", () => {
-		for (const l of groupe("rémunération")) expect(relatif(l)).toBeLessThan(0.05);
+		for (const l of groupe("rémunération"))
+			expect(relatif(l)).toBeLessThan(0.05);
 	});
 
 	test("masse des pensions de 2024 à moins de 10 %", () => {

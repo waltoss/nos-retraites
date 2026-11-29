@@ -3,10 +3,11 @@ import { useEffect, useState } from "react";
 import { ChoixAnnee } from "../components/ChoixAnnee";
 import { Icon } from "../components/Icons";
 import { PastillesTermes, TermesEnClair } from "../components/Termes";
-import type { ResultatLeger } from "../engine.worker";
+import { DECISIONS } from "../decisions";
 import { decimal, entier, euros } from "../format";
-import { DECISIONS, GROUPES, LEVIER, versScenario } from "../leviers";
+import { GROUPES, LEVIER, versScenario } from "../leviers";
 import { useScenario } from "../scenario";
+import type { ResultatLeger } from "../worker/protocole";
 
 export const Route = createFileRoute("/decisions")({ component: Decisions });
 

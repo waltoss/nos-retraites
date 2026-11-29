@@ -1,3 +1,7 @@
+/**
+ * Champ des fonctionnaires : part de chaque génération dans chaque régime
+ * (scripts/build/population-publique.ts).
+ */
 import type { Champ } from "../ponderation.ts";
 import type { RegimeFonctionPublique } from "../types.ts";
 import data from "./fonctionPublique.data.json" with { type: "json" };
@@ -28,7 +32,7 @@ const REGIMES_PUBLICS = ["sre", "cnracl", "militaire"] as const;
  * perçoivent comme salariés du privé relève de `CHAMP_PRIVE`.
  * La part suit la génération à tout âge : qui entre dans la fonction publique y reste, puis en est
  * retraité. Réglée sur les cotisants et les retraités des deux régimes de 2010 à 2025
- * (scripts/build-population-publique.ts).
+ * (scripts/build/population-publique.ts).
  */
 export const CHAMP_PUBLIC: Champ = {
 	nom: "Fonctionnaires",

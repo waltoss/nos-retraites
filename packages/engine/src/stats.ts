@@ -39,6 +39,7 @@ export function quantiles(
 	return niveaux.map((p) => resultat[tries.indexOf(p)] as number);
 }
 
+/** Moyenne pondérée ; 0 pour une série vide. */
 export function moyenne(valeurs: Valeurs, poids?: Valeurs): number {
 	const n = valeurs.length;
 	if (n === 0) return 0;
@@ -52,12 +53,14 @@ export function moyenne(valeurs: Valeurs, poids?: Valeurs): number {
 	return w ? t / w : 0;
 }
 
+/** Classes de même largeur entre 0 et `max`. */
 export interface Histogramme {
 	max: number;
 	/** Part du poids total dans chaque classe. La dernière classe contient aussi les valeurs au-delà de max. */
 	classes: number[];
 }
 
+/** Part du poids total dans chacune des `nbClasses` classes entre 0 et `max`. */
 export function histogramme(
 	valeurs: Valeurs,
 	max: number,
@@ -79,6 +82,7 @@ export function histogramme(
 	return { max, classes };
 }
 
+/** Résumé d'une distribution pondérée. */
 export interface Resume {
 	/** Somme des poids : le nombre de personnes représentées. */
 	effectif: number;
@@ -88,6 +92,7 @@ export interface Resume {
 	deciles: number[];
 }
 
+/** Effectif, moyenne, médiane et déciles d'une distribution pondérée. */
 export function resume(valeurs: Valeurs, poids?: Valeurs): Resume {
 	const deciles = quantiles(
 		valeurs,
