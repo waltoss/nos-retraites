@@ -300,6 +300,42 @@ describe("système entier", () => {
 
 		// Capitalisation : 2 % des salaires versés dès 2028, des rentes qui montent lentement.
 		const prep = prepareProjection(population, BAREMES_FRANCE, {}, options);
+
+		// Vies : les mêmes d'un scénario à l'autre, seul l'âge de départ déplace les durées de retraite.
+		const { tirerVies, dureesDeVie, LOIS_DE_MORTALITE, LOIS_AUTONOMIE, STRATES, SURVIE_SELON_PENSION } = await import("../src/index.ts");
+		// Le rang de pension, donc la mortalité de chacun, n'existe qu'avec la survie selon la pension.
+		const selonPension = { ...options, survie: SURVIE_SELON_PENSION };
+		const prepVies = prepareProjection(population, BAREMES_FRANCE, {}, selonPension);
+		const vies = tirerVies(prepVies, LOIS_DE_MORTALITE, LOIS_AUTONOMIE, { annee: 2026, graine: 7 });
+		expect(vies.deces).toHaveLength(population.length * STRATES);
+		population.forEach((individu, k) => {
+			// Personne ne meurt avant l'âge qu'il a aujourd'hui, ni ne perd son autonomie après sa mort.
+			expect(vies.deces[k * STRATES] as number).toBeGreaterThanOrEqual(2026 - individu.carriere.anneeNaissance - 0.5);
+			const perte = vies.perteAutonomie[k * STRATES] as number;
+			if (!Number.isNaN(perte)) expect(perte).toBeLessThanOrEqual(vies.deces[k * STRATES] as number);
+		});
+		const durees = dureesDeVie(prepVies, vies, [1982, 1988]);
+		const viesTard = dureesDeVie(prepareProjection(population, BAREMES_FRANCE, { ageLegal: 67 * 4 }, selonPension), vies, [1982, 1988]);
+		for (const sexe of ["tous", "femmes", "hommes"] as const)
+			durees[sexe].forEach((g, i) => {
+				const t = viesTard[sexe][i] as typeof g;
+				expect(g.autonome).toBeLessThanOrEqual(g.retraite);
+				expect(g.retraite).toBeGreaterThan(10);
+				expect(g.retraite).toBeLessThan(35);
+				// Partir plus tard raccourcit la retraite d'à peu près autant, et un peu moins de monde y arrive.
+				expect(t.ageDeDepart).toBeGreaterThan(g.ageDeDepart);
+				expect(t.retraite).toBeLessThan(g.retraite);
+				expect(Math.abs(t.retraite - g.retraite + (t.ageDeDepart - g.ageDeDepart))).toBeLessThan(0.4);
+				expect(t.atteignentLeDepart).toBeLessThanOrEqual(g.atteignentLeDepart);
+			});
+		// Les femmes vivent plus longtemps à la retraite que les hommes, à chaque niveau de pension.
+		durees.femmes.forEach((g, i) => {
+			expect(g.retraite).toBeGreaterThan(durees.hommes[i]?.retraite ?? 0);
+		});
+		// Un levier qui ne touche pas à l'âge ne change aucune durée.
+		const viesGel = dureesDeVie(prepareProjection(population, BAREMES_FRANCE, { revalorisationReelle: -0.01 }, selonPension), vies, [1982, 1988]);
+		expect(viesGel.tous.map((g) => g.retraite)).toEqual(durees.tous.map((g) => g.retraite));
+
 		const fonds = { taux: 0.02, rendement: 0.025, partDetournee: 1 };
 		const capi = projeterCapitalisation(prep, fonds);
 		const c2027 = capi.annees.find((a) => a.annee === 2027);

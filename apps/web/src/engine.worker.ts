@@ -13,7 +13,9 @@ import {
 	compareScenarios,
 	computePensions,
 	computeSysteme,
+	type DureesDeVie,
 	detailFonctionPublique,
+	dureesDeVie,
 	type EcartDecile,
 	estIndependant,
 	estSalarie,
@@ -21,6 +23,8 @@ import {
 	generatePopulationEntiere,
 	generatePopulationPublique,
 	type Individu,
+	LOIS_AUTONOMIE,
+	LOIS_DE_MORTALITE,
 	moisParEtat,
 	type Pension,
 	type Preparation,
@@ -40,6 +44,8 @@ import {
 	SCENARIO_REFERENCE,
 	type StatutFonctionnaire,
 	SURVIE_SELON_PENSION,
+	tirerVies,
+	type Vies,
 	valeur,
 } from "@nos-retraites/engine";
 import { ANNEE_EFFET, type ScenarioMoteur } from "./leviers";
@@ -180,6 +186,7 @@ export type Requete =
 	  }
 	| { type: "projection"; id: number; scenario: ScenarioMoteur }
 	| { type: "exemples"; id: number; scenario: ScenarioMoteur }
+	| { type: "vies"; id: number; scenario: ScenarioMoteur }
 	| { type: "moi"; id: number; scenario: ScenarioMoteur; profil: ProfilMoi };
 
 export type Reponse =
@@ -207,6 +214,14 @@ export type Reponse =
 	| { type: "portrait"; id: number; detail: DetailPortrait }
 	| { type: "exemples"; id: number; exemples: Exemple[] }
 	| { type: "moi"; id: number; resultat: ResultatMoi | null }
+	| {
+			type: "vies";
+			id: number;
+			/** Années de naissance regardées, chacune avec les trois générations d'avant et d'après. */
+			generations: number[];
+			reference: DureesDeVie[];
+			courant: DureesDeVie[];
+	  }
 	| {
 			type: "projection";
 			id: number;
@@ -358,6 +373,30 @@ function systeme(sc: Scene): AnneeSysteme[] {
 }
 
 /** L'étage par capitalisation d'un scénario, projeté sur les salariés du privé. */
+/** Générations dont on regarde la durée de retraite, et combien de voisines on leur ajoute. */
+const GENERATIONS_VIES = [1970, 1985, 2000];
+const VOISINES_VIES = 3;
+const GRAINE_VIES = 20270;
+/** Les vies ne dépendent pas du scénario : une fois par population. */
+const viesDesMondes = new WeakMap<Monde, Vies>();
+
+/** Durées de retraite et d'autonomie d'un scénario, par génération et cinquième de pension. */
+function vies(s: ScenarioMoteur): DureesDeVie[] {
+	const sc = scene(s);
+	let v = viesDesMondes.get(sc.monde);
+	if (!v) {
+		v = tirerVies(sc.preparation, LOIS_DE_MORTALITE, LOIS_AUTONOMIE, {
+			annee: B.anneeReference + 1,
+			graine: GRAINE_VIES,
+		});
+		viesDesMondes.set(sc.monde, v);
+	}
+	const tirees = v;
+	return GENERATIONS_VIES.map((g) =>
+		dureesDeVie(sc.preparation, tirees, [g - VOISINES_VIES, g + VOISINES_VIES]),
+	);
+}
+
 function capitalisation(s: ScenarioMoteur): ProjectionCapitalisation | null {
 	const c = s.capitalisation;
 	if (!c || c.taux <= 0) return null;
@@ -915,6 +954,15 @@ self.onmessage = (e: MessageEvent<Requete>) => {
 				},
 				capitalisation: capitalisation(m.scenario),
 				anneeEffet: ANNEE_EFFET,
+			});
+			break;
+		case "vies":
+			envoyer({
+				type: "vies",
+				id: m.id,
+				generations: GENERATIONS_VIES,
+				reference: vies(DROIT),
+				courant: vies(m.scenario),
 			});
 			break;
 		case "exemples":

@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { ChoixAnnee } from "../components/ChoixAnnee";
 import { Distributions } from "../components/Distributions";
+import { DureesDeRetraite } from "../components/DureesDeRetraite";
 import { Equation } from "../components/Equation";
 import { GainsPertes } from "../components/GainsPertes";
 import { Icon } from "../components/Icons";
@@ -102,6 +103,15 @@ function Simuler() {
 								</Info>
 							</div>
 							<Trajectoires lecture={lecture} onLecture={setLecture} />
+						</section>
+
+						<section className="bloc">
+							<h2>Combien d'années de retraite</h2>
+							<p className="sub">
+								Selon le niveau de pension, en moyenne : ceux qui ont les plus
+								basses partent plus tard et vivent moins longtemps.
+							</p>
+							<DureesDeRetraite />
 						</section>
 
 						<div className="detail-annee">

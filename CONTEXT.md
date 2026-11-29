@@ -83,6 +83,11 @@ Un terme, une définition. L'identifiant de code est le terme sans accents (`dec
 - **Inaptitude** : motif de départ qui donne le taux plein dès l'âge légal quelle que soit la durée ; regroupe ici les anciens invalides.
 - **Profil** : penchants d'un individu (santé, attachement au travail, ampleur), tirés une fois entre 0 et 1 et identiques dans tous les scénarios.
 - **Décision** : ce que fait un individu quand il a le choix, selon son profil, sa situation et les règles ; un penchant y est comparé à un seuil. Seul le départ est une décision pour l'instant.
+- **Vie** : âge au décès et âge de perte d'autonomie d'un individu, tirés une fois selon son sexe, sa génération et son rang de pension avec la loi actuelle ; identique dans tous les scénarios, et sans effet sur les finances, qui passent par les poids.
+- **Longévité** : penchant entre 0 et 1 qui place un individu dans la loi de survie de son groupe ; 0,1 veut dire parmi les 10 % qui meurent le plus tôt.
+- **Loi de survie** : chance d'être en vie à chaque âge, pour un sexe, une génération et un vingtième de pension ; tirée des quotients de mortalité projetés de l'Insee et des tables par niveau de vie.
+- **Autonomie** : fait de ne pas percevoir l'allocation personnalisée d'autonomie ; la perte d'autonomie est l'entrée dans cette allocation, seule mesure publiée par niveau de pension. Ce n'est pas la « bonne santé » des enquêtes.
+- **Durée de retraite** : années entre le départ et le décès ; nulle pour qui meurt avant son départ.
 - **Comportement de départ** : seuils de la décision de départ (part de ceux qui acceptent une décote, qui continuent après le taux plein), réglés sur les départs observés.
 - **Trimestre validé** : unité de durée d'assurance acquise par le travail (trimestre cotisé) ou par une période assimilée.
 - **Période assimilée** : période sans cotisation qui valide quand même des trimestres (chômage indemnisé, maladie, maternité).
