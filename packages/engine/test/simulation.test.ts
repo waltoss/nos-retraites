@@ -316,6 +316,13 @@ describe("système entier", () => {
 		const mieux = projeterCapitalisation(prep, { ...fonds, rendement: 0.043 });
 		const rente = (p: typeof capi) => p.generations.find((g) => g.generation === 2000)?.renteMoyenne ?? 0;
 		expect(rente(mieux)).toBeGreaterThan(rente(capi) * 1.2);
+		// Par génération : la rente est encadrée par celles des rendements bas et haut, et on sait ce qui a été versé.
+		const g2000 = capi.generations.find((g) => g.generation === 2000);
+		expect(g2000?.renteBasse ?? 0).toBeLessThan(g2000?.renteMoyenne ?? 0);
+		expect(g2000?.renteHaute ?? 0).toBeGreaterThan(g2000?.renteMoyenne ?? 0);
+		expect(g2000?.renteHaute).toBeCloseTo(rente(mieux), 6);
+		expect(g2000?.versementMoyen ?? 0).toBeGreaterThan(0);
+		expect(g2000?.anneesDeVersement ?? 0).toBeGreaterThan(15);
 		expect(facteurDeRente(PYRAMIDES_PROJETEES, 2040, 70, 0.025)).toBeLessThan(
 			facteurDeRente(PYRAMIDES_PROJETEES, 2040, 62, 0.025),
 		);

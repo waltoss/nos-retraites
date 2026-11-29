@@ -2,11 +2,13 @@ import {
 	type AnneeSysteme,
 	PATRIMOINE_SYSTEME,
 	type Projection,
+	type ProjectionCapitalisation,
 } from "@nos-retraites/engine";
 import { type PointerEvent, useEffect, useState } from "react";
 import { decimal, entier, euros } from "../format";
 import { type Lecture, soldeLu } from "../lecture";
 import { useScenario } from "../scenario";
+import { EtageCapitalisation } from "./EtageCapitalisation";
 import { cadrer } from "./Histogram";
 import { Icon } from "./Icons";
 import { Info } from "./Info";
@@ -217,6 +219,7 @@ export function Trajectoires({
 		reference: Projection;
 		courant: Projection;
 		systeme: { reference: AnneeSysteme[]; courant: AnneeSysteme[] };
+		capitalisation: ProjectionCapitalisation | null;
 		anneeEffet: number;
 	} | null>(null);
 	const { horsEtat } = lecture;
@@ -231,6 +234,7 @@ export function Trajectoires({
 						reference: r.reference,
 						courant: r.courant,
 						systeme: r.systeme,
+						capitalisation: r.capitalisation,
 						anneeEffet: r.anneeEffet,
 					});
 			});
@@ -253,10 +257,6 @@ export function Trajectoires({
 	const solde = (a: AnneeSysteme) => soldeLu(a, lecture);
 	const soldes = (annees: AnneeSysteme[]) =>
 		annees.map((a) => ({ x: a.annee, y: solde(a) / 1e9 }));
-	// Ce que les cotisations de l'année paient des dépenses, tous régimes : les versements de l'État
-	// sont rangés dans les autres ressources, donc cette part ne dépend pas de la lecture du solde.
-	const parts = (annees: AnneeSysteme[]) =>
-		annees.map((a) => ({ x: a.annee, y: (a.cotisations / a.depenses) * 100 }));
 	const cumul = (annees: AnneeSysteme[]) =>
 		annees.reduce((t, a) => t + solde(a), 0) / 1e9;
 	const cumulReference = cumul(systeme.reference);
@@ -395,17 +395,15 @@ export function Trajectoires({
 							)}
 						</div>
 					</div>
-					<Courbe
-						{...communs}
-						titre="Part des dépenses de retraite payée par les cotisations"
-						aide="Le reste vient d'impôts affectés, de versements de l'État et d'autres ressources, ou manque."
-						reference={parts(systeme.reference)}
-						courant={parts(systeme.courant)}
-						couleur="var(--besoin)"
-						format={(y) => `${entier(y)} %`}
-					/>
 				</div>
 			</div>
+
+			{scenario.capitalisation && donnees.capitalisation && (
+				<EtageCapitalisation
+					projection={donnees.capitalisation}
+					{...scenario.capitalisation}
+				/>
+			)}
 
 			<h3>Ce qui se passe chez les salariés du privé</h3>
 			<div className="courbes">

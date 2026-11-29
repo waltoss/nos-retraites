@@ -757,3 +757,25 @@ ul.limites { margin: 8px 0 0; padding-left: 20px; max-width: 90ch; color: var(--
 
 /* Décisions : une ligne pas encore calculée garde sa place. */
 .decisions .en-attente .attente { display: block; height: 10px; border-radius: 999px; background: linear-gradient(90deg, var(--paper), #e9e3d8, var(--paper)); background-size: 200% 100%; animation: attente 1.2s linear infinite; }
+
+/* Étage par capitalisation : par génération, la rente au-dessus de la ligne, le versement dessous. */
+.legende-courbe { display: grid; gap: 2px; }
+.legende-courbe span { display: flex; align-items: center; gap: 6px; }
+.legende-courbe i { flex: none; width: 10px; height: 10px; border-radius: 3px; }
+.etabli .titre-info h3 { margin: 0; }
+.etabli .titre-info:has(h3) { margin-top: 28px; }
+.verse-touche .colonnes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; text-align: center; margin: 4px 0; }
+.verse-touche .colonne { display: grid; }
+.verse-touche small { display: block; font-size: 11px; line-height: 1.25; color: var(--muted); }
+.verse-touche strong { display: block; font-size: 15px; line-height: 1.3; }
+.verse-touche .touche { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; }
+.verse-touche .touche strong { color: var(--retraites); }
+.verse-touche .barres { position: relative; width: 60%; max-width: 56px; margin-top: 4px; display: flex; align-items: flex-end; justify-content: center; }
+.verse-touche .barres i { display: block; border-radius: 6px 6px 0 0; }
+.verse-touche .fourchette { width: 100%; background: color-mix(in srgb, var(--retraites) 28%, transparent); }
+.verse-touche .rente { position: absolute; bottom: 0; left: 22%; width: 56%; background: var(--retraites); }
+.verse-touche .ne { padding: 4px 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--line); font-size: 12px; font-weight: 600; background: var(--paper); }
+.verse-touche .verse { display: flex; flex-direction: column; align-items: center; }
+.verse-touche .verse i { display: block; width: 34%; max-width: 32px; background: var(--cotisants); border-radius: 0 0 6px 6px; margin-bottom: 4px; }
+.verse-touche .verse strong { color: var(--cotisants); }
+.cumul.transition p a { color: inherit; }

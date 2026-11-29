@@ -1,6 +1,7 @@
 import data from "./capitalisation.data.json" with { type: "json" };
 import { anneeDuChamp, type Pyramide, pensionDuChamp } from "./ponderation.ts";
 import {
+	cleDe,
 	type Preparation,
 	type PyramidesProjetees,
 	poidsDeLAnnee,
@@ -51,6 +52,13 @@ export interface GenerationCapitalisation {
 	renteMoyenne: number;
 	/** Pension par répartition mensuelle moyenne au départ. */
 	pensionMoyenne: number;
+	/** La même rente si le fonds rapporte l'hypothèse basse, puis l'hypothèse haute (`RENDEMENTS_CAPITALISATION`). */
+	renteBasse: number;
+	renteHaute: number;
+	/** Nombre moyen d'années avec un versement, ceux qui n'ont rien versé compris. */
+	anneesDeVersement: number;
+	/** Versement mensuel moyen, les années où il y en a un, en euros de l'année de référence. */
+	versementMoyen: number;
 }
 
 export interface ProjectionCapitalisation {
@@ -108,12 +116,12 @@ export function projeterCapitalisation(
 ): ProjectionCapitalisation {
 	const { population, options } = prep;
 	const n = population.length;
-	const facteurs = new Map<number, number>();
-	const facteur = (annee: number, age: number) => {
-		const cle = annee * 200 + age;
+	const facteurs = new Map<string, number>();
+	const facteur = (annee: number, age: number, rendement = c.rendement) => {
+		const cle = `${annee} ${age} ${rendement}`;
 		let f = facteurs.get(cle);
 		if (f === undefined) {
-			f = facteurDeRente(options.pyramides, annee, age, c.rendement);
+			f = facteurDeRente(options.pyramides, annee, age, rendement);
 			facteurs.set(cle, f);
 		}
 		return f;
@@ -130,27 +138,76 @@ export function projeterCapitalisation(
 		capital * (1 + c.rendement) + c.taux * salaire(k, annee);
 
 	// Rente de chacun : son compte à la veille du départ, converti au prix de la rente à son âge.
+	// Par génération, chacun pèse comme dans la projection (`projeter`) : ce que sa cellule pèse à
+	// 65 ans, et seulement s'il relève du champ. Rente et pension se comparent alors à celles de
+	// la loi actuelle, génération par génération.
 	const rentes = new Float64Array(n);
+	const cle = cleDe(options.champ);
+	const bas = RENDEMENTS_CAPITALISATION.bas.valeur;
+	const haut = RENDEMENTS_CAPITALISATION.haut.valeur;
 	const parGeneration = new Map<
 		number,
-		{ n: number; rente: number; pension: number }
+		{
+			n: number;
+			rente: number;
+			pension: number;
+			basse: number;
+			haute: number;
+			annees: number;
+			verse: number;
+		}
 	>();
 	for (let k = 0; k < n; k++) {
-		const naissance = (population[k] as Individu).carriere.anneeNaissance;
+		const individu = population[k] as Individu;
+		const naissance = individu.carriere.anneeNaissance;
 		const p = prep.pensions[k] as Pension;
 		const depart = p.liquidation.annee;
+		// Le même compte aux trois rendements : le versement ne dépend pas de ce que rapporte le fonds.
 		let capital = 0;
-		for (let annee = options.anneeEffet; annee < depart; annee++)
-			capital = avancer(capital, k, annee);
-		if (capital > 0) rentes[k] = capital / facteur(depart, depart - naissance);
+		let capitalBas = 0;
+		let capitalHaut = 0;
+		let verse = 0;
+		let annees = 0;
+		for (let annee = options.anneeEffet; annee < depart; annee++) {
+			const v = c.taux * salaire(k, annee);
+			capital = capital * (1 + c.rendement) + v;
+			capitalBas = capitalBas * (1 + bas) + v;
+			capitalHaut = capitalHaut * (1 + haut) + v;
+			verse += v;
+			if (v > 0) annees++;
+		}
+		const age = depart - naissance;
+		if (capital > 0) rentes[k] = capital / facteur(depart, age);
+		if (!prep.releve[k]) continue;
+		const w =
+			options.champ.part(
+				65,
+				individu.carriere.sexe,
+				naissance + 65,
+				individu.carriere,
+			) / (prep.simules.get(cle(individu)) ?? 1);
 		let g = parGeneration.get(naissance);
 		if (!g) {
-			g = { n: 0, rente: 0, pension: 0 };
+			g = {
+				n: 0,
+				rente: 0,
+				pension: 0,
+				basse: 0,
+				haute: 0,
+				annees: 0,
+				verse: 0,
+			};
 			parGeneration.set(naissance, g);
 		}
-		g.n++;
-		g.rente += (rentes[k] as number) / 12;
-		g.pension += pensionDuChamp(options.champ, p);
+		g.n += w;
+		g.rente += (w * (rentes[k] as number)) / 12;
+		g.pension += w * pensionDuChamp(options.champ, p);
+		if (capital > 0) {
+			g.basse += (w * capitalBas) / facteur(depart, age, bas) / 12;
+			g.haute += (w * capitalHaut) / facteur(depart, age, haut) / 12;
+		}
+		g.annees += w * annees;
+		g.verse += w * verse;
 	}
 
 	const comptes = new Float64Array(n);
@@ -185,8 +242,12 @@ export function projeterCapitalisation(
 			.sort(([x], [y]) => x - y)
 			.map(([generation, g]) => ({
 				generation,
-				renteMoyenne: g.rente / g.n,
-				pensionMoyenne: g.pension / g.n,
+				renteMoyenne: g.n ? g.rente / g.n : 0,
+				pensionMoyenne: g.n ? g.pension / g.n : 0,
+				renteBasse: g.n ? g.basse / g.n : 0,
+				renteHaute: g.n ? g.haute / g.n : 0,
+				anneesDeVersement: g.n ? g.annees / g.n : 0,
+				versementMoyen: g.annees ? g.verse / g.annees / 12 : 0,
 			})),
 	};
 }

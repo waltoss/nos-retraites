@@ -242,7 +242,7 @@ function rangerPensions(
 	return { ...tout, differes, depuis, debut, ageDebut };
 }
 
-const cleDe = (champ: Champ) => (individu: Individu) =>
+export const cleDe = (champ: Champ) => (individu: Individu) =>
 	`${individu.carriere.sexe}${individu.carriere.anneeNaissance}${champ.cellule?.(individu.carriere) ?? ""}`;
 
 /**
