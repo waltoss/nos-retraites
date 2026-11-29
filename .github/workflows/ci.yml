@@ -10,10 +10,14 @@ permissions:
   contents: read
 jobs:
   verify:
-    runs-on: ubuntu-latest
+    # La photographie du moteur compare des nombres au bit près, et le dernier bit des fonctions
+    # mathématiques dépend du système : elle a été prise sur macOS arm64, avec cette version de Bun.
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
       - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.0
       - run: bun install --frozen-lockfile
       - name: Format et lint
         run: bun run check
