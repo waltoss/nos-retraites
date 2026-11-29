@@ -52,8 +52,8 @@
 	justify-content: space-between;
 	padding: 12px 12px 12px 18px;
 	background: color-mix(in srgb, var(--card) 82%, transparent);
-	backdrop-filter: blur(12px);
 	-webkit-backdrop-filter: blur(12px);
+	backdrop-filter: blur(12px);
 	border-bottom: 1px solid var(--line);
 }
 .panneau-tete strong {

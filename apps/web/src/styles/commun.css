@@ -532,8 +532,8 @@ ul.limites {
 	color: #fff;
 	border: 1px solid rgba(255, 255, 255, 0.6);
 	background: rgba(20, 24, 16, 0.3);
-	backdrop-filter: blur(10px);
 	-webkit-backdrop-filter: blur(10px);
+	backdrop-filter: blur(10px);
 }
 .bouton.plein {
 	background: #fff;
@@ -583,8 +583,8 @@ ul.limites {
 		color: var(--ink);
 		border-color: color-mix(in srgb, var(--ink) 25%, transparent);
 		background: transparent;
-		backdrop-filter: none;
 		-webkit-backdrop-filter: none;
+		backdrop-filter: none;
 	}
 	.bouton.plein {
 		background: var(--ink);
