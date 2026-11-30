@@ -32,7 +32,7 @@ Simulateur citoyen, indépendant et open source (AGPL-3.0) du système de retrai
 ## Faire un changement
 
 1. `bun run verify` doit passer avant et après : format, lint, types (moteur, site, scripts), tests, chiffres figés de l'accueil.
-2. **Les résultats ne doivent pas bouger par accident.** `photographie.test.ts` fige chaque pension et chaque année projetée au bit près. Un refactor n'y change rien. Si le changement est voulu : `bun test packages --update-snapshots`, puis dire ce qui bouge et de combien.
+2. **Les résultats ne doivent pas bouger par accident.** `photographie.test.ts` fige chaque pension et chaque année projetée à 8 chiffres significatifs (le dernier bit des fonctions mathématiques dépend du système). Un refactor n'y change rien. Si le changement est voulu : `bun test packages --update-snapshots`, puis dire ce qui bouge et de combien.
 3. Après tout changement du moteur, des barèmes, de la population ou de `scenarios.ts` : `bun scripts/build/accueil.ts` (l'accueil et la page Programmes affichent des chiffres figés).
 4. Après un changement dans `data/` : `bun run data build`. Relancée sans changement, elle laisse `git status` vide.
 5. Après un calage (`scripts/calibrate/calage.ts --ajuste --ecrit`) : l'ordre est dans `scripts/README.md`.

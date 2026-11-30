@@ -3,7 +3,11 @@
  * projetée, pour le droit en vigueur et pour un scénario par levier.
  *
  * Elle ne dit pas que les chiffres sont justes (c'est le rôle des backtests), elle dit qu'ils
- * n'ont pas bougé : une refonte du modèle de données doit la laisser intacte, au bit près.
+ * n'ont pas bougé : une refonte du modèle de données doit la laisser intacte.
+ *
+ * Les nombres sont comparés à 8 chiffres significatifs : le dernier bit de `Math.exp`, `Math.log`
+ * et `Math.cos` dépend du système (macOS, Linux, navigateur), et les résultats s'en écartent au
+ * 15e chiffre. La même photographie vaut donc partout.
  * Seul `lire.ts` connaît la forme des carrières et des pensions.
  *
  * Après un changement voulu des résultats : `bun test packages --update-snapshots`.
@@ -86,9 +90,23 @@ const SCENARIOS: Record<string, Regles> = {
 	},
 };
 
-/** Empreinte d'une suite de nombres : la même si et seulement si chaque bit est le même. */
+/** Huit chiffres significatifs : très en deçà de tout changement réel, très au-delà du dernier bit. */
+const arrondi = (x: number) => Number(x.toPrecision(8));
+
+/** Les nombres d'un objet, arrondis comme dans une empreinte. */
+function arrondis(x: unknown): unknown {
+	if (typeof x === "number") return arrondi(x);
+	if (Array.isArray(x)) return x.map(arrondis);
+	if (x && typeof x === "object")
+		return Object.fromEntries(
+			Object.entries(x).map(([k, v]) => [k, arrondis(v)]),
+		);
+	return x;
+}
+
+/** Empreinte d'une suite de nombres : la même si et seulement si chaque nombre arrondi est le même. */
 function empreinte(valeurs: number[]): string {
-	const octets = new Uint8Array(Float64Array.from(valeurs).buffer);
+	const octets = new Uint8Array(Float64Array.from(valeurs, arrondi).buffer);
 	return Bun.hash(octets).toString(16);
 }
 
@@ -152,10 +170,12 @@ const options = (nom: "prive" | "publique"): OptionsProjection => ({
 
 describe("photographie du moteur", () => {
 	test("carrières générées", () => {
-		expect({
-			prive: empreinteCarrieres(prive),
-			publique: empreinteCarrieres(publique),
-		}).toMatchSnapshot();
+		expect(
+			arrondis({
+				prive: empreinteCarrieres(prive),
+				publique: empreinteCarrieres(publique),
+			}),
+		).toMatchSnapshot();
 	});
 
 	test("comptes de carrière", () => {
@@ -174,10 +194,12 @@ describe("photographie du moteur", () => {
 				);
 			return empreinte(v);
 		};
-		expect({
-			prive: lire("prive"),
-			publique: lire("publique"),
-		}).toMatchSnapshot();
+		expect(
+			arrondis({
+				prive: lire("prive"),
+				publique: lire("publique"),
+			}),
+		).toMatchSnapshot();
 	});
 
 	for (const [nom, regles] of Object.entries(SCENARIOS))
@@ -191,7 +213,7 @@ describe("photographie du moteur", () => {
 					resultat[`${champ}, ${date}`] = empreintePensions(
 						computePensions(populations[champ], B, r, comptes[champ]),
 					);
-			expect(resultat).toMatchSnapshot();
+			expect(arrondis(resultat)).toMatchSnapshot();
 		});
 
 	for (const [nom, regles] of Object.entries(SCENARIOS))
@@ -225,49 +247,53 @@ describe("photographie du moteur", () => {
 				projeterChamp("prive", reglesUniverselles(regles)).projection,
 				{ reference: droit.publique, scenario: f.projection },
 			);
-			expect({
-				prive: {
-					annees: lignes(p.projection.annees),
-					generations: lignes(p.projection.generations),
-					pensions2070: p.projection.annees.at(-1)?.pensions,
-					cotisations2070: p.projection.annees.at(-1)?.cotisations,
-					// Artisans et commerçants parmi les mêmes individus, comptés à part.
-					autres: lignes(p.projection.annees.map((a) => a.autres)),
-					autres2070: p.projection.annees.at(-1)?.autres,
-				},
-				publique: {
-					annees: lignes(f.projection.annees),
-					generations: lignes(f.projection.generations),
-					pensions2070: f.projection.annees.at(-1)?.pensions,
-				},
-				photo2040: {
-					retraites: photo.effectifs.retraites,
-					cotisants: photo.effectifs.cotisants,
-					pensions: empreinte([...photo.pensionParIndividu]),
-					parts: photo.parts,
-				},
-				systeme: {
-					annees: lignes(
-						systeme.map(({ postes, ...reste }) => ({
-							...reste,
-							...postes,
-						})),
-					),
-					solde2070: systeme.at(-1)?.solde,
-				},
-			}).toMatchSnapshot();
+			expect(
+				arrondis({
+					prive: {
+						annees: lignes(p.projection.annees),
+						generations: lignes(p.projection.generations),
+						pensions2070: p.projection.annees.at(-1)?.pensions,
+						cotisations2070: p.projection.annees.at(-1)?.cotisations,
+						// Artisans et commerçants parmi les mêmes individus, comptés à part.
+						autres: lignes(p.projection.annees.map((a) => a.autres)),
+						autres2070: p.projection.annees.at(-1)?.autres,
+					},
+					publique: {
+						annees: lignes(f.projection.annees),
+						generations: lignes(f.projection.generations),
+						pensions2070: f.projection.annees.at(-1)?.pensions,
+					},
+					photo2040: {
+						retraites: photo.effectifs.retraites,
+						cotisants: photo.effectifs.cotisants,
+						pensions: empreinte([...photo.pensionParIndividu]),
+						parts: photo.parts,
+					},
+					systeme: {
+						annees: lignes(
+							systeme.map(({ postes, ...reste }) => ({
+								...reste,
+								...postes,
+							})),
+						),
+						solde2070: systeme.at(-1)?.solde,
+					},
+				}),
+			).toMatchSnapshot();
 		});
 
 	test("photographie de l'année de référence", () => {
 		const r = runSimulation(prive, B, {}, comptes.prive);
-		expect({
-			effectifs: r.effectifs,
-			masses: r.masses,
-			parts: r.parts,
-			parSexe: r.parSexe,
-			ageMoyenDepart: r.ageMoyenDepart,
-			pensions: empreinte([...r.pensionParIndividu]),
-			cotisations: somme([...r.cotisations.valeurs]),
-		}).toMatchSnapshot();
+		expect(
+			arrondis({
+				effectifs: r.effectifs,
+				masses: r.masses,
+				parts: r.parts,
+				parSexe: r.parSexe,
+				ageMoyenDepart: r.ageMoyenDepart,
+				pensions: empreinte([...r.pensionParIndividu]),
+				cotisations: somme([...r.cotisations.valeurs]),
+			}),
+		).toMatchSnapshot();
 	});
 });

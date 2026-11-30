@@ -4,12 +4,12 @@ exports[`photographie du moteur carrières générées 1`] = `
 {
   "prive": {
     "annees": 297802,
-    "empreinte": "e8755726e75751c8",
+    "empreinte": "b0158361833d059a",
     "individus": 6000,
   },
   "publique": {
     "annees": 147541,
-    "empreinte": "c98a79b912c89f97",
+    "empreinte": "55a8639266833b6f",
     "individus": 3000,
   },
 }
@@ -17,32 +17,32 @@ exports[`photographie du moteur carrières générées 1`] = `
 
 exports[`photographie du moteur comptes de carrière 1`] = `
 {
-  "prive": "f3820148fd98aeaf",
-  "publique": "b58ca1a159ad726a",
+  "prive": "15db8453dfdc8922",
+  "publique": "5e78b7bf7aa48b62",
 }
 `;
 
 exports[`photographie du moteur pensions, droitEnVigueur 1`] = `
 {
   "prive, depuis2028": {
-    "ageMoyen": 64.25891666666666,
-    "empreinte": "de2f16e9e6762dd8",
-    "pensionMoyenne": 1883.7986380827244,
+    "ageMoyen": 64.258917,
+    "empreinte": "fd00a94bd0a5ebc2",
+    "pensionMoyenne": 1883.7986,
   },
   "prive, toujours": {
-    "ageMoyen": 64.25891666666666,
-    "empreinte": "de2f16e9e6762dd8",
-    "pensionMoyenne": 1883.7986380827244,
+    "ageMoyen": 64.258917,
+    "empreinte": "fd00a94bd0a5ebc2",
+    "pensionMoyenne": 1883.7986,
   },
   "publique, depuis2028": {
-    "ageMoyen": 61.808166666666665,
-    "empreinte": "30b15cab5eec1558",
-    "pensionMoyenne": 2775.171896654228,
+    "ageMoyen": 61.808167,
+    "empreinte": "56dc6b22845546e2",
+    "pensionMoyenne": 2775.1719,
   },
   "publique, toujours": {
-    "ageMoyen": 61.808166666666665,
-    "empreinte": "30b15cab5eec1558",
-    "pensionMoyenne": 2775.171896654228,
+    "ageMoyen": 61.808167,
+    "empreinte": "56dc6b22845546e2",
+    "pensionMoyenne": 2775.1719,
   },
 }
 `;
@@ -50,24 +50,24 @@ exports[`photographie du moteur pensions, droitEnVigueur 1`] = `
 exports[`photographie du moteur pensions, ageLegal65 1`] = `
 {
   "prive, depuis2028": {
-    "ageMoyen": 64.61758333333333,
-    "empreinte": "1727aa2966bf33cc",
-    "pensionMoyenne": 1901.613187329012,
+    "ageMoyen": 64.617583,
+    "empreinte": "ee9bd9952edf060c",
+    "pensionMoyenne": 1901.6132,
   },
   "prive, toujours": {
-    "ageMoyen": 65.52641666666666,
-    "empreinte": "5ddbad6652d4df85",
-    "pensionMoyenne": 1929.4351067601738,
+    "ageMoyen": 65.526417,
+    "empreinte": "47efe35ed266845a",
+    "pensionMoyenne": 1929.4351,
   },
   "publique, depuis2028": {
     "ageMoyen": 62.02625,
-    "empreinte": "c75123a68cc19f78",
-    "pensionMoyenne": 2800.4113946471766,
+    "empreinte": "91bd8e8fcbc894e5",
+    "pensionMoyenne": 2800.4114,
   },
   "publique, toujours": {
     "ageMoyen": 62.7965,
-    "empreinte": "4739da40f3048da",
-    "pensionMoyenne": 2843.838884116596,
+    "empreinte": "eae6726b443f8084",
+    "pensionMoyenne": 2843.8389,
   },
 }
 `;
@@ -76,23 +76,23 @@ exports[`photographie du moteur pensions, ageLegal60Duree42 1`] = `
 {
   "prive, depuis2028": {
     "ageMoyen": 63.20425,
-    "empreinte": "a5dde342eb19c23e",
-    "pensionMoyenne": 1845.6419915119359,
+    "empreinte": "1c58e57339fa2023",
+    "pensionMoyenne": 1845.642,
   },
   "prive, toujours": {
-    "ageMoyen": 63.19866666666667,
-    "empreinte": "bdac7b78a00c4f91",
-    "pensionMoyenne": 1840.4782446961347,
+    "ageMoyen": 63.198667,
+    "empreinte": "c0da76db5fb51b10",
+    "pensionMoyenne": 1840.4782,
   },
   "publique, depuis2028": {
-    "ageMoyen": 61.259166666666665,
-    "empreinte": "114c5fcdefc71ca0",
-    "pensionMoyenne": 2760.6576323320483,
+    "ageMoyen": 61.259167,
+    "empreinte": "31199d400fa881f5",
+    "pensionMoyenne": 2760.6576,
   },
   "publique, toujours": {
-    "ageMoyen": 61.37141666666667,
-    "empreinte": "150764930470a7d9",
-    "pensionMoyenne": 2744.183510280851,
+    "ageMoyen": 61.371417,
+    "empreinte": "ea582ca6f57225a2",
+    "pensionMoyenne": 2744.1835,
   },
 }
 `;
@@ -101,23 +101,23 @@ exports[`photographie du moteur pensions, duree44 1`] = `
 {
   "prive, depuis2028": {
     "ageMoyen": 64.495875,
-    "empreinte": "3927187d52c32ce8",
-    "pensionMoyenne": 1878.9624104828831,
+    "empreinte": "9ec79986b2c8e0d2",
+    "pensionMoyenne": 1878.9624,
   },
   "prive, toujours": {
     "ageMoyen": 64.7955,
-    "empreinte": "308b65509b16796b",
-    "pensionMoyenne": 1877.4567300805315,
+    "empreinte": "2bb62d06c3425d0e",
+    "pensionMoyenne": 1877.4567,
   },
   "publique, depuis2028": {
-    "ageMoyen": 62.10766666666667,
-    "empreinte": "690d9631abcf3694",
-    "pensionMoyenne": 2759.9705246618805,
+    "ageMoyen": 62.107667,
+    "empreinte": "8f2f604dfb5be2c",
+    "pensionMoyenne": 2759.9705,
   },
   "publique, toujours": {
     "ageMoyen": 62.43175,
-    "empreinte": "6dac83bb157f21c9",
-    "pensionMoyenne": 2729.277203777996,
+    "empreinte": "22350922e23db698",
+    "pensionMoyenne": 2729.2772,
   },
 }
 `;
@@ -126,23 +126,23 @@ exports[`photographie du moteur pensions, ageTauxPlein66 1`] = `
 {
   "prive, depuis2028": {
     "ageMoyen": 64.084625,
-    "empreinte": "8b572c9d7ec0560a",
-    "pensionMoyenne": 1873.708863241707,
+    "empreinte": "a4d4d108e2658b7e",
+    "pensionMoyenne": 1873.7089,
   },
   "prive, toujours": {
-    "ageMoyen": 64.09454166666667,
-    "empreinte": "59faacff85fb4a7a",
-    "pensionMoyenne": 1873.6872834955298,
+    "ageMoyen": 64.094542,
+    "empreinte": "5e9541bb8b3cfa77",
+    "pensionMoyenne": 1873.6873,
   },
   "publique, depuis2028": {
-    "ageMoyen": 61.67391666666666,
-    "empreinte": "b6b4dd557bac7a47",
-    "pensionMoyenne": 2758.0506033764796,
+    "ageMoyen": 61.673917,
+    "empreinte": "ecf1cfe6a77d06c5",
+    "pensionMoyenne": 2758.0506,
   },
   "publique, toujours": {
-    "ageMoyen": 61.680083333333336,
-    "empreinte": "8908b8cbdb57ca24",
-    "pensionMoyenne": 2759.087701757799,
+    "ageMoyen": 61.680083,
+    "empreinte": "383d9c156a5a509e",
+    "pensionMoyenne": 2759.0877,
   },
 }
 `;
@@ -150,24 +150,24 @@ exports[`photographie du moteur pensions, ageTauxPlein66 1`] = `
 exports[`photographie du moteur pensions, avanceDebut 1`] = `
 {
   "prive, depuis2028": {
-    "ageMoyen": 63.767916666666665,
-    "empreinte": "7309ab5fedfb0192",
-    "pensionMoyenne": 1861.5974414884022,
+    "ageMoyen": 63.767917,
+    "empreinte": "ef58d13bbde78d37",
+    "pensionMoyenne": 1861.5974,
   },
   "prive, toujours": {
     "ageMoyen": 63.850875,
-    "empreinte": "220b2d22a3f5b57e",
-    "pensionMoyenne": 1866.9910667726717,
+    "empreinte": "1ab581d1894c7ba",
+    "pensionMoyenne": 1866.9911,
   },
   "publique, depuis2028": {
-    "ageMoyen": 61.610166666666665,
-    "empreinte": "7a9dd1a4287c89d1",
-    "pensionMoyenne": 2769.0074403826034,
+    "ageMoyen": 61.610167,
+    "empreinte": "eaf38e326e8f8f8e",
+    "pensionMoyenne": 2769.0074,
   },
   "publique, toujours": {
-    "ageMoyen": 61.75783333333333,
-    "empreinte": "6f2aeb0cabe4ce76",
-    "pensionMoyenne": 2781.760416352986,
+    "ageMoyen": 61.757833,
+    "empreinte": "edacb8ec047942f8",
+    "pensionMoyenne": 2781.7604,
   },
 }
 `;
@@ -175,24 +175,24 @@ exports[`photographie du moteur pensions, avanceDebut 1`] = `
 exports[`photographie du moteur pensions, sansCarriereLongue 1`] = `
 {
   "prive, depuis2028": {
-    "ageMoyen": 64.71458333333334,
-    "empreinte": "8ef7fc65b503413d",
-    "pensionMoyenne": 1904.560307886029,
+    "ageMoyen": 64.714583,
+    "empreinte": "2aadd8dbe8cc86eb",
+    "pensionMoyenne": 1904.5603,
   },
   "prive, toujours": {
-    "ageMoyen": 64.71458333333334,
-    "empreinte": "8ef7fc65b503413d",
-    "pensionMoyenne": 1904.560307886029,
+    "ageMoyen": 64.714583,
+    "empreinte": "2aadd8dbe8cc86eb",
+    "pensionMoyenne": 1904.5603,
   },
   "publique, depuis2028": {
-    "ageMoyen": 62.209916666666665,
-    "empreinte": "f511b9fa66a4e987",
-    "pensionMoyenne": 2818.716934622029,
+    "ageMoyen": 62.209917,
+    "empreinte": "9aedc795ce4324b6",
+    "pensionMoyenne": 2818.7169,
   },
   "publique, toujours": {
-    "ageMoyen": 62.209916666666665,
-    "empreinte": "f511b9fa66a4e987",
-    "pensionMoyenne": 2818.716934622029,
+    "ageMoyen": 62.209917,
+    "empreinte": "9aedc795ce4324b6",
+    "pensionMoyenne": 2818.7169,
   },
 }
 `;
@@ -200,24 +200,24 @@ exports[`photographie du moteur pensions, sansCarriereLongue 1`] = `
 exports[`photographie du moteur pensions, meilleuresAnnees30 1`] = `
 {
   "prive, depuis2028": {
-    "ageMoyen": 64.25891666666666,
-    "empreinte": "753189532ce73129",
-    "pensionMoyenne": 1840.8697797891543,
+    "ageMoyen": 64.258917,
+    "empreinte": "4cc3010eb89850b0",
+    "pensionMoyenne": 1840.8698,
   },
   "prive, toujours": {
-    "ageMoyen": 64.25891666666666,
-    "empreinte": "753189532ce73129",
-    "pensionMoyenne": 1840.8697797891543,
+    "ageMoyen": 64.258917,
+    "empreinte": "4cc3010eb89850b0",
+    "pensionMoyenne": 1840.8698,
   },
   "publique, depuis2028": {
-    "ageMoyen": 61.808166666666665,
-    "empreinte": "2ff8ecb51caafe1b",
-    "pensionMoyenne": 2772.3195942214093,
+    "ageMoyen": 61.808167,
+    "empreinte": "19945c3162974ba2",
+    "pensionMoyenne": 2772.3196,
   },
   "publique, toujours": {
-    "ageMoyen": 61.808166666666665,
-    "empreinte": "2ff8ecb51caafe1b",
-    "pensionMoyenne": 2772.3195942214093,
+    "ageMoyen": 61.808167,
+    "empreinte": "19945c3162974ba2",
+    "pensionMoyenne": 2772.3196,
   },
 }
 `;
@@ -225,24 +225,24 @@ exports[`photographie du moteur pensions, meilleuresAnnees30 1`] = `
 exports[`photographie du moteur pensions, tauxPlein48 1`] = `
 {
   "prive, depuis2028": {
-    "ageMoyen": 64.25891666666666,
-    "empreinte": "5468a47ca3d40f02",
-    "pensionMoyenne": 1838.8301554311613,
+    "ageMoyen": 64.258917,
+    "empreinte": "e66ad0276025b4ad",
+    "pensionMoyenne": 1838.8302,
   },
   "prive, toujours": {
-    "ageMoyen": 64.25891666666666,
-    "empreinte": "5468a47ca3d40f02",
-    "pensionMoyenne": 1838.8301554311613,
+    "ageMoyen": 64.258917,
+    "empreinte": "e66ad0276025b4ad",
+    "pensionMoyenne": 1838.8302,
   },
   "publique, depuis2028": {
-    "ageMoyen": 61.808166666666665,
-    "empreinte": "6f52f81a2ea51834",
-    "pensionMoyenne": 2767.829095312513,
+    "ageMoyen": 61.808167,
+    "empreinte": "96c278eb61295483",
+    "pensionMoyenne": 2767.8291,
   },
   "publique, toujours": {
-    "ageMoyen": 61.808166666666665,
-    "empreinte": "6f52f81a2ea51834",
-    "pensionMoyenne": 2767.829095312513,
+    "ageMoyen": 61.808167,
+    "empreinte": "96c278eb61295483",
+    "pensionMoyenne": 2767.8291,
   },
 }
 `;
@@ -250,24 +250,24 @@ exports[`photographie du moteur pensions, tauxPlein48 1`] = `
 exports[`photographie du moteur pensions, decote 1`] = `
 {
   "prive, depuis2028": {
-    "ageMoyen": 64.25891666666666,
-    "empreinte": "443c5c3b0f0f8b27",
-    "pensionMoyenne": 1888.1579983537968,
+    "ageMoyen": 64.258917,
+    "empreinte": "bbafbf2412c0055c",
+    "pensionMoyenne": 1888.158,
   },
   "prive, toujours": {
-    "ageMoyen": 64.25891666666666,
-    "empreinte": "443c5c3b0f0f8b27",
-    "pensionMoyenne": 1888.1579983537968,
+    "ageMoyen": 64.258917,
+    "empreinte": "bbafbf2412c0055c",
+    "pensionMoyenne": 1888.158,
   },
   "publique, depuis2028": {
-    "ageMoyen": 61.808166666666665,
-    "empreinte": "fa0e46fdbb50801b",
-    "pensionMoyenne": 2779.90905142931,
+    "ageMoyen": 61.808167,
+    "empreinte": "a0aee67865351ab2",
+    "pensionMoyenne": 2779.9091,
   },
   "publique, toujours": {
-    "ageMoyen": 61.808166666666665,
-    "empreinte": "fa0e46fdbb50801b",
-    "pensionMoyenne": 2779.90905142931,
+    "ageMoyen": 61.808167,
+    "empreinte": "a0aee67865351ab2",
+    "pensionMoyenne": 2779.9091,
   },
 }
 `;
@@ -275,24 +275,24 @@ exports[`photographie du moteur pensions, decote 1`] = `
 exports[`photographie du moteur pensions, surcote 1`] = `
 {
   "prive, depuis2028": {
-    "ageMoyen": 64.25891666666666,
-    "empreinte": "453fe317b8c16608",
-    "pensionMoyenne": 1903.6041542869407,
+    "ageMoyen": 64.258917,
+    "empreinte": "565a771d1f426b2d",
+    "pensionMoyenne": 1903.6042,
   },
   "prive, toujours": {
-    "ageMoyen": 64.25891666666666,
-    "empreinte": "453fe317b8c16608",
-    "pensionMoyenne": 1903.6041542869407,
+    "ageMoyen": 64.258917,
+    "empreinte": "565a771d1f426b2d",
+    "pensionMoyenne": 1903.6042,
   },
   "publique, depuis2028": {
-    "ageMoyen": 61.808166666666665,
-    "empreinte": "2b7b9733cccd7987",
-    "pensionMoyenne": 2827.2768952943024,
+    "ageMoyen": 61.808167,
+    "empreinte": "e2abab5e548e351f",
+    "pensionMoyenne": 2827.2769,
   },
   "publique, toujours": {
-    "ageMoyen": 61.808166666666665,
-    "empreinte": "2b7b9733cccd7987",
-    "pensionMoyenne": 2827.2768952943024,
+    "ageMoyen": 61.808167,
+    "empreinte": "e2abab5e548e351f",
+    "pensionMoyenne": 2827.2769,
   },
 }
 `;
@@ -300,24 +300,24 @@ exports[`photographie du moteur pensions, surcote 1`] = `
 exports[`photographie du moteur pensions, valeurDuPoint 1`] = `
 {
   "prive, depuis2028": {
-    "ageMoyen": 64.25891666666666,
-    "empreinte": "3be324a3beb4dfd",
-    "pensionMoyenne": 1854.4861457357524,
+    "ageMoyen": 64.258917,
+    "empreinte": "c66af4d72bf45d76",
+    "pensionMoyenne": 1854.4861,
   },
   "prive, toujours": {
-    "ageMoyen": 64.25891666666666,
-    "empreinte": "3be324a3beb4dfd",
-    "pensionMoyenne": 1854.4861457357524,
+    "ageMoyen": 64.258917,
+    "empreinte": "c66af4d72bf45d76",
+    "pensionMoyenne": 1854.4861,
   },
   "publique, depuis2028": {
-    "ageMoyen": 61.808166666666665,
-    "empreinte": "9fac242daf208578",
-    "pensionMoyenne": 2770.5417929549435,
+    "ageMoyen": 61.808167,
+    "empreinte": "6f984768e6a259a6",
+    "pensionMoyenne": 2770.5418,
   },
   "publique, toujours": {
-    "ageMoyen": 61.808166666666665,
-    "empreinte": "9fac242daf208578",
-    "pensionMoyenne": 2770.5417929549435,
+    "ageMoyen": 61.808167,
+    "empreinte": "6f984768e6a259a6",
+    "pensionMoyenne": 2770.5418,
   },
 }
 `;
@@ -325,24 +325,24 @@ exports[`photographie du moteur pensions, valeurDuPoint 1`] = `
 exports[`photographie du moteur pensions, minimumContributifPlus 1`] = `
 {
   "prive, depuis2028": {
-    "ageMoyen": 64.25891666666666,
-    "empreinte": "3835a1e18eb5b2bc",
-    "pensionMoyenne": 1899.3547769391555,
+    "ageMoyen": 64.258917,
+    "empreinte": "cf2bc15c8930752",
+    "pensionMoyenne": 1899.3548,
   },
   "prive, toujours": {
-    "ageMoyen": 64.25891666666666,
-    "empreinte": "3835a1e18eb5b2bc",
-    "pensionMoyenne": 1899.3547769391555,
+    "ageMoyen": 64.258917,
+    "empreinte": "cf2bc15c8930752",
+    "pensionMoyenne": 1899.3548,
   },
   "publique, depuis2028": {
-    "ageMoyen": 61.808166666666665,
-    "empreinte": "ec400876b0db5784",
-    "pensionMoyenne": 2775.8276032584827,
+    "ageMoyen": 61.808167,
+    "empreinte": "55448fd45baea806",
+    "pensionMoyenne": 2775.8276,
   },
   "publique, toujours": {
-    "ageMoyen": 61.808166666666665,
-    "empreinte": "ec400876b0db5784",
-    "pensionMoyenne": 2775.8276032584827,
+    "ageMoyen": 61.808167,
+    "empreinte": "55448fd45baea806",
+    "pensionMoyenne": 2775.8276,
   },
 }
 `;
@@ -350,24 +350,24 @@ exports[`photographie du moteur pensions, minimumContributifPlus 1`] = `
 exports[`photographie du moteur pensions, sansMinimumContributif 1`] = `
 {
   "prive, depuis2028": {
-    "ageMoyen": 64.25891666666666,
-    "empreinte": "44b4286b028cfe3d",
-    "pensionMoyenne": 1841.8205039430507,
+    "ageMoyen": 64.258917,
+    "empreinte": "1a4d6e17c4f236ff",
+    "pensionMoyenne": 1841.8205,
   },
   "prive, toujours": {
-    "ageMoyen": 64.25891666666666,
-    "empreinte": "44b4286b028cfe3d",
-    "pensionMoyenne": 1841.8205039430507,
+    "ageMoyen": 64.258917,
+    "empreinte": "1a4d6e17c4f236ff",
+    "pensionMoyenne": 1841.8205,
   },
   "publique, depuis2028": {
-    "ageMoyen": 61.808166666666665,
-    "empreinte": "3539dfab5c06a9b2",
-    "pensionMoyenne": 2770.730215805996,
+    "ageMoyen": 61.808167,
+    "empreinte": "72caeec2c253f41f",
+    "pensionMoyenne": 2770.7302,
   },
   "publique, toujours": {
-    "ageMoyen": 61.808166666666665,
-    "empreinte": "3539dfab5c06a9b2",
-    "pensionMoyenne": 2770.730215805996,
+    "ageMoyen": 61.808167,
+    "empreinte": "72caeec2c253f41f",
+    "pensionMoyenne": 2770.7302,
   },
 }
 `;
@@ -375,24 +375,24 @@ exports[`photographie du moteur pensions, sansMinimumContributif 1`] = `
 exports[`photographie du moteur pensions, mda4 1`] = `
 {
   "prive, depuis2028": {
-    "ageMoyen": 64.33879166666667,
-    "empreinte": "363edd8bc9b4d466",
-    "pensionMoyenne": 1867.0699927522764,
+    "ageMoyen": 64.338792,
+    "empreinte": "d119ba91ff05f37b",
+    "pensionMoyenne": 1867.07,
   },
   "prive, toujours": {
-    "ageMoyen": 64.33879166666667,
-    "empreinte": "363edd8bc9b4d466",
-    "pensionMoyenne": 1867.0699927522764,
+    "ageMoyen": 64.338792,
+    "empreinte": "d119ba91ff05f37b",
+    "pensionMoyenne": 1867.07,
   },
   "publique, depuis2028": {
-    "ageMoyen": 61.89066666666667,
-    "empreinte": "7b6246d7840d8cc9",
-    "pensionMoyenne": 2766.530040474037,
+    "ageMoyen": 61.890667,
+    "empreinte": "386e6955c0302108",
+    "pensionMoyenne": 2766.53,
   },
   "publique, toujours": {
-    "ageMoyen": 61.89066666666667,
-    "empreinte": "7b6246d7840d8cc9",
-    "pensionMoyenne": 2766.530040474037,
+    "ageMoyen": 61.890667,
+    "empreinte": "386e6955c0302108",
+    "pensionMoyenne": 2766.53,
   },
 }
 `;
@@ -400,24 +400,24 @@ exports[`photographie du moteur pensions, mda4 1`] = `
 exports[`photographie du moteur pensions, majorationEnfants 1`] = `
 {
   "prive, depuis2028": {
-    "ageMoyen": 64.25891666666666,
-    "empreinte": "1a81812d379458ee",
-    "pensionMoyenne": 1858.7694571626766,
+    "ageMoyen": 64.258917,
+    "empreinte": "a7b07d12d533ac78",
+    "pensionMoyenne": 1858.7695,
   },
   "prive, toujours": {
-    "ageMoyen": 64.25891666666666,
-    "empreinte": "1a81812d379458ee",
-    "pensionMoyenne": 1858.7694571626766,
+    "ageMoyen": 64.258917,
+    "empreinte": "a7b07d12d533ac78",
+    "pensionMoyenne": 1858.7695,
   },
   "publique, depuis2028": {
-    "ageMoyen": 61.808166666666665,
-    "empreinte": "7b03edb724eaddbd",
-    "pensionMoyenne": 2742.323189441467,
+    "ageMoyen": 61.808167,
+    "empreinte": "d05595cab1e1fed9",
+    "pensionMoyenne": 2742.3232,
   },
   "publique, toujours": {
-    "ageMoyen": 61.808166666666665,
-    "empreinte": "7b03edb724eaddbd",
-    "pensionMoyenne": 2742.323189441467,
+    "ageMoyen": 61.808167,
+    "empreinte": "d05595cab1e1fed9",
+    "pensionMoyenne": 2742.3232,
   },
 }
 `;
@@ -425,24 +425,24 @@ exports[`photographie du moteur pensions, majorationEnfants 1`] = `
 exports[`photographie du moteur pensions, cotisationBase 1`] = `
 {
   "prive, depuis2028": {
-    "ageMoyen": 64.25891666666666,
-    "empreinte": "de2f16e9e6762dd8",
-    "pensionMoyenne": 1883.7986380827244,
+    "ageMoyen": 64.258917,
+    "empreinte": "fd00a94bd0a5ebc2",
+    "pensionMoyenne": 1883.7986,
   },
   "prive, toujours": {
-    "ageMoyen": 64.25891666666666,
-    "empreinte": "de2f16e9e6762dd8",
-    "pensionMoyenne": 1883.7986380827244,
+    "ageMoyen": 64.258917,
+    "empreinte": "fd00a94bd0a5ebc2",
+    "pensionMoyenne": 1883.7986,
   },
   "publique, depuis2028": {
-    "ageMoyen": 61.808166666666665,
-    "empreinte": "30b15cab5eec1558",
-    "pensionMoyenne": 2775.171896654228,
+    "ageMoyen": 61.808167,
+    "empreinte": "56dc6b22845546e2",
+    "pensionMoyenne": 2775.1719,
   },
   "publique, toujours": {
-    "ageMoyen": 61.808166666666665,
-    "empreinte": "30b15cab5eec1558",
-    "pensionMoyenne": 2775.171896654228,
+    "ageMoyen": 61.808167,
+    "empreinte": "56dc6b22845546e2",
+    "pensionMoyenne": 2775.1719,
   },
 }
 `;
@@ -450,24 +450,24 @@ exports[`photographie du moteur pensions, cotisationBase 1`] = `
 exports[`photographie du moteur pensions, tauxAppel 1`] = `
 {
   "prive, depuis2028": {
-    "ageMoyen": 64.25891666666666,
-    "empreinte": "de2f16e9e6762dd8",
-    "pensionMoyenne": 1883.7986380827244,
+    "ageMoyen": 64.258917,
+    "empreinte": "fd00a94bd0a5ebc2",
+    "pensionMoyenne": 1883.7986,
   },
   "prive, toujours": {
-    "ageMoyen": 64.25891666666666,
-    "empreinte": "de2f16e9e6762dd8",
-    "pensionMoyenne": 1883.7986380827244,
+    "ageMoyen": 64.258917,
+    "empreinte": "fd00a94bd0a5ebc2",
+    "pensionMoyenne": 1883.7986,
   },
   "publique, depuis2028": {
-    "ageMoyen": 61.808166666666665,
-    "empreinte": "30b15cab5eec1558",
-    "pensionMoyenne": 2775.171896654228,
+    "ageMoyen": 61.808167,
+    "empreinte": "56dc6b22845546e2",
+    "pensionMoyenne": 2775.1719,
   },
   "publique, toujours": {
-    "ageMoyen": 61.808166666666665,
-    "empreinte": "30b15cab5eec1558",
-    "pensionMoyenne": 2775.171896654228,
+    "ageMoyen": 61.808167,
+    "empreinte": "56dc6b22845546e2",
+    "pensionMoyenne": 2775.1719,
   },
 }
 `;
@@ -475,24 +475,24 @@ exports[`photographie du moteur pensions, tauxAppel 1`] = `
 exports[`photographie du moteur pensions, revalorisation 1`] = `
 {
   "prive, depuis2028": {
-    "ageMoyen": 64.25891666666666,
-    "empreinte": "de2f16e9e6762dd8",
-    "pensionMoyenne": 1883.7986380827244,
+    "ageMoyen": 64.258917,
+    "empreinte": "fd00a94bd0a5ebc2",
+    "pensionMoyenne": 1883.7986,
   },
   "prive, toujours": {
-    "ageMoyen": 64.25891666666666,
-    "empreinte": "de2f16e9e6762dd8",
-    "pensionMoyenne": 1883.7986380827244,
+    "ageMoyen": 64.258917,
+    "empreinte": "fd00a94bd0a5ebc2",
+    "pensionMoyenne": 1883.7986,
   },
   "publique, depuis2028": {
-    "ageMoyen": 61.808166666666665,
-    "empreinte": "30b15cab5eec1558",
-    "pensionMoyenne": 2775.171896654228,
+    "ageMoyen": 61.808167,
+    "empreinte": "56dc6b22845546e2",
+    "pensionMoyenne": 2775.1719,
   },
   "publique, toujours": {
-    "ageMoyen": 61.808166666666665,
-    "empreinte": "30b15cab5eec1558",
-    "pensionMoyenne": 2775.171896654228,
+    "ageMoyen": 61.808167,
+    "empreinte": "56dc6b22845546e2",
+    "pensionMoyenne": 2775.1719,
   },
 }
 `;
@@ -500,24 +500,24 @@ exports[`photographie du moteur pensions, revalorisation 1`] = `
 exports[`photographie du moteur pensions, traitementEtPrimes 1`] = `
 {
   "prive, depuis2028": {
-    "ageMoyen": 64.25891666666666,
-    "empreinte": "de2f16e9e6762dd8",
-    "pensionMoyenne": 1883.7986380827244,
+    "ageMoyen": 64.258917,
+    "empreinte": "fd00a94bd0a5ebc2",
+    "pensionMoyenne": 1883.7986,
   },
   "prive, toujours": {
-    "ageMoyen": 64.25891666666666,
-    "empreinte": "de2f16e9e6762dd8",
-    "pensionMoyenne": 1883.7986380827244,
+    "ageMoyen": 64.258917,
+    "empreinte": "fd00a94bd0a5ebc2",
+    "pensionMoyenne": 1883.7986,
   },
   "publique, depuis2028": {
-    "ageMoyen": 61.808166666666665,
-    "empreinte": "1530b3a3b24e5f07",
-    "pensionMoyenne": 3437.0480937878197,
+    "ageMoyen": 61.808167,
+    "empreinte": "c5337f703fcf7403",
+    "pensionMoyenne": 3437.0481,
   },
   "publique, toujours": {
-    "ageMoyen": 61.808166666666665,
-    "empreinte": "346bb59b4b3b0f3f",
-    "pensionMoyenne": 3425.9051753786885,
+    "ageMoyen": 61.808167,
+    "empreinte": "90c8c6e45ae20678",
+    "pensionMoyenne": 3425.9052,
   },
 }
 `;
@@ -525,24 +525,24 @@ exports[`photographie du moteur pensions, traitementEtPrimes 1`] = `
 exports[`photographie du moteur pensions, categoriesActives 1`] = `
 {
   "prive, depuis2028": {
-    "ageMoyen": 64.25891666666666,
-    "empreinte": "de2f16e9e6762dd8",
-    "pensionMoyenne": 1883.7986380827244,
+    "ageMoyen": 64.258917,
+    "empreinte": "fd00a94bd0a5ebc2",
+    "pensionMoyenne": 1883.7986,
   },
   "prive, toujours": {
-    "ageMoyen": 64.25891666666666,
-    "empreinte": "de2f16e9e6762dd8",
-    "pensionMoyenne": 1883.7986380827244,
+    "ageMoyen": 64.258917,
+    "empreinte": "fd00a94bd0a5ebc2",
+    "pensionMoyenne": 1883.7986,
   },
   "publique, depuis2028": {
     "ageMoyen": 61.86575,
-    "empreinte": "6433ffde33fe0f26",
-    "pensionMoyenne": 2782.5152699228856,
+    "empreinte": "41ecc1a57da27c21",
+    "pensionMoyenne": 2782.5153,
   },
   "publique, toujours": {
-    "ageMoyen": 61.99183333333333,
-    "empreinte": "4d642adbf62ca2e",
-    "pensionMoyenne": 2793.824444637445,
+    "ageMoyen": 61.991833,
+    "empreinte": "87b96edc391bfd91",
+    "pensionMoyenne": 2793.8244,
   },
 }
 `;
@@ -551,23 +551,23 @@ exports[`photographie du moteur pensions, toutEnsemble 1`] = `
 {
   "prive, depuis2028": {
     "ageMoyen": 64.93175,
-    "empreinte": "1e61ca8f0485b4fb",
-    "pensionMoyenne": 1789.6145282362302,
+    "empreinte": "4bbb1764582c4d66",
+    "pensionMoyenne": 1789.6145,
   },
   "prive, toujours": {
-    "ageMoyen": 66.04666666666667,
-    "empreinte": "5534e39a0fab3322",
-    "pensionMoyenne": 1809.1154598210007,
+    "ageMoyen": 66.046667,
+    "empreinte": "7fcf5b329d254131",
+    "pensionMoyenne": 1809.1155,
   },
   "publique, depuis2028": {
     "ageMoyen": 62.44175,
-    "empreinte": "f5132a3e9632815",
-    "pensionMoyenne": 3190.0602423941523,
+    "empreinte": "6790541cfdefe62b",
+    "pensionMoyenne": 3190.0602,
   },
   "publique, toujours": {
-    "ageMoyen": 63.611666666666665,
-    "empreinte": "a34953b8c8c20d12",
-    "pensionMoyenne": 3216.9686877982817,
+    "ageMoyen": 63.611667,
+    "empreinte": "b3cf17b1074aa6a6",
+    "pensionMoyenne": 3216.9687,
   },
 }
 `;
@@ -575,38 +575,38 @@ exports[`photographie du moteur pensions, toutEnsemble 1`] = `
 exports[`photographie du moteur projection, droitEnVigueur 1`] = `
 {
   "photo2040": {
-    "cotisants": 20588352.42505115,
+    "cotisants": 20588352,
     "parts": {
-      "decote": 0.11313160417611613,
-      "minimumContributif": 0.18409135323231068,
-      "surcote": 0.20737892197731886,
-      "tauxPleinParAge": 0.1641962362335662,
+      "decote": 0.1131316,
+      "minimumContributif": 0.18409135,
+      "surcote": 0.20737892,
+      "tauxPleinParAge": 0.16419624,
     },
-    "pensions": "182620401881ec02",
-    "retraites": 12562333.242600998,
+    "pensions": "287c7c766be61865",
+    "retraites": 12562333,
   },
   "prive": {
-    "annees": "510432268238ac91",
-    "autres": "cc65bc2217f6435f",
+    "annees": "f3a76c97003f58b",
+    "autres": "1fa4f9bc2aba89fe",
     "autres2070": {
-      "cotisants": 1951986.6268852658,
-      "cotisations": 11243076204.845304,
-      "cotisationsBase": 7687824854.666556,
-      "pensions": 17191407771.96691,
-      "pensionsBase": 13170659817.31304,
+      "cotisants": 1951986.6,
+      "cotisations": 11243076000,
+      "cotisationsBase": 7687824900,
+      "pensions": 17191408000,
+      "pensionsBase": 13170660000,
     },
-    "cotisations2070": 241367796081.96368,
-    "generations": "4115378b1f1681a5",
-    "pensions2070": 372826136321.9959,
+    "cotisations2070": 241367800000,
+    "generations": "741e67af39abca09",
+    "pensions2070": 372826140000,
   },
   "publique": {
-    "annees": "cf119f282ba96286",
-    "generations": "46ebbb20abc228b5",
-    "pensions2070": 80222073889.21896,
+    "annees": "5e23ad12927af036",
+    "generations": "658e9c8c7978992b",
+    "pensions2070": 80222074000,
   },
   "systeme": {
-    "annees": "f26a64cc81f8f72f",
-    "solde2070": -93875801915,
+    "annees": "158fdcd00debdb",
+    "solde2070": -93875802000,
   },
 }
 `;
@@ -614,38 +614,38 @@ exports[`photographie du moteur projection, droitEnVigueur 1`] = `
 exports[`photographie du moteur projection, ageLegal65 1`] = `
 {
   "photo2040": {
-    "cotisants": 20773200.170295693,
+    "cotisants": 20773200,
     "parts": {
-      "decote": 0.10523892534659689,
-      "minimumContributif": 0.19020266890382137,
-      "surcote": 0.20775949319789858,
-      "tauxPleinParAge": 0.1677081467467698,
+      "decote": 0.10523893,
+      "minimumContributif": 0.19020267,
+      "surcote": 0.20775949,
+      "tauxPleinParAge": 0.16770815,
     },
-    "pensions": "b6f5a65955a9bf3a",
-    "retraites": 12299270.350064997,
+    "pensions": "2d30853ad39fa33b",
+    "retraites": 12299270,
   },
   "prive": {
-    "annees": "d50096f3462e19d8",
-    "autres": "2dd0beddcf8d84e3",
+    "annees": "eb3c2572b1cc8753",
+    "autres": "56e2bc124a094179",
     "autres2070": {
-      "cotisants": 1951986.6268852658,
-      "cotisations": 11243076204.845304,
-      "cotisationsBase": 7687824854.666556,
-      "pensions": 16849589150.907314,
-      "pensionsBase": 12950137447.54521,
+      "cotisants": 1951986.6,
+      "cotisations": 11243076000,
+      "cotisationsBase": 7687824900,
+      "pensions": 16849589000,
+      "pensionsBase": 12950137000,
     },
-    "cotisations2070": 247908568115.8033,
-    "generations": "2a2358b7ba40c14d",
-    "pensions2070": 366727424830.6365,
+    "cotisations2070": 247908570000,
+    "generations": "769e29e4146d62b9",
+    "pensions2070": 366727420000,
   },
   "publique": {
-    "annees": "60a93f2b47c92492",
-    "generations": "d2fa55824fd4db80",
-    "pensions2070": 80500050034.0316,
+    "annees": "d7bbdf380753ca79",
+    "generations": "bb96487111a0fc93",
+    "pensions2070": 80500050000,
   },
   "systeme": {
-    "annees": "81b01c7d976cf9a4",
-    "solde2070": -71790312581.7384,
+    "annees": "18d9b321e1ebecad",
+    "solde2070": -71790313000,
   },
 }
 `;
@@ -653,38 +653,38 @@ exports[`photographie du moteur projection, ageLegal65 1`] = `
 exports[`photographie du moteur projection, ageLegal60Duree42 1`] = `
 {
   "photo2040": {
-    "cotisants": 20149040.705510646,
+    "cotisants": 20149041,
     "parts": {
-      "decote": 0.13376000244055955,
-      "minimumContributif": 0.17997903422853592,
-      "surcote": 0.23294554814193782,
-      "tauxPleinParAge": 0.14114458340200436,
+      "decote": 0.13376,
+      "minimumContributif": 0.17997903,
+      "surcote": 0.23294555,
+      "tauxPleinParAge": 0.14114458,
     },
-    "pensions": "cae8bf71e2a86c0e",
-    "retraites": 13272361.982541561,
+    "pensions": "3155738285fbb937",
+    "retraites": 13272362,
   },
   "prive": {
-    "annees": "7dea8ae1f5b825ca",
-    "autres": "1819677ed4df5a8f",
+    "annees": "3f518b1fb78d82ad",
+    "autres": "e99a6d0bea8e6017",
     "autres2070": {
-      "cotisants": 1951986.6268852658,
-      "cotisations": 11243076204.845304,
-      "cotisationsBase": 7687824854.666556,
-      "pensions": 18147620323.991028,
-      "pensionsBase": 13930040148.383966,
+      "cotisants": 1951986.6,
+      "cotisations": 11243076000,
+      "cotisationsBase": 7687824900,
+      "pensions": 18147620000,
+      "pensionsBase": 13930040000,
     },
-    "cotisations2070": 228691121736.63083,
-    "generations": "7a955419c8f1ce94",
-    "pensions2070": 384333622196.6071,
+    "cotisations2070": 228691120000,
+    "generations": "96116e5c0ce93a66",
+    "pensions2070": 384333620000,
   },
   "publique": {
-    "annees": "96f6c006b334455",
-    "generations": "fb88039bb8405d7e",
-    "pensions2070": 81296440273.34297,
+    "annees": "a15293a071ea6788",
+    "generations": "707e050809da5ec8",
+    "pensions2070": 81296440000,
   },
   "systeme": {
-    "annees": "49da904e6b10ac14",
-    "solde2070": -139131757432.3883,
+    "annees": "b47df3b21e09e690",
+    "solde2070": -139131760000,
   },
 }
 `;
@@ -692,38 +692,38 @@ exports[`photographie du moteur projection, ageLegal60Duree42 1`] = `
 exports[`photographie du moteur projection, duree44 1`] = `
 {
   "photo2040": {
-    "cotisants": 20691846.607714843,
+    "cotisants": 20691847,
     "parts": {
-      "decote": 0.12063525359807338,
-      "minimumContributif": 0.18418683128981134,
-      "surcote": 0.2030782090834056,
-      "tauxPleinParAge": 0.1740429835785429,
+      "decote": 0.12063525,
+      "minimumContributif": 0.18418683,
+      "surcote": 0.20307821,
+      "tauxPleinParAge": 0.17404298,
     },
-    "pensions": "17a8aa20fc253bb",
-    "retraites": 12433165.488598166,
+    "pensions": "9962fd395d800703",
+    "retraites": 12433165,
   },
   "prive": {
-    "annees": "57b36feb8d497937",
-    "autres": "55d837be5cf2910f",
+    "annees": "96c13cc841bed4d",
+    "autres": "c132e9986a3905d6",
     "autres2070": {
-      "cotisants": 1951986.6268852658,
-      "cotisations": 11243076204.845304,
-      "cotisationsBase": 7687824854.666556,
-      "pensions": 16574026375.773056,
-      "pensionsBase": 12617374124.641052,
+      "cotisants": 1951986.6,
+      "cotisations": 11243076000,
+      "cotisationsBase": 7687824900,
+      "pensions": 16574026000,
+      "pensionsBase": 12617374000,
     },
-    "cotisations2070": 243771801971.95782,
-    "generations": "cb8fa0b53b43b32f",
-    "pensions2070": 367488594651.95197,
+    "cotisations2070": 243771800000,
+    "generations": "b06060e9e52d743f",
+    "pensions2070": 367488590000,
   },
   "publique": {
-    "annees": "169de5cabcc65e14",
-    "generations": "fc59516d32fbeb31",
-    "pensions2070": 78408081275.19133,
+    "annees": "52e34b6218eb0974",
+    "generations": "9392930732dd9549",
+    "pensions2070": 78408081000,
   },
   "systeme": {
-    "annees": "8ba69c8da5ef0faa",
-    "solde2070": -78725236440.31445,
+    "annees": "943946748c8c7ea1",
+    "solde2070": -78725236000,
   },
 }
 `;
@@ -731,38 +731,38 @@ exports[`photographie du moteur projection, duree44 1`] = `
 exports[`photographie du moteur projection, ageTauxPlein66 1`] = `
 {
   "photo2040": {
-    "cotisants": 20443304.43754062,
+    "cotisants": 20443304,
     "parts": {
-      "decote": 0.11485667273763418,
-      "minimumContributif": 0.18423304648918387,
-      "surcote": 0.20097812964177822,
-      "tauxPleinParAge": 0.17912086014517098,
+      "decote": 0.11485667,
+      "minimumContributif": 0.18423305,
+      "surcote": 0.20097813,
+      "tauxPleinParAge": 0.17912086,
     },
-    "pensions": "ffe9e13e01d07de0",
-    "retraites": 12767477.994068481,
+    "pensions": "7fce43c679e3f734",
+    "retraites": 12767478,
   },
   "prive": {
-    "annees": "49e44232ecc24489",
-    "autres": "9f18818860dc12f8",
+    "annees": "2352f2a86ee5342f",
+    "autres": "48db4c9dc4dbbeb1",
     "autres2070": {
-      "cotisants": 1951986.6268852658,
-      "cotisations": 11243076204.845304,
-      "cotisationsBase": 7687824854.666556,
-      "pensions": 17553220766.599785,
-      "pensionsBase": 13429324686.617823,
+      "cotisants": 1951986.6,
+      "cotisations": 11243076000,
+      "cotisationsBase": 7687824900,
+      "pensions": 17553221000,
+      "pensionsBase": 13429325000,
     },
-    "cotisations2070": 239292404150.85782,
-    "generations": "e0add60c8b0028b8",
-    "pensions2070": 374726839987.47736,
+    "cotisations2070": 239292400000,
+    "generations": "e28a7d7077701596",
+    "pensions2070": 374726840000,
   },
   "publique": {
-    "annees": "aae08bc0eceb2299",
-    "generations": "b1eb9e2183bed7b9",
-    "pensions2070": 80335074661.34256,
+    "annees": "c72c82e00e69935b",
+    "generations": "32883a01b0e9c164",
+    "pensions2070": 80335075000,
   },
   "systeme": {
-    "annees": "580aa32c3602382b",
-    "solde2070": -101303090381.79968,
+    "annees": "5cd02571effa2619",
+    "solde2070": -101303090000,
   },
 }
 `;
@@ -770,38 +770,38 @@ exports[`photographie du moteur projection, ageTauxPlein66 1`] = `
 exports[`photographie du moteur projection, avanceDebut 1`] = `
 {
   "photo2040": {
-    "cotisants": 20393762.57597228,
+    "cotisants": 20393763,
     "parts": {
-      "decote": 0.13089168764672698,
-      "minimumContributif": 0.18415770463206493,
-      "surcote": 0.2229499818579799,
-      "tauxPleinParAge": 0.1615984535193709,
+      "decote": 0.13089169,
+      "minimumContributif": 0.1841577,
+      "surcote": 0.22294998,
+      "tauxPleinParAge": 0.16159845,
     },
-    "pensions": "120085d4ef627787",
-    "retraites": 12917443.409938475,
+    "pensions": "c85d09487e16652",
+    "retraites": 12917443,
   },
   "prive": {
-    "annees": "cb8feb33317e58f8",
-    "autres": "f5bffa82cda2ede5",
+    "annees": "3c8ec97ed79a5d02",
+    "autres": "c3ea4e3aa1436b3e",
     "autres2070": {
-      "cotisants": 1951986.6268852658,
-      "cotisations": 11243076204.845304,
-      "cotisationsBase": 7687824854.666556,
-      "pensions": 17854162850.22363,
-      "pensionsBase": 13706511208.441343,
+      "cotisants": 1951986.6,
+      "cotisations": 11243076000,
+      "cotisationsBase": 7687824900,
+      "pensions": 17854163000,
+      "pensionsBase": 13706511000,
     },
-    "cotisations2070": 234754335416.0609,
-    "generations": "a9e95b582006d45c",
-    "pensions2070": 379296360438.9665,
+    "cotisations2070": 234754340000,
+    "generations": "44c707dae36bcae3",
+    "pensions2070": 379296360000,
   },
   "publique": {
-    "annees": "2292ef7afcbb3db",
-    "generations": "d383725e73ed784a",
-    "pensions2070": 80420384651.7555,
+    "annees": "c286782d2ba8ced8",
+    "generations": "cac8783d89285fe",
+    "pensions2070": 80420385000,
   },
   "systeme": {
-    "annees": "11a051fd94dbf5e2",
-    "solde2070": -117295664420.05835,
+    "annees": "8fb50b635b10b6e6",
+    "solde2070": -117295660000,
   },
 }
 `;
@@ -809,38 +809,38 @@ exports[`photographie du moteur projection, avanceDebut 1`] = `
 exports[`photographie du moteur projection, sansCarriereLongue 1`] = `
 {
   "photo2040": {
-    "cotisants": 20711665.411614615,
+    "cotisants": 20711665,
     "parts": {
-      "decote": 0.11425312304967068,
-      "minimumContributif": 0.1837498234883171,
-      "surcote": 0.20943475223508567,
-      "tauxPleinParAge": 0.16582397924352027,
+      "decote": 0.11425312,
+      "minimumContributif": 0.18374982,
+      "surcote": 0.20943475,
+      "tauxPleinParAge": 0.16582398,
     },
-    "pensions": "b2a80ddc4cb6fea0",
-    "retraites": 12439020.256037526,
+    "pensions": "ade5f5af51339e5e",
+    "retraites": 12439020,
   },
   "prive": {
-    "annees": "fcb83cc7980cb064",
-    "autres": "347112b3cbfd8d74",
+    "annees": "4358dc42b53126d5",
+    "autres": "ee60136054598331",
     "autres2070": {
-      "cotisants": 1951986.6268852658,
-      "cotisations": 11243076204.845304,
-      "cotisationsBase": 7687824854.666556,
-      "pensions": 16440613569.330156,
-      "pensionsBase": 12631025451.701294,
+      "cotisants": 1951986.6,
+      "cotisations": 11243076000,
+      "cotisationsBase": 7687824900,
+      "pensions": 16440614000,
+      "pensionsBase": 12631025000,
     },
-    "cotisations2070": 251451177867.9369,
-    "generations": "868efa1a0d46ec74",
-    "pensions2070": 359875979233.1685,
+    "cotisations2070": 251451180000,
+    "generations": "ea25de7420bee97",
+    "pensions2070": 359875980000,
   },
   "publique": {
-    "annees": "424ef2a39ff62747",
-    "generations": "ae01762e6d403d03",
-    "pensions2070": 80721895706.56844,
+    "annees": "b5cb6e2cec6cde34",
+    "generations": "85e365e3003a0380",
+    "pensions2070": 80721896000,
   },
   "systeme": {
-    "annees": "b064c1f787a2dcfb",
-    "solde2070": -55048906319.31055,
+    "annees": "362538ea490df428",
+    "solde2070": -55048906000,
   },
 }
 `;
@@ -848,38 +848,38 @@ exports[`photographie du moteur projection, sansCarriereLongue 1`] = `
 exports[`photographie du moteur projection, meilleuresAnnees30 1`] = `
 {
   "photo2040": {
-    "cotisants": 20588352.42505115,
+    "cotisants": 20588352,
     "parts": {
-      "decote": 0.11313160417611613,
-      "minimumContributif": 0.19279352008547831,
-      "surcote": 0.20737892197731886,
-      "tauxPleinParAge": 0.1641962362335662,
+      "decote": 0.1131316,
+      "minimumContributif": 0.19279352,
+      "surcote": 0.20737892,
+      "tauxPleinParAge": 0.16419624,
     },
-    "pensions": "c6ab89dc576f22cb",
-    "retraites": 12562333.242600998,
+    "pensions": "f375924155cdcd6a",
+    "retraites": 12562333,
   },
   "prive": {
-    "annees": "7720d9b72bf6c596",
-    "autres": "cc65bc2217f6435f",
+    "annees": "63cf600e52fe3edb",
+    "autres": "1fa4f9bc2aba89fe",
     "autres2070": {
-      "cotisants": 1951986.6268852658,
-      "cotisations": 11243076204.845304,
-      "cotisationsBase": 7687824854.666556,
-      "pensions": 17191407771.96691,
-      "pensionsBase": 13170659817.31304,
+      "cotisants": 1951986.6,
+      "cotisations": 11243076000,
+      "cotisationsBase": 7687824900,
+      "pensions": 17191408000,
+      "pensionsBase": 13170660000,
     },
-    "cotisations2070": 241367796081.96368,
-    "generations": "a8a8fb5cba96ff40",
-    "pensions2070": 364652892256.8048,
+    "cotisations2070": 241367800000,
+    "generations": "97076cf8d04795e6",
+    "pensions2070": 364652890000,
   },
   "publique": {
-    "annees": "cf119f282ba96286",
-    "generations": "46ebbb20abc228b5",
-    "pensions2070": 80222073889.21896,
+    "annees": "5e23ad12927af036",
+    "generations": "658e9c8c7978992b",
+    "pensions2070": 80222074000,
   },
   "systeme": {
-    "annees": "c5aab228915518da",
-    "solde2070": -84171989757.32544,
+    "annees": "c683fdd48976e6",
+    "solde2070": -84171990000,
   },
 }
 `;
@@ -887,38 +887,38 @@ exports[`photographie du moteur projection, meilleuresAnnees30 1`] = `
 exports[`photographie du moteur projection, tauxPlein48 1`] = `
 {
   "photo2040": {
-    "cotisants": 20588352.42505115,
+    "cotisants": 20588352,
     "parts": {
-      "decote": 0.11313160417611613,
-      "minimumContributif": 0.19496078010227666,
-      "surcote": 0.20737892197731886,
-      "tauxPleinParAge": 0.1641962362335662,
+      "decote": 0.1131316,
+      "minimumContributif": 0.19496078,
+      "surcote": 0.20737892,
+      "tauxPleinParAge": 0.16419624,
     },
-    "pensions": "84375b03809c170d",
-    "retraites": 12562333.242600998,
+    "pensions": "2685f1a175ad1f58",
+    "retraites": 12562333,
   },
   "prive": {
-    "annees": "2f35e8d8f39b8ec1",
-    "autres": "c78b9527a05654b8",
+    "annees": "b0b96f0c3ef61bec",
+    "autres": "fff38c19036c3f7a",
     "autres2070": {
-      "cotisants": 1951986.6268852658,
-      "cotisations": 11243076204.845304,
-      "cotisationsBase": 7687824854.666556,
-      "pensions": 17052006299.071363,
-      "pensionsBase": 13031258344.417494,
+      "cotisants": 1951986.6,
+      "cotisations": 11243076000,
+      "cotisationsBase": 7687824900,
+      "pensions": 17052006000,
+      "pensionsBase": 13031258000,
     },
-    "cotisations2070": 241367796081.96368,
-    "generations": "28391f597fb1b407",
-    "pensions2070": 363028284132.3996,
+    "cotisations2070": 241367800000,
+    "generations": "4f55b9b108532017",
+    "pensions2070": 363028280000,
   },
   "publique": {
-    "annees": "cf119f282ba96286",
-    "generations": "46ebbb20abc228b5",
-    "pensions2070": 80222073889.21896,
+    "annees": "5e23ad12927af036",
+    "generations": "658e9c8c7978992b",
+    "pensions2070": 80222074000,
   },
   "systeme": {
-    "annees": "417272d36679527f",
-    "solde2070": -82103746817.89429,
+    "annees": "8f302d419e678c02",
+    "solde2070": -82103747000,
   },
 }
 `;
@@ -926,38 +926,38 @@ exports[`photographie du moteur projection, tauxPlein48 1`] = `
 exports[`photographie du moteur projection, decote 1`] = `
 {
   "photo2040": {
-    "cotisants": 20588352.42505115,
+    "cotisants": 20588352,
     "parts": {
-      "decote": 0.11313160417611613,
-      "minimumContributif": 0.18409135323231068,
-      "surcote": 0.20737892197731886,
-      "tauxPleinParAge": 0.1641962362335662,
+      "decote": 0.1131316,
+      "minimumContributif": 0.18409135,
+      "surcote": 0.20737892,
+      "tauxPleinParAge": 0.16419624,
     },
-    "pensions": "f91baca51a8acd32",
-    "retraites": 12562333.242600998,
+    "pensions": "7d7cca05c3589cac",
+    "retraites": 12562333,
   },
   "prive": {
-    "annees": "36607fb2ea376507",
-    "autres": "a6388ce848633f49",
+    "annees": "ca12eda49af3183d",
+    "autres": "59d0686f4c8f5084",
     "autres2070": {
-      "cotisants": 1951986.6268852658,
-      "cotisations": 11243076204.845304,
-      "cotisationsBase": 7687824854.666556,
-      "pensions": 17223351328.31472,
-      "pensionsBase": 13202603373.66085,
+      "cotisants": 1951986.6,
+      "cotisations": 11243076000,
+      "cotisationsBase": 7687824900,
+      "pensions": 17223351000,
+      "pensionsBase": 13202603000,
     },
-    "cotisations2070": 241367796081.96368,
-    "generations": "a9c4c73f5db93d5f",
-    "pensions2070": 373856992954.97107,
+    "cotisations2070": 241367800000,
+    "generations": "868ed08529026c05",
+    "pensions2070": 373856990000,
   },
   "publique": {
-    "annees": "90cf338e22640dcf",
-    "generations": "3d4e8ddfc5415e4e",
-    "pensions2070": 80386410674.89568,
+    "annees": "66dd3d51e53040c6",
+    "generations": "a73765c0a226135c",
+    "pensions2070": 80386411000,
   },
   "systeme": {
-    "annees": "f004b803a14a3e87",
-    "solde2070": -95629985904.9148,
+    "annees": "6a12cdb89c95a6e0",
+    "solde2070": -95629986000,
   },
 }
 `;
@@ -965,38 +965,38 @@ exports[`photographie du moteur projection, decote 1`] = `
 exports[`photographie du moteur projection, surcote 1`] = `
 {
   "photo2040": {
-    "cotisants": 20588352.42505115,
+    "cotisants": 20588352,
     "parts": {
-      "decote": 0.11313160417611613,
-      "minimumContributif": 0.18234311166856604,
-      "surcote": 0.20737892197731886,
-      "tauxPleinParAge": 0.1641962362335662,
+      "decote": 0.1131316,
+      "minimumContributif": 0.18234311,
+      "surcote": 0.20737892,
+      "tauxPleinParAge": 0.16419624,
     },
-    "pensions": "e6f27370436c6159",
-    "retraites": 12562333.242600998,
+    "pensions": "57266fbdcb2ffacc",
+    "retraites": 12562333,
   },
   "prive": {
-    "annees": "afb42c1ab96e2f09",
-    "autres": "f7d74c13ea82bf9",
+    "annees": "f4aa37a866e8b215",
+    "autres": "850a604bbaeb8a9",
     "autres2070": {
-      "cotisants": 1951986.6268852658,
-      "cotisations": 11243076204.845304,
-      "cotisationsBase": 7687824854.666556,
-      "pensions": 17449558575.743958,
-      "pensionsBase": 13428810621.090101,
+      "cotisants": 1951986.6,
+      "cotisations": 11243076000,
+      "cotisationsBase": 7687824900,
+      "pensions": 17449559000,
+      "pensionsBase": 13428811000,
     },
-    "cotisations2070": 241367796081.96368,
-    "generations": "28383507dc217d3a",
-    "pensions2070": 377189560908.5817,
+    "cotisations2070": 241367800000,
+    "generations": "209a8dd6997a9857",
+    "pensions2070": 377189560000,
   },
   "publique": {
-    "annees": "58f51e6be851250b",
-    "generations": "1df79e06a9c5a7ad",
-    "pensions2070": 81588483510.96347,
+    "annees": "54606e0bd853c1e6",
+    "generations": "a524062571ed110c",
+    "pensions2070": 81588484000,
   },
   "systeme": {
-    "annees": "cf93ba6a6cee5414",
-    "solde2070": -102094679012.00366,
+    "annees": "76a21ff7b37357cb",
+    "solde2070": -102094680000,
   },
 }
 `;
@@ -1004,38 +1004,38 @@ exports[`photographie du moteur projection, surcote 1`] = `
 exports[`photographie du moteur projection, valeurDuPoint 1`] = `
 {
   "photo2040": {
-    "cotisants": 20588352.42505115,
+    "cotisants": 20588352,
     "parts": {
-      "decote": 0.11313160417611613,
-      "minimumContributif": 0.18673697942430395,
-      "surcote": 0.20737892197731886,
-      "tauxPleinParAge": 0.1641962362335662,
+      "decote": 0.1131316,
+      "minimumContributif": 0.18673698,
+      "surcote": 0.20737892,
+      "tauxPleinParAge": 0.16419624,
     },
-    "pensions": "2f69cc8b133dbdab",
-    "retraites": 12562333.242600998,
+    "pensions": "dd9be2e5f75dbb83",
+    "retraites": 12562333,
   },
   "prive": {
-    "annees": "efc0f922a228d7cf",
-    "autres": "cc65bc2217f6435f",
+    "annees": "c05f9b766d6378c5",
+    "autres": "1fa4f9bc2aba89fe",
     "autres2070": {
-      "cotisants": 1951986.6268852658,
-      "cotisations": 11243076204.845304,
-      "cotisationsBase": 7687824854.666556,
-      "pensions": 17191407771.96691,
-      "pensionsBase": 13170659817.31304,
+      "cotisants": 1951986.6,
+      "cotisations": 11243076000,
+      "cotisationsBase": 7687824900,
+      "pensions": 17191408000,
+      "pensionsBase": 13170660000,
     },
-    "cotisations2070": 241367796081.96368,
-    "generations": "4dc93dd5ad2f0219",
-    "pensions2070": 367016944087.8751,
+    "cotisations2070": 241367800000,
+    "generations": "c931ef541e9f8fa8",
+    "pensions2070": 367016940000,
   },
   "publique": {
-    "annees": "cf119f282ba96286",
-    "generations": "46ebbb20abc228b5",
-    "pensions2070": 80222073889.21896,
+    "annees": "5e23ad12927af036",
+    "generations": "658e9c8c7978992b",
+    "pensions2070": 80222074000,
   },
   "systeme": {
-    "annees": "cae8b2759bf24bf5",
-    "solde2070": -88073300795.25403,
+    "annees": "8368ae062d37e04b",
+    "solde2070": -88073301000,
   },
 }
 `;
@@ -1043,38 +1043,38 @@ exports[`photographie du moteur projection, valeurDuPoint 1`] = `
 exports[`photographie du moteur projection, minimumContributifPlus 1`] = `
 {
   "photo2040": {
-    "cotisants": 20588352.42505115,
+    "cotisants": 20588352,
     "parts": {
-      "decote": 0.11313160417611613,
-      "minimumContributif": 0.2290928890007933,
-      "surcote": 0.20737892197731886,
-      "tauxPleinParAge": 0.1641962362335662,
+      "decote": 0.1131316,
+      "minimumContributif": 0.22909289,
+      "surcote": 0.20737892,
+      "tauxPleinParAge": 0.16419624,
     },
-    "pensions": "f5179a36ea0cb81f",
-    "retraites": 12562333.242600998,
+    "pensions": "b03f2096bdf8322d",
+    "retraites": 12562333,
   },
   "prive": {
-    "annees": "ec855dccca96969f",
-    "autres": "ad9ea5fb8a54c7ff",
+    "annees": "be7e93f8efca058d",
+    "autres": "c44c66edbe3f862f",
     "autres2070": {
-      "cotisants": 1951986.6268852658,
-      "cotisations": 11243076204.845304,
-      "cotisationsBase": 7687824854.666556,
-      "pensions": 19225977917.542545,
-      "pensionsBase": 15205229962.888657,
+      "cotisants": 1951986.6,
+      "cotisations": 11243076000,
+      "cotisationsBase": 7687824900,
+      "pensions": 19225978000,
+      "pensionsBase": 15205230000,
     },
-    "cotisations2070": 241367796081.96368,
-    "generations": "be4e7b0f05ee505",
-    "pensions2070": 374636930448.3594,
+    "cotisations2070": 241367800000,
+    "generations": "c0e09632667347cd",
+    "pensions2070": 374636930000,
   },
   "publique": {
-    "annees": "cf119f282ba96286",
-    "generations": "46ebbb20abc228b5",
-    "pensions2070": 80222073889.21896,
+    "annees": "5e23ad12927af036",
+    "generations": "658e9c8c7978992b",
+    "pensions2070": 80222074000,
   },
   "systeme": {
-    "annees": "b55308a4a9148656",
-    "solde2070": -98060265776.98706,
+    "annees": "de61a75cf600fb15",
+    "solde2070": -98060266000,
   },
 }
 `;
@@ -1082,38 +1082,38 @@ exports[`photographie du moteur projection, minimumContributifPlus 1`] = `
 exports[`photographie du moteur projection, sansMinimumContributif 1`] = `
 {
   "photo2040": {
-    "cotisants": 20588352.42505115,
+    "cotisants": 20588352,
     "parts": {
-      "decote": 0.11313160417611613,
-      "minimumContributif": 0.11035301657631384,
-      "surcote": 0.20737892197731886,
-      "tauxPleinParAge": 0.1641962362335662,
+      "decote": 0.1131316,
+      "minimumContributif": 0.11035302,
+      "surcote": 0.20737892,
+      "tauxPleinParAge": 0.16419624,
     },
-    "pensions": "eb71bb8d00670d37",
-    "retraites": 12562333.242600998,
+    "pensions": "adc8546fc7ac2103",
+    "retraites": 12562333,
   },
   "prive": {
-    "annees": "d849f213fb71c2a5",
-    "autres": "96da145cbbe0416f",
+    "annees": "b16f9106929b6ea4",
+    "autres": "397d143b246b20eb",
     "autres2070": {
-      "cotisants": 1951986.6268852658,
-      "cotisations": 11243076204.845304,
-      "cotisationsBase": 7687824854.666556,
-      "pensions": 13201989470.535616,
-      "pensionsBase": 9181241515.881731,
+      "cotisants": 1951986.6,
+      "cotisations": 11243076000,
+      "cotisationsBase": 7687824900,
+      "pensions": 13201989000,
+      "pensionsBase": 9181241500,
     },
-    "cotisations2070": 241367796081.96368,
-    "generations": "13d1692362296eb7",
-    "pensions2070": 370199651117.2185,
+    "cotisations2070": 241367800000,
+    "generations": "831786e6833fa5f2",
+    "pensions2070": 370199650000,
   },
   "publique": {
-    "annees": "cf119f282ba96286",
-    "generations": "46ebbb20abc228b5",
-    "pensions2070": 80222073889.21896,
+    "annees": "5e23ad12927af036",
+    "generations": "658e9c8c7978992b",
+    "pensions2070": 80222074000,
   },
   "systeme": {
-    "annees": "45f1a0b8894ff41d",
-    "solde2070": -86768047875.7904,
+    "annees": "6c7389b0fe0a401d",
+    "solde2070": -86768048000,
   },
 }
 `;
@@ -1121,38 +1121,38 @@ exports[`photographie du moteur projection, sansMinimumContributif 1`] = `
 exports[`photographie du moteur projection, mda4 1`] = `
 {
   "photo2040": {
-    "cotisants": 20615510.637976483,
+    "cotisants": 20615511,
     "parts": {
-      "decote": 0.11622198451718112,
-      "minimumContributif": 0.18465022008960236,
-      "surcote": 0.19690002575081658,
-      "tauxPleinParAge": 0.17617460867337728,
+      "decote": 0.11622198,
+      "minimumContributif": 0.18465022,
+      "surcote": 0.19690003,
+      "tauxPleinParAge": 0.17617461,
     },
-    "pensions": "5e6f08c1fa4f1e60",
-    "retraites": 12517098.676677277,
+    "pensions": "ceaec77928054049",
+    "retraites": 12517099,
   },
   "prive": {
-    "annees": "2f4707210d618987",
-    "autres": "da47743a888ef21e",
+    "annees": "336fc0515ec9ae7",
+    "autres": "499c12c54eb106b2",
     "autres2070": {
-      "cotisants": 1951986.6268852658,
-      "cotisations": 11243076204.845304,
-      "cotisationsBase": 7687824854.666556,
-      "pensions": 17063686778.901676,
-      "pensionsBase": 13045008810.771189,
+      "cotisants": 1951986.6,
+      "cotisations": 11243076000,
+      "cotisationsBase": 7687824900,
+      "pensions": 17063687000,
+      "pensionsBase": 13045009000,
     },
-    "cotisations2070": 242307948945.24323,
-    "generations": "417ccbcfa1258be2",
-    "pensions2070": 367862574714.56555,
+    "cotisations2070": 242307950000,
+    "generations": "b34c7cab8bb7e9d1",
+    "pensions2070": 367862570000,
   },
   "publique": {
-    "annees": "41dee8c0b7654949",
-    "generations": "6c0007b6537f3599",
-    "pensions2070": 79997946156.537,
+    "annees": "42c97798933774ef",
+    "generations": "b54f437f31a49281",
+    "pensions2070": 79997946000,
   },
   "systeme": {
-    "annees": "e105ba13e564b914",
-    "solde2070": -84293536106.37665,
+    "annees": "94230587639635f5",
+    "solde2070": -84293536000,
   },
 }
 `;
@@ -1160,38 +1160,38 @@ exports[`photographie du moteur projection, mda4 1`] = `
 exports[`photographie du moteur projection, majorationEnfants 1`] = `
 {
   "photo2040": {
-    "cotisants": 20588352.42505115,
+    "cotisants": 20588352,
     "parts": {
-      "decote": 0.11313160417611613,
-      "minimumContributif": 0.18729331614215253,
-      "surcote": 0.20737892197731886,
-      "tauxPleinParAge": 0.1641962362335662,
+      "decote": 0.1131316,
+      "minimumContributif": 0.18729332,
+      "surcote": 0.20737892,
+      "tauxPleinParAge": 0.16419624,
     },
-    "pensions": "2805f5ade72b8d36",
-    "retraites": 12562333.242600998,
+    "pensions": "3127cee046f8a0eb",
+    "retraites": 12562333,
   },
   "prive": {
-    "annees": "fac693c365e3b4fb",
-    "autres": "22d12405a46e3dd3",
+    "annees": "29ddea8b2aa3fe13",
+    "autres": "d0d8d41f773f0c06",
     "autres2070": {
-      "cotisants": 1951986.6268852658,
-      "cotisations": 11243076204.845304,
-      "cotisationsBase": 7687824854.666556,
-      "pensions": 17019917124.025175,
-      "pensionsBase": 12999169169.371288,
+      "cotisants": 1951986.6,
+      "cotisations": 11243076000,
+      "cotisationsBase": 7687824900,
+      "pensions": 17019917000,
+      "pensionsBase": 12999169000,
     },
-    "cotisations2070": 241367796081.96368,
-    "generations": "f2f5fddf8a12f715",
-    "pensions2070": 367673924273.7349,
+    "cotisations2070": 241367800000,
+    "generations": "fd5fe822d5111477",
+    "pensions2070": 367673920000,
   },
   "publique": {
-    "annees": "e1a7d923637c6fb5",
-    "generations": "68dff9b49aea65ed",
-    "pensions2070": 79226439870.31287,
+    "annees": "3d93163186806cf2",
+    "generations": "116ad700e385a1d4",
+    "pensions2070": 79226440000,
   },
   "systeme": {
-    "annees": "30af84ff6da2736d",
-    "solde2070": -85728381997.79626,
+    "annees": "eff21b2a7fa1c0e",
+    "solde2070": -85728382000,
   },
 }
 `;
@@ -1199,38 +1199,38 @@ exports[`photographie du moteur projection, majorationEnfants 1`] = `
 exports[`photographie du moteur projection, cotisationBase 1`] = `
 {
   "photo2040": {
-    "cotisants": 20588352.42505115,
+    "cotisants": 20588352,
     "parts": {
-      "decote": 0.11313160417611613,
-      "minimumContributif": 0.18409135323231068,
-      "surcote": 0.20737892197731886,
-      "tauxPleinParAge": 0.1641962362335662,
+      "decote": 0.1131316,
+      "minimumContributif": 0.18409135,
+      "surcote": 0.20737892,
+      "tauxPleinParAge": 0.16419624,
     },
-    "pensions": "182620401881ec02",
-    "retraites": 12562333.242600998,
+    "pensions": "287c7c766be61865",
+    "retraites": 12562333,
   },
   "prive": {
-    "annees": "5da796b6453252f9",
-    "autres": "77d9b23cfee9e1a8",
+    "annees": "9bea039b1c9b5c9c",
+    "autres": "b25e3b771f04a309",
     "autres2070": {
-      "cotisants": 1951986.6268852658,
-      "cotisations": 11672960601.983664,
-      "cotisationsBase": 8117709251.804913,
-      "pensions": 17191407771.96691,
-      "pensionsBase": 13170659817.31304,
+      "cotisants": 1951986.6,
+      "cotisations": 11672961000,
+      "cotisationsBase": 8117709300,
+      "pensions": 17191408000,
+      "pensionsBase": 13170660000,
     },
-    "cotisations2070": 248810578143.19244,
-    "generations": "4115378b1f1681a5",
-    "pensions2070": 372826136321.9959,
+    "cotisations2070": 248810580000,
+    "generations": "741e67af39abca09",
+    "pensions2070": 372826140000,
   },
   "publique": {
-    "annees": "cf119f282ba96286",
-    "generations": "46ebbb20abc228b5",
-    "pensions2070": 80222073889.21896,
+    "annees": "5e23ad12927af036",
+    "generations": "658e9c8c7978992b",
+    "pensions2070": 80222074000,
   },
   "systeme": {
-    "annees": "179ab5b8ef870841",
-    "solde2070": -86003135456.63281,
+    "annees": "7dc577ce8779ff7a",
+    "solde2070": -86003135000,
   },
 }
 `;
@@ -1238,38 +1238,38 @@ exports[`photographie du moteur projection, cotisationBase 1`] = `
 exports[`photographie du moteur projection, tauxAppel 1`] = `
 {
   "photo2040": {
-    "cotisants": 20588352.42505115,
+    "cotisants": 20588352,
     "parts": {
-      "decote": 0.11313160417611613,
-      "minimumContributif": 0.18409135323231068,
-      "surcote": 0.20737892197731886,
-      "tauxPleinParAge": 0.1641962362335662,
+      "decote": 0.1131316,
+      "minimumContributif": 0.18409135,
+      "surcote": 0.20737892,
+      "tauxPleinParAge": 0.16419624,
     },
-    "pensions": "182620401881ec02",
-    "retraites": 12562333.242600998,
+    "pensions": "287c7c766be61865",
+    "retraites": 12562333,
   },
   "prive": {
-    "annees": "59ca6326718ae314",
-    "autres": "cc65bc2217f6435f",
+    "annees": "30a16068d4c68510",
+    "autres": "1fa4f9bc2aba89fe",
     "autres2070": {
-      "cotisants": 1951986.6268852658,
-      "cotisations": 11243076204.845304,
-      "cotisationsBase": 7687824854.666556,
-      "pensions": 17191407771.96691,
-      "pensionsBase": 13170659817.31304,
+      "cotisants": 1951986.6,
+      "cotisations": 11243076000,
+      "cotisationsBase": 7687824900,
+      "pensions": 17191408000,
+      "pensionsBase": 13170660000,
     },
-    "cotisations2070": 243376734826.0335,
-    "generations": "4115378b1f1681a5",
-    "pensions2070": 372826136321.9959,
+    "cotisations2070": 243376730000,
+    "generations": "741e67af39abca09",
+    "pensions2070": 372826140000,
   },
   "publique": {
-    "annees": "cf119f282ba96286",
-    "generations": "46ebbb20abc228b5",
-    "pensions2070": 80222073889.21896,
+    "annees": "5e23ad12927af036",
+    "generations": "658e9c8c7978992b",
+    "pensions2070": 80222074000,
   },
   "systeme": {
-    "annees": "13c5d4360d0c6626",
-    "solde2070": -91866863170.93018,
+    "annees": "1f5994a57230fe3b",
+    "solde2070": -91866863000,
   },
 }
 `;
@@ -1277,38 +1277,38 @@ exports[`photographie du moteur projection, tauxAppel 1`] = `
 exports[`photographie du moteur projection, revalorisation 1`] = `
 {
   "photo2040": {
-    "cotisants": 20588352.42505115,
+    "cotisants": 20588352,
     "parts": {
-      "decote": 0.11313160417611613,
-      "minimumContributif": 0.18409135323231068,
-      "surcote": 0.20737892197731886,
-      "tauxPleinParAge": 0.1641962362335662,
+      "decote": 0.1131316,
+      "minimumContributif": 0.18409135,
+      "surcote": 0.20737892,
+      "tauxPleinParAge": 0.16419624,
     },
-    "pensions": "a1e617495db8078a",
-    "retraites": 12562333.242600998,
+    "pensions": "d45d134765bb0268",
+    "retraites": 12562333,
   },
   "prive": {
-    "annees": "b2b4325f27acc54c",
-    "autres": "c6ae4b9ee6a737aa",
+    "annees": "5dc70f39b3d3326b",
+    "autres": "8798c7dd8bd4d863",
     "autres2070": {
-      "cotisants": 1951986.6268852658,
-      "cotisations": 11243076204.845304,
-      "cotisationsBase": 7687824854.666556,
-      "pensions": 17191407771.96691,
-      "pensionsBase": 13170659817.31304,
+      "cotisants": 1951986.6,
+      "cotisations": 11243076000,
+      "cotisationsBase": 7687824900,
+      "pensions": 17191408000,
+      "pensionsBase": 13170660000,
     },
-    "cotisations2070": 241367796081.96368,
-    "generations": "4115378b1f1681a5",
-    "pensions2070": 372826136321.9959,
+    "cotisations2070": 241367800000,
+    "generations": "741e67af39abca09",
+    "pensions2070": 372826140000,
   },
   "publique": {
-    "annees": "eb1c6c4df1f92818",
-    "generations": "46ebbb20abc228b5",
-    "pensions2070": 80206194604.66177,
+    "annees": "1d9f404a2259782f",
+    "generations": "658e9c8c7978992b",
+    "pensions2070": 80206195000,
   },
   "systeme": {
-    "annees": "a4d0990d252f5b90",
-    "solde2070": -93859922630.44287,
+    "annees": "3298bae274cfecb4",
+    "solde2070": -93859923000,
   },
 }
 `;
@@ -1316,38 +1316,38 @@ exports[`photographie du moteur projection, revalorisation 1`] = `
 exports[`photographie du moteur projection, traitementEtPrimes 1`] = `
 {
   "photo2040": {
-    "cotisants": 20588352.42505115,
+    "cotisants": 20588352,
     "parts": {
-      "decote": 0.11313160417611613,
-      "minimumContributif": 0.18409135323231068,
-      "surcote": 0.20737892197731886,
-      "tauxPleinParAge": 0.1641962362335662,
+      "decote": 0.1131316,
+      "minimumContributif": 0.18409135,
+      "surcote": 0.20737892,
+      "tauxPleinParAge": 0.16419624,
     },
-    "pensions": "182620401881ec02",
-    "retraites": 12562333.242600998,
+    "pensions": "287c7c766be61865",
+    "retraites": 12562333,
   },
   "prive": {
-    "annees": "510432268238ac91",
-    "autres": "cc65bc2217f6435f",
+    "annees": "f3a76c97003f58b",
+    "autres": "1fa4f9bc2aba89fe",
     "autres2070": {
-      "cotisants": 1951986.6268852658,
-      "cotisations": 11243076204.845304,
-      "cotisationsBase": 7687824854.666556,
-      "pensions": 17191407771.96691,
-      "pensionsBase": 13170659817.31304,
+      "cotisants": 1951986.6,
+      "cotisations": 11243076000,
+      "cotisationsBase": 7687824900,
+      "pensions": 17191408000,
+      "pensionsBase": 13170660000,
     },
-    "cotisations2070": 241367796081.96368,
-    "generations": "4115378b1f1681a5",
-    "pensions2070": 372826136321.9959,
+    "cotisations2070": 241367800000,
+    "generations": "741e67af39abca09",
+    "pensions2070": 372826140000,
   },
   "publique": {
-    "annees": "a188f298e464f450",
-    "generations": "d4028d805ade9288",
-    "pensions2070": 102117546155.45488,
+    "annees": "4eaab480988fb7dc",
+    "generations": "de1152688d43c24b",
+    "pensions2070": 102117550000,
   },
   "systeme": {
-    "annees": "db3ee854e12f7a1e",
-    "solde2070": -115771274181.23596,
+    "annees": "b1440e2ffcd888e4",
+    "solde2070": -115771270000,
   },
 }
 `;
@@ -1355,38 +1355,38 @@ exports[`photographie du moteur projection, traitementEtPrimes 1`] = `
 exports[`photographie du moteur projection, categoriesActives 1`] = `
 {
   "photo2040": {
-    "cotisants": 20588352.42505115,
+    "cotisants": 20588352,
     "parts": {
-      "decote": 0.11313160417611613,
-      "minimumContributif": 0.18409135323231068,
-      "surcote": 0.20737892197731886,
-      "tauxPleinParAge": 0.1641962362335662,
+      "decote": 0.1131316,
+      "minimumContributif": 0.18409135,
+      "surcote": 0.20737892,
+      "tauxPleinParAge": 0.16419624,
     },
-    "pensions": "182620401881ec02",
-    "retraites": 12562333.242600998,
+    "pensions": "287c7c766be61865",
+    "retraites": 12562333,
   },
   "prive": {
-    "annees": "510432268238ac91",
-    "autres": "cc65bc2217f6435f",
+    "annees": "f3a76c97003f58b",
+    "autres": "1fa4f9bc2aba89fe",
     "autres2070": {
-      "cotisants": 1951986.6268852658,
-      "cotisations": 11243076204.845304,
-      "cotisationsBase": 7687824854.666556,
-      "pensions": 17191407771.96691,
-      "pensionsBase": 13170659817.31304,
+      "cotisants": 1951986.6,
+      "cotisations": 11243076000,
+      "cotisationsBase": 7687824900,
+      "pensions": 17191408000,
+      "pensionsBase": 13170660000,
     },
-    "cotisations2070": 241367796081.96368,
-    "generations": "4115378b1f1681a5",
-    "pensions2070": 372826136321.9959,
+    "cotisations2070": 241367800000,
+    "generations": "741e67af39abca09",
+    "pensions2070": 372826140000,
   },
   "publique": {
-    "annees": "8773296b898a42ab",
-    "generations": "6768218707ba6665",
-    "pensions2070": 80357100652.98863,
+    "annees": "8101b31497b07803",
+    "generations": "fc1476038ce58e6e",
+    "pensions2070": 80357101000,
   },
   "systeme": {
-    "annees": "17843485a9007c69",
-    "solde2070": -94010828678.76965,
+    "annees": "139c967d4569f2fc",
+    "solde2070": -94010829000,
   },
 }
 `;
@@ -1394,75 +1394,75 @@ exports[`photographie du moteur projection, categoriesActives 1`] = `
 exports[`photographie du moteur projection, toutEnsemble 1`] = `
 {
   "photo2040": {
-    "cotisants": 20930671.58762661,
+    "cotisants": 20930672,
     "parts": {
-      "decote": 0.11518445301554021,
-      "minimumContributif": 0.2547663258654289,
-      "surcote": 0.20456116822455017,
-      "tauxPleinParAge": 0.16253919741501527,
+      "decote": 0.11518445,
+      "minimumContributif": 0.25476633,
+      "surcote": 0.20456117,
+      "tauxPleinParAge": 0.1625392,
     },
-    "pensions": "d3aaf958099a59d",
-    "retraites": 12011538.810106805,
+    "pensions": "bfdff3b15bbfc4d",
+    "retraites": 12011539,
   },
   "prive": {
-    "annees": "5c0ff3f0463caf6a",
-    "autres": "99f16a6829f4b80f",
+    "annees": "ababb8accbea40cf",
+    "autres": "712ff5de094066e0",
     "autres2070": {
-      "cotisants": 1951986.6268852658,
-      "cotisations": 11458018403.414484,
-      "cotisationsBase": 7902767053.235739,
-      "pensions": 15947444619.649733,
-      "pensionsBase": 12352425848.48792,
+      "cotisants": 1951986.6,
+      "cotisations": 11458018000,
+      "cotisationsBase": 7902767100,
+      "pensions": 15947445000,
+      "pensionsBase": 12352426000,
     },
-    "cotisations2070": 254953517757.40378,
-    "generations": "7755ebf642a81a1a",
-    "pensions2070": 320190228388.1476,
+    "cotisations2070": 254953520000,
+    "generations": "30c27ce5ee79b9bd",
+    "pensions2070": 320190230000,
   },
   "publique": {
-    "annees": "6f61954b6626fab9",
-    "generations": "4260ac34cee87a45",
-    "pensions2070": 85157731026.03271,
+    "annees": "4389f12359e7db71",
+    "generations": "2f68018df4421df0",
+    "pensions2070": 85157731000,
   },
   "systeme": {
-    "annees": "e3b28a288ca34218",
-    "solde2070": -6384958280.666504,
+    "annees": "116d364b5847c7bb",
+    "solde2070": -6384958300,
   },
 }
 `;
 
 exports[`photographie du moteur photographie de l'année de référence 1`] = `
 {
-  "ageMoyenDepart": 62.03248683813694,
-  "cotisations": 14135630.353745887,
+  "ageMoyenDepart": 62.032487,
+  "cotisations": 14135630,
   "effectifs": {
-    "autres": 11120274.02433554,
-    "cotisants": 19635108.57298601,
-    "retraites": 10573030.919475636,
+    "autres": 11120274,
+    "cotisants": 19635109,
+    "retraites": 10573031,
   },
   "masses": {
-    "cotisations": 202621540260.05453,
-    "pensions": 182023447982.80975,
+    "cotisations": 202621540000,
+    "pensions": 182023450000,
   },
   "parSexe": {
     "F": {
-      "ageMoyenDepart": 62.0981077111743,
-      "effectif": 5026842.679477761,
-      "pensionMediane": 1162.26519756403,
-      "pensionMoyenne": 1251.3268638346121,
+      "ageMoyenDepart": 62.098108,
+      "effectif": 5026842.7,
+      "pensionMediane": 1162.2652,
+      "pensionMoyenne": 1251.3269,
     },
     "H": {
-      "ageMoyenDepart": 61.973010709492094,
-      "effectif": 5546188.239997905,
-      "pensionMediane": 1405.7071941158872,
-      "pensionMoyenne": 1600.810682209484,
+      "ageMoyenDepart": 61.973011,
+      "effectif": 5546188.2,
+      "pensionMediane": 1405.7072,
+      "pensionMoyenne": 1600.8107,
     },
   },
   "parts": {
-    "decote": 0.08435825175831581,
-    "minimumContributif": 0.2756609661454855,
-    "surcote": 0.12034926214349555,
-    "tauxPleinParAge": 0.11706218148778949,
+    "decote": 0.084358252,
+    "minimumContributif": 0.27566097,
+    "surcote": 0.12034926,
+    "tauxPleinParAge": 0.11706218,
   },
-  "pensions": "262778f6e75f518d",
+  "pensions": "569027fe5b7a2495",
 }
 `;

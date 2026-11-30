@@ -19,7 +19,7 @@ Cette commande doit passer (format, lint, types, tests, chiffres figés de l'acc
 
 1. **Aucun chiffre sans source.** Un paramètre entre dans `data/baremes` ou `data/references` avec `source`, `url` et `date`, lu dans le document et non cité de mémoire. Les scripts transforment ; seuls les fichiers dérivés sont versionnés (`data/raw` est ignoré).
 2. **Le vocabulaire d'abord.** Les termes du métier s'écrivent en français sans accents, tels que définis dans [`CONTEXT.md`](CONTEXT.md) (`decote`, `trimestresValides`). Un terme nouveau y est ajouté avant d'entrer dans le code. Tout le reste est en anglais (`computePension`).
-3. **Un changement de résultat se voit.** `photographie.test.ts` fige chaque pension et chaque année projetée, au bit près. Un refactor ne doit rien y changer. Un changement voulu se valide avec `bun test packages --update-snapshots`, et la demande de fusion dit ce qui bouge et pourquoi.
+3. **Un changement de résultat se voit.** `photographie.test.ts` fige chaque pension et chaque année projetée, à 8 chiffres significatifs. Un refactor ne doit rien y changer. Un changement voulu se valide avec `bun test packages --update-snapshots`, et la demande de fusion dit ce qui bouge et pourquoi.
 4. **Après un changement du moteur, des barèmes ou de la population** : `bun scripts/build/accueil.ts` refige les chiffres de l'accueil. L'ordre complet après un calage est dans [`scripts/README.md`](scripts/README.md).
 5. **Neutralité.** Pas de recommandation, pas de levier mis en avant, rien qui évoque un site de l'État. Un texte du site dit ce que fait un levier, pas ce qu'il faut en penser.
 6. **Vie privée.** Rien de ce que saisit un visiteur ne quitte son navigateur. Pas de serveur, pas de mesure d'audience.

@@ -17,7 +17,7 @@ pension.parRegime; // { cnav: …, agircArrco: … }
 ## Ce que le moteur garantit
 
 - **Fonctions pures.** Aucun état global, aucun accès au réseau ni au DOM. Les données (barèmes, pyramides, hypothèses) sont des JSON versionnés, importés.
-- **Reproductible.** Tout aléa vient d'une graine : la même graine rend la même population et les mêmes résultats, au bit près. `test/photographie.test.ts` fige chaque pension et chaque année projetée.
+- **Reproductible.** Tout aléa vient d'une graine : la même graine rend la même population et les mêmes résultats, au bit près sur une même plateforme et au 15e chiffre d'une plateforme à l'autre. `test/photographie.test.ts` fige chaque pension et chaque année projetée, à 8 chiffres significatifs.
 - **Sourcé.** Chaque paramètre porte sa source, son URL et sa date de lecture, dans `data/` à la racine du dépôt.
 - **Validé en public.** Le backtest 2010-2024 et ses tolérances sont dans `test/backtest.test.ts` ; ses écarts sont publiés sur le site.
 
