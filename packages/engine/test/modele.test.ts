@@ -353,6 +353,22 @@ describe("écrêtement des pensions", () => {
 		expect(ecreter(500, { seuil: 1000, partConservee: 0 })).toBe(500);
 	});
 
+	test("rampe : la part retirée monte en ligne droite jusqu'à son niveau final", () => {
+		// Le barème du contre-budget d'Équinoxe : rien sous 1 800 €, 66 % retirés au-delà de 3 000 €.
+		const e = { seuil: 1800, partConservee: 0.34, rampe: 1200 };
+		expect(ecreter(1800, e)).toBe(1800);
+		// Mi-rampe : 600 € de dépassement, retirés à 16,5 % en moyenne.
+		expect(ecreter(2400, e)).toBeCloseTo(2400 - 99, 9);
+		// Bout de rampe : la moitié de 66 % sur 1 200 €.
+		expect(ecreter(3000, e)).toBeCloseTo(3000 - 396, 9);
+		// Au-delà, 66 % de chaque euro.
+		expect(ecreter(3600, e)).toBeCloseTo(3600 - 396 - 396, 9);
+		// Juste après la rampe, chaque euro en plus n'en rapporte que 0,34.
+		expect(ecreter(3000.001, e) - ecreter(3000, e)).toBeCloseTo(0.00034, 6);
+		// Une rampe nulle redonne l'écrêtement d'un coup.
+		expect(ecreter(2000, { ...ecretement, rampe: 0 })).toBe(1500);
+	});
+
 	test("la pension totale est écrêtée, chaque régime en porte sa part", () => {
 		const avant = computePensions(population, B, {});
 		const apres = computePensions(population, B, { ecretement });

@@ -116,6 +116,17 @@ export const SCENARIOS: ScenarioType[] = [
 		reglages: { ageLegal: 260, dureeRequise: 180, capitalisation: 2 },
 	},
 	{
+		id: "baisse-progressive",
+		titre: "Réduire progressivement les pensions au-dessus de 1 800 €",
+		texte:
+			"L'âge ne bouge pas et les pensions suivent les prix. Au-dessus de 1 800 € brut par mois, une part croissante de chaque euro n'est plus versée, jusqu'à 66 % au-delà de 3 000 € : une pension de 2 400 € perd 99 €, une de 3 600 € en perd 792. Les retraités actuels sont touchés comme les futurs.",
+		reglages: {
+			ecretementPart: 34,
+			ecretementSeuil: 1800,
+			ecretementRampe: 1200,
+		},
+	},
+	{
 		id: "gel",
 		titre: "Geler les pensions un an, sauf les petites",
 		texte:
@@ -132,17 +143,6 @@ export const SCENARIOS: ScenarioType[] = [
 		texte:
 			"L'âge ne bouge pas. Les pensions versées augmentent chaque année un point de moins que les prix.",
 		reglages: { revalorisation: -10 },
-	},
-	{
-		id: "hautes-pensions",
-		titre: "Réduire les hautes pensions",
-		texte:
-			"L'âge ne bouge pas. Au-dessus de 2 000 € brut par mois, la moitié de ce qui dépasse n'est plus versée, et aucune pension ne dépasse 4 500 €. Les retraités actuels sont touchés comme les futurs.",
-		reglages: {
-			ecretementPart: 50,
-			ecretementSeuil: 2000,
-			ecretementPlafond: 4500,
-		},
 	},
 	{
 		id: "cotisations",

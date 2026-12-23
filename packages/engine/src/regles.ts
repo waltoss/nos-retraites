@@ -103,6 +103,11 @@ export type Ecretement = {
 	seuil?: number;
 	/** Part conservée de ce qui dépasse le seuil (1 par défaut : tout). */
 	partConservee?: number;
+	/**
+	 * Rampe, en euros au-delà du seuil : la part retirée de chaque euro y monte en ligne droite
+	 * de 0 à `1 - partConservee`, puis reste à ce niveau. Absente ou nulle, elle l'atteint dès le seuil.
+	 */
+	rampe?: number;
 	/** Pension maximale, appliquée en dernier ; absent, pas de plafond. */
 	plafond?: number;
 };
@@ -112,8 +117,16 @@ export function ecreter(mensuelle: number, e: Ecretement | undefined): number {
 	if (!e) return mensuelle;
 	const seuil = Math.max(0, e.seuil ?? 0);
 	const part = Math.max(0, Math.min(1, e.partConservee ?? 1));
+	const rampe = Math.max(0, e.rampe ?? 0);
+	const x = mensuelle - seuil;
+	// Intégrale du taux marginal de retrait : triangle sur la rampe, rectangle au-delà.
 	const reduite =
-		mensuelle > seuil ? seuil + part * (mensuelle - seuil) : mensuelle;
+		x <= 0
+			? mensuelle
+			: x <= rampe
+				? mensuelle - ((1 - part) * x * x) / (2 * rampe)
+				: // Sans rampe : seuil + part × dépassement, comme avant.
+					seuil + part * x + ((1 - part) * rampe) / 2;
 	return Math.min(reduite, Math.max(0, e.plafond ?? Number.POSITIVE_INFINITY));
 }
 

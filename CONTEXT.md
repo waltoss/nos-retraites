@@ -105,6 +105,7 @@ Un terme, une définition. L'identifiant de code est le terme sans accents (`dec
 - **Droits familiaux** : avantages de retraite liés aux enfants (trimestres supplémentaires, majoration de pension).
 - **Revalorisation** : règle d'évolution annuelle des pensions déjà liquidées (prix, salaires, gel). Dans un scénario : un écart aux prix, sa durée, et le seuil de pension en dessous duquel il ne s'applique pas.
 - **Écrêtement** : règle de scénario, absente du droit en vigueur, qui réduit la pension totale d'un individu, tous régimes simulés confondus : au-delà d'un seuil, seule une part de la pension est conservée, et un plafond borne le tout. Elle ne relève aucune pension.
+- **Rampe** : largeur, en euros de pension au-delà du seuil d'écrêtement, sur laquelle la part retirée de chaque euro monte en ligne droite de zéro jusqu'à son niveau final ; sans rampe, elle l'atteint dès le seuil.
 - **Suite de la pension** : ce que la première pension d'un individu devient d'année en année après son départ, en euros constants.
 - **Polypensionné** : retraité qui perçoit des pensions de plusieurs régimes de base.
 - **Population entière** : les individus simulés du modèle, salariés du privé puis fonctionnaires, chacun compté une fois (`generatePopulationEntiere`). Un fonctionnaire passé par le privé y est une seule personne, avec ses pensions des deux côtés. Le champ regardé (`CHAMP_PRIVE`, `CHAMP_PUBLIC`) ne change pas les poids, seulement les régimes et les années comptés.

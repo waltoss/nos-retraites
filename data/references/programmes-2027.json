@@ -2,7 +2,7 @@
 	"meta": {
 		"objet": "Mesures de retraite annoncées par des candidats déclarés ou probables à la présidentielle de 2027, et leur traduction en réglages des scénarios types (apps/web/src/scenarios.ts). Ce fichier est lu par l'application : il donne à chaque programme son attribution, affichée sur la page Scénarios.",
 		"dateConsultation": "2026-11-23",
-		"fiabilite": "Sources relues le 2026-11-23, page par page. Programmes écrits lus pour Mélenchon (chapitre du programme et document budgétaire) et Philippe (son site) ; pour Le Pen, Retailleau, Attal, Glucksmann et Tondelier, comptes rendus de presse d'une conférence ou d'un entretien (Public Sénat, LCP, franceinfo, AFP, Euronews), sans document de campagne retrouvé. Non lus : Le Monde, Les Échos, CNews, le projet du PS, le programme des Écologistes (accès refusé).",
+		"fiabilite": "Sources relues le 2026-11-23, page par page. Programmes écrits lus pour Mélenchon (chapitre du programme et document budgétaire) et Philippe (son site) ; pour Le Pen, Retailleau, Attal, Glucksmann et Tondelier, comptes rendus de presse d'une conférence ou d'un entretien (Public Sénat, LCP, franceinfo, AFP, Euronews), sans document de campagne retrouvé. Non lus : Le Monde, Les Échos, CNews, le projet du PS, le programme des Écologistes (accès refusé). Équinoxe lu le 2026-12-23 : contre-budget 2027 en entier (PDF du 22 novembre 2026), page de la réforme des retraites ; les pages web n'affichent pas de date, celle donnée est celle de la lecture.",
 		"natures": "annonce : chiffre annoncé par le candidat ; secondaire : déclaration ou piste rapportée, absente d'un programme écrit ; approche : annonce traduite ici en une valeur de curseur ; illustration : valeur choisie ici faute d'annonce.",
 		"aRevoir": "Primaire de la droite et du centre en discussion pour janvier 2027 (Retailleau, Attal, Lisnard ; Philippe refuse d'y participer), vote des Écologistes du 10 au 13 décembre 2026 (Tondelier s'est dite prête à une coalition autour de Mélenchon), pourvoi en cassation de Marine Le Pen, chiffrages de l'Institut Montaigne annoncés pour le premier trimestre 2027."
 	},
@@ -304,6 +304,53 @@
 					"titre": "COR : hypothèses de salaires, de prix et de PIB (tableur)",
 					"url": "https://www.cor-retraites.fr/sites/default/files/2026-10/hypo_Salaires_Prix_PIB_2026.xlsx",
 					"date": "2026-04-23"
+				}
+			]
+		},
+		"baisse-progressive": {
+			"candidats": [
+				{
+					"nom": "Antoine Mikolajczak",
+					"parti": "Équinoxe"
+				}
+			],
+			"repris": {
+				"ecretementSeuil": {
+					"texte": "« aucune baisse jusqu'à 1 800 € brut par mois » (contre-budget 2027, annexe, p. 42). La page 17 donne le même seuil en net : 1 650 € par mois, net de CSG et d'impôt. Montant en euros de 2027, repris tel quel : l'écart avec les euros de l'année de référence du modèle est d'environ 2 %.",
+					"nature": "annonce"
+				},
+				"ecretementPart": {
+					"texte": "« puis 66 % sur chaque euro au-delà » de 3 000 € brut : 34 % conservés (annexe, p. 42).",
+					"nature": "annonce"
+				},
+				"ecretementRampe": {
+					"texte": "« un taux marginal qui monte régulièrement jusqu'à 3 000 € » : lu comme une montée en ligne droite de 0 à 66 % entre 1 800 et 3 000 € brut, soit 1 200 €. Rapportée au tableau de la page 17 (de 1 000 à 4 000 € nets) avec un passage approché du brut au net, cette lecture donne chaque variation à moins de 2 points près, un peu plus forte que celle publiée ; une montée jusqu'à 3 600 € brut, les « 3 000 € nets » de la note du tableau, s'en écarte jusqu'à 3,6 points. Le simulateur en tire environ 29 milliards d'économies en 2028, tous régimes, pour 25 milliards annoncés en 2027.",
+					"nature": "approche"
+				}
+			},
+			"laisseDeCote": [
+				"Qui est touché : le contre-budget vise 2027 et ne dit pas si ceux qui partiront ensuite seront réduits de même. Le simulateur applique la réduction à partir de 2028 aux retraités actuels comme aux futurs, et la garde ensuite",
+				"Réversion : la pension réduite est la pension totale, droit direct et réversion ; le modèle ne simule pas la réversion",
+				"Taux normal de la CSG des retraités aligné sur celui des actifs, 8,3 % → 9,2 % (+1,2 milliard) : impôt qui ne finance pas les régimes de retraite, alors que le modèle calcule les pensions en brut",
+				"Suppression de l'abattement de 10 % sur les pensions à l'impôt sur le revenu (+4,7 milliards) : recette de l'État, hors du système de retraite",
+				"Gel partiel des pensions de base au-dessus de 1 260 € prévu par le projet de loi de finances : non repris par Équinoxe, qui garde l'indexation sur les prix, comme le droit en vigueur",
+				"Réforme structurelle du parti, présentée à part : compte notionnel au 1er janvier 2029, âge minimum de 63 ans, âge de référence de 64 ans glissant avec l'espérance de vie. Le simulateur ne sait pas encore calculer un compte notionnel"
+			],
+			"sources": [
+				{
+					"titre": "Parti Équinoxe, Contre-budget 2027 (PDF), p. 17 et annexe p. 42",
+					"url": "https://parti-equinoxe.fr/wp-content/uploads/2026/11/Parti-Equinoxe-Contre-budget-2027.pdf",
+					"date": "2026-11-22"
+				},
+				{
+					"titre": "Parti Équinoxe, « Contre-budget 2027 » (page)",
+					"url": "https://parti-equinoxe.fr/contre-budget-2027/",
+					"date": "2026-12-23"
+				},
+				{
+					"titre": "Parti Équinoxe, « Réforme des retraites »",
+					"url": "https://parti-equinoxe.fr/reforme-retraites/",
+					"date": "2026-12-23"
 				}
 			]
 		}

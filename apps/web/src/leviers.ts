@@ -37,6 +37,7 @@ export type LevierId =
 	| "ecretementPlafond"
 	| "ecretementPart"
 	| "ecretementSeuil"
+	| "ecretementRampe"
 	| "minimum"
 	| "trimestresEnfant"
 	| "majorationEnfants"
@@ -405,6 +406,21 @@ export const LEVIERS: Levier[] = [
 				: `au-delà de ${v.toLocaleString("fr-FR")} € par mois`,
 		termes: ["pension"],
 		aide: "Sert avec le réglage précédent. En dessous de ce montant brut, toutes pensions simulées additionnées, rien ne change. Ce n'est pas un minimum : une pension plus basse n'est pas relevée, et le minimum vieillesse n'est pas dans le modèle.",
+	},
+	{
+		id: "ecretementRampe",
+		groupe: "calcul",
+		label: "Progressivité de la réduction",
+		min: 0,
+		max: 2000,
+		pas: 100,
+		defaut: 0,
+		affiche: (v) =>
+			v === 0
+				? "d'un coup au seuil"
+				: `sur ${v.toLocaleString("fr-FR")} € au-delà du seuil`,
+		termes: ["pension"],
+		aide: "Sert avec les deux réglages précédents. Au lieu de s'appliquer dès le seuil, la part retirée de chaque euro monte peu à peu sur cette plage, puis reste au niveau réglé. Avec un seuil de 1 800 €, 34 % conservés et une progressivité de 1 200 €, une pension de 2 400 € perd 99 €, une de 3 000 € perd 396 €, et chaque euro au-delà n'en rapporte que 0,34.",
 	},
 	{
 		id: "minimum",
@@ -817,6 +833,7 @@ export function versScenario(r: Reglages): ScenarioMoteur {
 	if (r.ecretementPart !== undefined) {
 		ecretement.partConservee = r.ecretementPart / 100;
 		if (r.ecretementSeuil) ecretement.seuil = r.ecretementSeuil;
+		if (r.ecretementRampe) ecretement.rampe = r.ecretementRampe;
 	}
 	if (Object.keys(ecretement).length > 0) regles.ecretement = ecretement;
 	if (r.minimum !== undefined) regles.minimumContributif = r.minimum / 100;
